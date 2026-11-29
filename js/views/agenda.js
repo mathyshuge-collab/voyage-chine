@@ -52,7 +52,7 @@ function renderDay() {
   const ville = v.villeForDate(d), hot = v.hotelForNight(d);
   const { timed, untimed } = programme(v, app.etat, d);
   const head = h('div', { class: 'card day-head', style: { '--c': cityColor(v, ville) } },
-    h('div', { class: 'card-label' }, `Jour ${v.dayNumber(d)} · ${ville ? ville.nom : 'En route'}`),
+    h('div', { class: 'card-label' }, `Jour ${v.dayNumber(d)} · ${ville ? ville.nom : v.hotels.length ? 'En route' : 'Ville à planifier'}`),
     h('div', { class: 'card-title' }, fmtJourComplet(d)),
     hot ? h('button', { class: 'day-hotel press', onclick: () => openFiche(app, hot.id) }, icon('bed'), h('span', null, hot.nom), icon('chevron', 'chev')) : null);
 

@@ -56,7 +56,14 @@ function clocksCard(now) {
 }
 
 function etapesCard(v) {
-  const rows = v.etapes().map((e) => h('div', { class: 'row' },
+  const et = v.etapes();
+  if (!et.length) {
+    return h('div', { class: 'card' }, h('div', { class: 'card-label' }, 'Itinéraire'),
+      h('div', { class: 'list' }, [...v.villes.values()].map((c) => h('div', { class: 'row' },
+        h('div', { class: 'emoji' }, '📍'),
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, c.nom, ' ', h('span', { class: 'zh muted' }, c.nomZh || '')), h('div', { class: 'sub' }, 'Dates et hôtel à planifier'))))));
+  }
+  const rows = et.map((e) => h('div', { class: 'row' },
     h('div', { class: 'emoji' }, '📍'),
     h('div', { class: 'grow' },
       h('div', { class: 'title' }, e.ville.nom, ' ', h('span', { class: 'zh muted' }, e.ville.nomZh || '')),
@@ -159,6 +166,12 @@ function reglages(app) {
     content: h('div', { class: 'stack' },
       h('div', { class: 'list' },
         toggleRow('Sons au toucher', app.reglages.sons, (on) => { app.setReglage('sons', on); setSons(on, true); }, 'Petits clics discrets')),
+      h('div', { class: 'list' },
+        h('button', { class: 'row press', style: { width: '100%', textAlign: 'left' }, onclick: async () => (await import('./carte.js')).ouvrirHorsLigne(app) },
+          h('div', { class: 'emoji' }, '⬇️'),
+          h('div', { class: 'grow' }, h('div', { class: 'title' }, 'Préparer le hors-ligne'),
+            h('div', { class: 'sub' }, app.reglages.horsligne ? `Dernière préparation : ${new Date(app.reglages.horsligne.le).toLocaleDateString('fr-CH')}` : 'Télécharger les cartes avant le départ')),
+          icon('chevron', 'chev'))),
       h('div', { class: 'muted small', style: { padding: '0 4px' } },
         'Tes données personnelles (cases cochées, dépenses, journal, documents) restent uniquement sur ce téléphone.')),
   });

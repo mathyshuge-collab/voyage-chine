@@ -69,7 +69,8 @@ function registerSW() {
 async function splashMessage() {
   const v = app.voyage, now = app.now(), ph = v.phase(now);
   if (ph.type === 'avant') {
-    const villes = v.etapes().map((e) => e.ville.nom).join(' · ');
+    const et = v.etapes();
+    const villes = (et.length ? et.map((e) => e.ville.nom) : [...v.villes.values()].map((c) => c.nom)).join(' · ');
     return ph.jours <= 1 ? `Départ demain · ${villes}` : `J-${ph.jours} · ${villes}`;
   }
   if (ph.type === 'apres') return 'Voyage terminé · Souvenirs';

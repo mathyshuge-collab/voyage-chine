@@ -1,9 +1,10 @@
 // Service worker : fait fonctionner l'app hors ligne.
 // ⚠️ Changer VERSION à chaque modification du CODE (html, css, js, icônes).
 //    Inutile pour data/voyage.json : il est toujours pris sur le réseau en priorité.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL_CACHE = 'shell-' + VERSION;
 const DATA_CACHE = 'data';
+const TILES_CACHE = 'tiles'; // fonds de carte et ressources lourdes : conservé d'une version à l'autre
 
 const SHELL = [
   './',
@@ -18,6 +19,8 @@ const SHELL = [
   'js/planning.js',
   'js/fiche.js',
   'js/alertes.js',
+  'js/horsligne.js',
+  'js/map-style.js',
   'js/views/aujourdhui.js',
   'js/views/carte.js',
   'js/views/agenda.js',
@@ -27,6 +30,15 @@ const SHELL = [
   'icons/icon-180.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'vendor/maplibre/maplibre-gl.js',
+  'vendor/maplibre/maplibre-gl.css',
+  'vendor/fonts/Noto Sans Regular/0-255.pbf',
+  'vendor/fonts/Noto Sans Regular/256-511.pbf',
+  'vendor/fonts/Noto Sans Regular/8192-8447.pbf',
+  'vendor/fonts/Noto Sans Medium/0-255.pbf',
+  'vendor/fonts/Noto Sans Medium/256-511.pbf',
+  'vendor/fonts/Noto Sans Medium/8192-8447.pbf',
+  'tiles/index.json',
 ];
 
 self.addEventListener('install', (e) => {
@@ -76,13 +88,27 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Le reste (code, icônes, cartes) : cache d'abord, sinon réseau puis mise en cache.
+  // Tuiles de carte : cache d'abord ; une tuile absente devient une tuile vide (pas d'erreur).
+  if (url.pathname.includes('/tiles/') && url.pathname.endsWith('.pbf')) {
+    e.respondWith((async () => {
+      const hit = await caches.match(req);
+      if (hit) return hit;
+      try {
+        const r = await fetch(req);
+        if (r.ok) { (await caches.open(TILES_CACHE)).put(req, r.clone()); return r; }
+      } catch {}
+      return new Response(null, { status: 204 });
+    })());
+    return;
+  }
+
+  // Le reste (code, icônes, plans…) : cache d'abord, sinon réseau puis mise en cache.
   e.respondWith((async () => {
     const hit = await caches.match(req, { ignoreSearch: true });
     if (hit) return hit;
     const r = await fetch(req);
     if (r.ok && r.type === 'basic' && !req.headers.has('range')) {
-      const c = await caches.open(SHELL_CACHE);
+      const c = await caches.open(url.pathname.includes('/vendor/') || url.pathname.includes('/metro/') ? TILES_CACHE : SHELL_CACHE);
       c.put(req, r.clone());
     }
     return r;
