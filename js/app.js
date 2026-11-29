@@ -1,7 +1,7 @@
 // Démarrage de l'app : données, stockage local, onglets, écran de démarrage.
 import { loadVoyage, TZ_CN } from './data.js';
 import { store } from './store.js';
-import { $, setSons, chime } from './ui.js';
+import { $, setSons, chime, toast } from './ui.js';
 import { initAlertes } from './alertes.js';
 import { getMeteo } from './meteo.js';
 import aujourdhui from './views/aujourdhui.js';
@@ -38,6 +38,19 @@ const app = {
   emit,
   meteo: null, // dernières prévisions (voir js/meteo.js)
   go: (tab) => show(tab),
+  /** Vérifie s'il y a un nouveau programme (voyage.json) ou une nouvelle version du code. */
+  async verifierMaj({ manuel = false } = {}) {
+    if (!navigator.onLine) { if (manuel) toast('Pas de réseau pour l’instant'); return; }
+    navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {});
+    try {
+      const r = await fetch('data/voyage.json', { cache: 'no-store' });
+      const j = await r.json();
+      if (JSON.stringify(j) !== JSON.stringify(app.voyage.raw)) {
+        toast('Programme mis à jour');
+        setTimeout(() => location.reload(), 700);
+      } else if (manuel) toast('Tout est à jour ✓');
+    } catch { if (manuel) toast('Impossible de vérifier'); }
+  },
 };
 window.app = app; // pratique pour déboguer
 
@@ -123,7 +136,13 @@ async function boot() {
   };
   majMeteo(false);
   window.addEventListener('online', () => majMeteo(false));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) majMeteo(false); });
+  // Au retour dans l'app (elle reste souvent en mémoire sur iPhone) : météo + programme à jour.
+  let derniereVerif = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    majMeteo(false);
+    if (Date.now() - derniereVerif > 60000) { derniereVerif = Date.now(); app.verifierMaj(); }
+  });
 }
 
 boot();

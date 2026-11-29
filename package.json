@@ -4,10 +4,12 @@
   "description": "Outils de développement uniquement (rien n'est chargé par l'app depuis node_modules).",
   "scripts": {
     "serve": "node scripts/serve.mjs",
-    "check": "node scripts/check-data.mjs"
+    "check": "node scripts/check-data.mjs",
+    "test": "node scripts/test.mjs"
   },
   "devDependencies": {
     "maplibre-gl": "5.24.0",
     "pmtiles": "4.5.0"
-  }
+  },
+  "type": "module"
 }

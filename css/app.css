@@ -485,6 +485,7 @@ body.sheet-open .alerte { transform: translateY(calc(-100% - var(--sat) - 20px))
 .map-view.searching .map-cities, .map-view.searching .map-side { opacity: 0; pointer-events: none; }
 .maplibregl-ctrl-bottom-left { bottom: calc(var(--tabbar-h) + var(--sab) + 66px) !important; }
 .maplibregl-ctrl-attrib.maplibregl-compact { background: rgba(20, 24, 34, .7) !important; color: #9fb3c8; }
+.maplibregl-ctrl-attrib-inner { color: #9fb3c8; font-size: 11px; }
 .maplibregl-ctrl-attrib a { color: #9fd4ec !important; }
 .maplibregl-ctrl-attrib-button { filter: invert(1); }
 .progress { height: 8px; border-radius: 4px; background: var(--fill); overflow: hidden; }
