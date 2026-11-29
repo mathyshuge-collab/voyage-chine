@@ -71,5 +71,6 @@ L'utilisateur les saisit dans l'app, et ils restent sur l'iPhone (IndexedDB). Si
 - `sw.js` : hors ligne. **Incrémente `VERSION` et mets à jour la liste `SHELL` à chaque changement de code.**
 - Aucune ressource externe (CDN, Google Fonts…) : tout est dans le dépôt, à cause des blocages en Chine. Police système `-apple-system`.
 - Données du téléphone : magasin `etat`, qui associe un id à `{ fait, plan:{date,heure} }`, plus `depenses`, `journal`, `documents`, `prive`, `cache`, `reglages`.
+- Carte : MapLibre 5.24 dans `vendor/maplibre/`, style dans `js/map-style.js`, onglet dans `js/views/carte.js`. Les tuiles OSM (build Protomaps) sont dans `tiles/` et sont générées par `node scripts/fetch-tiles.mjs` (zones : monde z0-4, Chine z5-7, Chongqing et Shanghai z8-14). Après `npm i`, il suffit d'ajouter une zone dans ce script et de le relancer pour couvrir un nouveau lieu, par exemple une excursion. Polices des étiquettes : `vendor/fonts/` ; le chinois est rendu par la police système.
 - Tester en local : `node scripts/serve.mjs` → http://localhost:5173. Pour simuler une date, ajoute `?now=2026-12-28T10:00:00%2B08:00` à l'adresse.
 - Le site : https://mathyshuge-collab.github.io/voyage-chine/
