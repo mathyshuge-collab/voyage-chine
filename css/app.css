@@ -176,6 +176,7 @@ body.sheet-open #views { transform: scale(.94) translateY(calc(var(--sat) + 8px)
   padding: 18px;
 }
 .card-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .2px; color: var(--label-2); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.card-label svg { width: 15px; height: 15px; flex: none; }
 .card-title { font-size: 22px; font-weight: 700; letter-spacing: -.3px; line-height: 1.2; }
 .card-sub { color: var(--label-2); font-size: 15px; margin-top: 4px; }
 .muted { color: var(--label-2); }
