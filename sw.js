@@ -1,0 +1,86 @@
+// Service worker : fait fonctionner l'app hors ligne.
+// ⚠️ Changer VERSION à chaque modification du CODE (html, css, js, icônes).
+//    Inutile pour data/voyage.json : il est toujours pris sur le réseau en priorité.
+const VERSION = 'v1';
+const SHELL_CACHE = 'shell-' + VERSION;
+const DATA_CACHE = 'data';
+
+const SHELL = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/app.css',
+  'js/app.js',
+  'js/data.js',
+  'js/store.js',
+  'js/ui.js',
+  'js/views/aujourdhui.js',
+  'js/views/carte.js',
+  'js/views/agenda.js',
+  'js/views/pratique.js',
+  'js/views/souvenirs.js',
+  'js/views/soon.js',
+  'icons/icon-180.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil((async () => {
+    const c = await caches.open(SHELL_CACHE);
+    // cache: 'reload' évite de reprendre une vieille copie du cache HTTP de GitHub Pages
+    await c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
+    const d = await caches.open(DATA_CACHE);
+    try { const r = await fetch('data/voyage.json', { cache: 'no-store' }); if (r.ok) await d.put('data/voyage.json', r); } catch {}
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith('shell-') && k !== SHELL_CACHE) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+const timeout = (ms) => new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms));
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return; // météo, taux de change… gérés par l'app
+
+  // Données du voyage : réseau d'abord (pour voir mes mises à jour), sinon dernière copie.
+  if (url.pathname.endsWith('/data/voyage.json')) {
+    e.respondWith((async () => {
+      const c = await caches.open(DATA_CACHE);
+      try {
+        const r = await Promise.race([fetch(req, { cache: 'no-store' }), timeout(5000)]);
+        if (r.ok) { await c.put('data/voyage.json', r.clone()); return r; }
+        throw new Error(r.status);
+      } catch {
+        return (await c.match('data/voyage.json')) || new Response('{}', { status: 503 });
+      }
+    })());
+    return;
+  }
+
+  // Pages : toujours l'app (hors ligne compris).
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => (await caches.match('index.html')) || fetch(req))());
+    return;
+  }
+
+  // Le reste (code, icônes, cartes) : cache d'abord, sinon réseau puis mise en cache.
+  e.respondWith((async () => {
+    const hit = await caches.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    const r = await fetch(req);
+    if (r.ok && r.type === 'basic' && !req.headers.has('range')) {
+      const c = await caches.open(SHELL_CACHE);
+      c.put(req, r.clone());
+    }
+    return r;
+  })());
+});

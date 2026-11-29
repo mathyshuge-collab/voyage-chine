@@ -1,0 +1,113 @@
+// Démarrage de l'app : données, stockage local, onglets, écran de démarrage.
+import { loadVoyage, TZ_CN } from './data.js';
+import { store } from './store.js';
+import { $, setSons } from './ui.js';
+import aujourdhui from './views/aujourdhui.js';
+import carte from './views/carte.js';
+import agenda from './views/agenda.js';
+import pratique from './views/pratique.js';
+import souvenirs from './views/souvenirs.js';
+
+export const VERSION = '1.0';
+const VIEWS = { aujourdhui, carte, agenda, pratique, souvenirs };
+const listeners = {};
+const emit = (evt, ...a) => (listeners[evt] || []).forEach((f) => f(...a));
+
+const app = {
+  voyage: null,
+  store,
+  etat: new Map(),     // id → { fait, plan }
+  reglages: {},
+  current: null,
+  /** Heure actuelle. Pour tester : ajouter ?now=2026-12-28T10:00:00%2B08:00 à l'adresse. */
+  now() { return app._now ? new Date(app._now.getTime() + (performance.now() - app._t0)) : new Date(); },
+  async patchEtat(id, patch) {
+    const v = { ...(app.etat.get(id) || {}), ...patch };
+    app.etat.set(id, v);
+    await store.set('etat', id, v);
+    emit('etat', id);
+  },
+  async setReglage(k, v) {
+    app.reglages[k] = v;
+    await store.set('reglages', k, v);
+    emit('reglages', k);
+  },
+  on(evt, fn) { (listeners[evt] ||= []).push(fn); },
+  go: (tab) => show(tab),
+};
+window.app = app; // pratique pour déboguer
+
+const mounted = new Set();
+function show(tab) {
+  if (!VIEWS[tab]) return;
+  const el = $('#view-' + tab);
+  if (!mounted.has(tab)) { VIEWS[tab].mount(el, app); mounted.add(tab); }
+  if (app.current === tab) { el.querySelector('.scroll')?.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  for (const v of document.querySelectorAll('.view')) v.classList.toggle('active', v === el);
+  for (const b of document.querySelectorAll('#tabbar button')) {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on);
+  }
+  if (app.current) VIEWS[app.current].onHide?.();
+  app.current = tab;
+  VIEWS[tab].onShow?.();
+}
+
+function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // Une nouvelle version du code vient d'être installée : on recharge une fois.
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW', e));
+}
+
+async function splashMessage() {
+  const v = app.voyage, now = app.now(), ph = v.phase(now);
+  if (ph.type === 'avant') {
+    const villes = v.etapes().map((e) => e.ville.nom).join(' · ');
+    return ph.jours <= 1 ? `Départ demain · ${villes}` : `J-${ph.jours} · ${villes}`;
+  }
+  if (ph.type === 'apres') return 'Voyage terminé · Souvenirs';
+  const ville = v.villeForDate(ph.date);
+  let msg = `Jour ${ph.jour}${ville ? ' · ' + ville.nom : ''}`;
+  try {
+    const meteo = await store.get('cache', 'meteo');
+    const t = meteo?.villes?.[ville?.id]?.jours?.[ph.date]?.tmax;
+    if (t != null) msg += ` · ${Math.round(t)}°C`;
+  } catch { /* pas de météo en cache */ }
+  return msg;
+}
+
+async function boot() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('now')) { app._now = new Date(q.get('now')); app._t0 = performance.now(); }
+  registerSW();
+  const minSplash = new Promise((r) => setTimeout(r, 1300));
+
+  try {
+    const [voyage] = await Promise.all([loadVoyage(), store.open()]);
+    app.voyage = voyage;
+    for (const { key, value } of await store.all('etat')) app.etat.set(key, value);
+    for (const { key, value } of await store.all('reglages')) app.reglages[key] = value;
+  } catch (e) {
+    console.error(e);
+    $('#splash-msg').textContent = 'Impossible de charger le voyage. Vérifiez la connexion et rouvrez l’app.';
+    return;
+  }
+  setSons(!!app.reglages.sons);
+  $('#splash-msg').textContent = await splashMessage();
+
+  for (const b of document.querySelectorAll('#tabbar button')) b.addEventListener('click', () => show(b.dataset.tab));
+  show('aujourdhui');
+
+  await minSplash;
+  document.body.classList.add('ready');
+  setTimeout(() => $('#splash')?.remove(), 700);
+  store.persist();
+}
+
+boot();

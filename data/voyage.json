@@ -1,0 +1,246 @@
+{
+  "voyage": {
+    "titre": "Chine 2026",
+    "debut": "2026-12-25",
+    "fin": "2027-01-08",
+    "fuseauDomicile": "Europe/Zurich",
+    "voyageurs": 2
+  },
+
+  "categories": [
+    { "id": "visite",    "nom": "Visite",    "emoji": "🏛️", "couleur": "#3DF5FF" },
+    { "id": "bouffe",    "nom": "Bouffe",    "emoji": "🥟", "couleur": "#FF9F43" },
+    { "id": "shopping",  "nom": "Shopping",  "emoji": "🛍️", "couleur": "#FF5AD9" },
+    { "id": "nature",    "nom": "Nature",    "emoji": "🌿", "couleur": "#4DFFA1" },
+    { "id": "sortie",    "nom": "Sortie",    "emoji": "🌃", "couleur": "#B18CFF" },
+    { "id": "transport", "nom": "Transport", "emoji": "🚇", "couleur": "#FFD84D" }
+  ],
+
+  "villes": [
+    { "id": "chongqing", "nom": "Chongqing", "nomZh": "重庆", "lat": 29.5630, "lng": 106.5516, "fuseau": "Asia/Shanghai" },
+    { "id": "shanghai",  "nom": "Shanghai",  "nomZh": "上海", "lat": 31.2304, "lng": 121.4737, "fuseau": "Asia/Shanghai" }
+  ],
+
+  "vols": [
+    {
+      "id": "vol-aller",
+      "exemple": true,
+      "numero": "EX 101",
+      "compagnie": "Exemple Airlines",
+      "de":   { "iata": "GVA", "ville": "Genève",    "aeroport": "Aéroport de Genève", "terminal": "M",  "fuseau": "Europe/Zurich", "lat": 46.2381, "lng": 6.1090 },
+      "vers": { "iata": "CKG", "ville": "Chongqing", "aeroport": "Chongqing Jiangbei", "terminal": "T3", "fuseau": "Asia/Shanghai", "lat": 29.7192, "lng": 106.6417 },
+      "depart": "2026-12-25T12:30",
+      "arrivee": "2026-12-26T07:45",
+      "notes": "Vol fictif pour tester l'app."
+    },
+    {
+      "id": "vol-chongqing-shanghai",
+      "exemple": true,
+      "numero": "EX 202",
+      "compagnie": "Exemple Airlines",
+      "de":   { "iata": "CKG", "ville": "Chongqing", "aeroport": "Chongqing Jiangbei", "terminal": "T3", "fuseau": "Asia/Shanghai", "lat": 29.7192, "lng": 106.6417 },
+      "vers": { "iata": "SHA", "ville": "Shanghai",  "aeroport": "Shanghai Hongqiao",  "terminal": "T2", "fuseau": "Asia/Shanghai", "lat": 31.1979, "lng": 121.3363 },
+      "depart": "2027-01-02T10:00",
+      "arrivee": "2027-01-02T12:25",
+      "notes": ""
+    },
+    {
+      "id": "vol-retour",
+      "exemple": true,
+      "numero": "EX 303",
+      "compagnie": "Exemple Airlines",
+      "de":   { "iata": "PVG", "ville": "Shanghai", "aeroport": "Shanghai Pudong",    "terminal": "T2", "fuseau": "Asia/Shanghai", "lat": 31.1443, "lng": 121.8083 },
+      "vers": { "iata": "GVA", "ville": "Genève",   "aeroport": "Aéroport de Genève", "terminal": "M",  "fuseau": "Europe/Zurich", "lat": 46.2381, "lng": 6.1090 },
+      "depart": "2027-01-08T11:50",
+      "arrivee": "2027-01-08T17:40",
+      "notes": ""
+    }
+  ],
+
+  "hotels": [
+    {
+      "id": "hot-chongqing",
+      "exemple": true,
+      "nom": "Hôtel Exemple Jiefangbei",
+      "nomZh": "示例酒店（解放碑店）",
+      "adresseZh": "重庆市渝中区民族路177号",
+      "ville": "chongqing",
+      "lat": 29.5572, "lng": 106.5779,
+      "arrivee": "2026-12-26",
+      "depart": "2027-01-02",
+      "notes": "Hôtel fictif pour tester l'app."
+    },
+    {
+      "id": "hot-shanghai",
+      "exemple": true,
+      "nom": "Hôtel Exemple Bund",
+      "nomZh": "示例酒店（外滩店）",
+      "adresseZh": "上海市黄浦区四川中路99号",
+      "ville": "shanghai",
+      "lat": 31.2372, "lng": 121.4876,
+      "arrivee": "2027-01-02",
+      "depart": "2027-01-08",
+      "notes": ""
+    }
+  ],
+
+  "activites": [
+    {
+      "id": "act-jiefangbei",
+      "exemple": true,
+      "nom": "Balade à Jiefangbei",
+      "nomZh": "解放碑步行街",
+      "categorie": "visite",
+      "ville": "chongqing",
+      "date": "2026-12-26", "heure": "17:30", "duree": 60,
+      "adresseZh": "重庆市渝中区民族路",
+      "lat": 29.5574, "lng": 106.5771,
+      "prix": "Gratuit",
+      "horaires": "Toujours ouvert",
+      "notes": "Le cœur piéton de Chongqing."
+    },
+    {
+      "id": "act-hongyadong",
+      "exemple": true,
+      "nom": "Hongyadong",
+      "nomZh": "洪崖洞",
+      "categorie": "visite",
+      "ville": "chongqing",
+      "date": "2026-12-26", "heure": "19:00", "duree": 90,
+      "adresseZh": "重庆市渝中区嘉陵江滨江路88号",
+      "lat": 29.5627, "lng": 106.5793,
+      "prix": "Gratuit",
+      "horaires": "11:00–23:00",
+      "notes": "Le plus beau de nuit : illuminations dès la tombée du jour."
+    },
+    {
+      "id": "act-hotpot",
+      "exemple": true,
+      "nom": "Fondue de Chongqing",
+      "nomZh": "重庆火锅",
+      "categorie": "bouffe",
+      "ville": "chongqing",
+      "date": "2026-12-26", "heure": "21:00", "duree": 90,
+      "adresseZh": "重庆市渝中区八一路",
+      "lat": 29.5585, "lng": 106.5755,
+      "prix": "≈ 120 ¥ / pers.",
+      "horaires": "Jusque tard",
+      "notes": "Demander 微辣 (wēi là) : peu épicé."
+    },
+    {
+      "id": "act-liziba",
+      "exemple": true,
+      "nom": "Le métro qui traverse l'immeuble",
+      "nomZh": "李子坝轻轨穿楼",
+      "categorie": "visite",
+      "ville": "chongqing",
+      "date": "2026-12-27", "heure": "10:00", "duree": 45,
+      "adresseZh": "重庆市渝中区李子坝正街",
+      "lat": 29.5536, "lng": 106.5332,
+      "prix": "Gratuit",
+      "horaires": "Toujours ouvert",
+      "notes": "Point de vue en contrebas de la station, ligne 2."
+    },
+    {
+      "id": "act-ciqikou",
+      "exemple": true,
+      "nom": "Vieux bourg de Ciqikou",
+      "nomZh": "磁器口古镇",
+      "categorie": "visite",
+      "ville": "chongqing",
+      "date": "2026-12-27", "heure": "14:00", "duree": 150,
+      "adresseZh": "重庆市沙坪坝区磁器口正街",
+      "lat": 29.5791, "lng": 106.4497,
+      "prix": "Gratuit",
+      "horaires": "09:00–22:00",
+      "notes": ""
+    },
+    {
+      "id": "act-bund",
+      "exemple": true,
+      "nom": "Le Bund de nuit",
+      "nomZh": "外滩",
+      "categorie": "sortie",
+      "ville": "shanghai",
+      "date": "2027-01-02", "heure": "18:30", "duree": 90,
+      "adresseZh": "上海市黄浦区中山东一路",
+      "lat": 31.2397, "lng": 121.4906,
+      "prix": "Gratuit",
+      "horaires": "Toujours ouvert",
+      "notes": "Vue sur les tours de Pudong."
+    },
+    {
+      "id": "act-yuyuan",
+      "exemple": true,
+      "nom": "Jardin Yu",
+      "nomZh": "豫园",
+      "categorie": "visite",
+      "ville": "shanghai",
+      "date": "2027-01-03", "heure": "09:30", "duree": 120,
+      "adresseZh": "上海市黄浦区安仁街218号",
+      "lat": 31.2273, "lng": 121.4921,
+      "prix": "≈ 40 ¥",
+      "horaires": "09:00–16:30 (à vérifier)",
+      "notes": ""
+    },
+    {
+      "id": "act-tianzifang",
+      "exemple": true,
+      "nom": "Ruelles de Tianzifang",
+      "nomZh": "田子坊",
+      "categorie": "shopping",
+      "ville": "shanghai",
+      "date": "2027-01-03", "heure": "14:00", "duree": 120,
+      "adresseZh": "上海市黄浦区泰康路210弄",
+      "lat": 31.2087, "lng": 121.4689,
+      "prix": "",
+      "horaires": "10:00–22:00",
+      "notes": ""
+    }
+  ],
+
+  "idees": [
+    {
+      "id": "idee-wulong",
+      "exemple": true,
+      "nom": "Ponts naturels de Wulong",
+      "nomZh": "武隆天生三桥",
+      "categorie": "nature",
+      "ville": "chongqing",
+      "duree": 480,
+      "adresseZh": "重庆市武隆区仙女山镇",
+      "lat": 29.4340, "lng": 107.7967,
+      "prix": "≈ 125 ¥",
+      "horaires": "08:30–16:00",
+      "notes": "Journée entière, à 3 h de route."
+    },
+    {
+      "id": "idee-wukang",
+      "exemple": true,
+      "nom": "Balade rue Wukang",
+      "nomZh": "武康路",
+      "categorie": "visite",
+      "ville": "shanghai",
+      "duree": 90,
+      "adresseZh": "上海市徐汇区武康路",
+      "lat": 31.2063, "lng": 121.4380,
+      "prix": "Gratuit",
+      "horaires": "Toujours ouvert",
+      "notes": "Ancienne concession française."
+    },
+    {
+      "id": "idee-xiaolongbao",
+      "exemple": true,
+      "nom": "Xiaolongbao",
+      "nomZh": "小笼包",
+      "categorie": "bouffe",
+      "ville": "shanghai",
+      "duree": 60,
+      "adresseZh": "上海市黄浦区黄河路90号",
+      "lat": 31.2361, "lng": 121.4726,
+      "prix": "≈ 50 ¥",
+      "horaires": "07:30–20:00",
+      "notes": ""
+    }
+  ]
+}

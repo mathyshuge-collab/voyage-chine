@@ -1,0 +1,75 @@
+# Voyage Chine — consignes pour Claude
+
+PWA statique (GitHub Pages) pour un voyage en Chine du 25.12.2026 au 08.01.2027 : Chongqing puis Shanghai, au départ de Genève.
+Un seul utilisateur, sur iPhone. L'utilisateur est débutant avec Git : c'est toi qui fais tout (validation, commit, push).
+**Réponds en français. N'écris jamais le prénom de l'utilisateur, ni dans l'app ni dans les données.**
+
+## Ajouter ou modifier un élément (cas le plus fréquent)
+
+Objectif : très peu de tokens. **Ne relis pas le projet.** Ne touche qu'à `data/voyage.json`.
+Pour voir les ids existants et la fin d'une section, utilise `grep -n '"id"' data/voyage.json` plutôt que de lire tout le fichier.
+
+1. **Choisir la section** :
+   - `vols` : un vol ;
+   - `hotels` : un hôtel ;
+   - `activites` : quelque chose avec une **date** (l'heure est facultative) ;
+   - `idees` : quelque chose sans date, pas encore placé dans un jour.
+2. **Trouver les infos du lieu** (recherche web si besoin) :
+   - le nom en caractères chinois et l'adresse en chinois, au format `城市+区+路+号`, par exemple `重庆市渝中区民族路177号` ;
+   - les coordonnées **WGS-84** (celles d'OpenStreetMap ou de Wikipédia) avec 4 décimales. **Pas** celles d'Amap/Gaode, qui sont en GCJ-02 et décalées de quelques centaines de mètres. Une source Amap ou Baidu donne des coordonnées décalées, cherche plutôt sur OSM ou Wikipédia ;
+   - les horaires et le prix si on les trouve. Sinon, laisse `""`.
+3. **Choisir la catégorie** parmi les `id` de `categories` : `visite`, `bouffe`, `shopping`, `nature`, `sortie`, `transport`. Si aucune ne convient, ajoute une catégorie dans `categories` avec `id`, `nom`, `emoji` et `couleur` (`#RRGGBB`, couleur vive lisible sur fond sombre).
+4. **Choisir un `id` stable** : en minuscules, avec des tirets, préfixé par `vol-`, `hot-`, `act-` ou `idee-`, par exemple `act-temple-jade`.
+   **Ne change jamais l'id d'un élément existant** : le téléphone y rattache les cases cochées, les photos et les dépenses.
+   Pour transformer une idée en activité, déplace l'objet de `idees` vers `activites` **en gardant son id `idee-…`** (accepté dans `activites`), puis ajoute `date` (et `heure`).
+5. **Vérifier** : `node scripts/check-data.mjs`. Ça doit afficher `✓ voyage.json valide`. Corrige toute ligne `✗`.
+6. **Publier** :
+   ```bash
+   git add data/voyage.json && git commit -m "Ajout : <quoi>" && git push
+   ```
+   Le push demande d'être lancé hors bac à sable : le jeton GitHub est dans le gestionnaire d'identifiants Windows.
+7. **Confirmer en une phrase**, par exemple : « Ajouté : Temple de Jade (visite, Chongqing, 28 déc. à 10:00). Rafraîchis l'app d'ici une minute. »
+
+Inutile de changer `VERSION` dans `sw.js` pour une modification de données.
+
+## Formats
+
+Heures : toujours en **heure locale** du lieu, au format `HH:MM`. Dates : `AAAA-MM-JJ`. Durées : en minutes.
+
+```jsonc
+// vols : depart/arrivee en heure locale de chaque aéroport ; terminal facultatif
+{ "id": "vol-gva-pek", "numero": "LX 196", "compagnie": "Swiss",
+  "de":   { "iata": "GVA", "ville": "Genève", "aeroport": "Aéroport de Genève", "terminal": "M", "fuseau": "Europe/Zurich", "lat": 46.2381, "lng": 6.1090 },
+  "vers": { "iata": "CKG", "ville": "Chongqing", "aeroport": "Chongqing Jiangbei", "terminal": "T3", "fuseau": "Asia/Shanghai", "lat": 29.7192, "lng": 106.6417 },
+  "depart": "2026-12-25T12:30", "arrivee": "2026-12-26T07:45", "notes": "" }
+
+// hotels : départ = jour où l'on quitte l'hôtel ; ville = id de "villes"
+{ "id": "hot-xxx", "nom": "", "nomZh": "", "adresseZh": "", "ville": "chongqing",
+  "lat": 0, "lng": 0, "arrivee": "2026-12-26", "depart": "2027-01-02", "tel": "", "notes": "" }
+
+// activites (date obligatoire) — idees : même format SANS date ni heure
+{ "id": "act-xxx", "nom": "", "nomZh": "", "categorie": "visite", "ville": "chongqing",
+  "date": "2026-12-27", "heure": "10:00", "duree": 60,
+  "adresseZh": "", "lat": 0, "lng": 0, "prix": "", "horaires": "", "notes": "" }
+```
+
+Fuseaux : `Asia/Shanghai` pour toute la Chine (UTC+8, sans heure d'été), `Europe/Zurich` pour Genève (UTC+1 en hiver).
+Dans une même journée, l'ordre est donné par `heure`, puis par le champ facultatif `ordre` (nombre).
+
+## Données d'exemple
+
+Les éléments avec `"exemple": true` sont fictifs. Quand l'utilisateur demande de les supprimer, retire tous les objets portant `"exemple": true` dans `vols`, `hotels`, `activites` et `idees`, puis vérifie et publie.
+
+## Ce qui ne va JAMAIS dans le dépôt (public)
+
+Codes de réservation, cartes d'embarquement, numéros de passeport ou d'assurance, documents, données personnelles.
+L'utilisateur les saisit dans l'app, et ils restent sur l'iPhone (IndexedDB). Si l'utilisateur t'en donne un, rappelle-lui de le saisir dans l'app.
+
+## Architecture (seulement si on modifie le code)
+
+- `index.html`, `css/app.css`, `js/app.js` (démarrage, onglets), `js/data.js` (modèle et fuseaux horaires), `js/store.js` (IndexedDB), `js/ui.js` (feuilles, icônes, sons), `js/views/*.js` (un fichier par onglet).
+- `sw.js` : hors ligne. **Incrémente `VERSION` et mets à jour la liste `SHELL` à chaque changement de code.**
+- Aucune ressource externe (CDN, Google Fonts…) : tout est dans le dépôt, à cause des blocages en Chine. Police système `-apple-system`.
+- Données du téléphone : magasin `etat`, qui associe un id à `{ fait, plan:{date,heure} }`, plus `depenses`, `journal`, `documents`, `prive`, `cache`, `reglages`.
+- Tester en local : `node scripts/serve.mjs` → http://localhost:5173. Pour simuler une date, ajoute `?now=2026-12-28T10:00:00%2B08:00` à l'adresse.
+- Le site : https://mathyshuge-collab.github.io/voyage-chine/
