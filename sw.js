@@ -1,7 +1,7 @@
 // Service worker : fait fonctionner l'app hors ligne.
 // ⚠️ Changer VERSION à chaque modification du CODE (html, css, js, icônes).
 //    Inutile pour data/voyage.json : il est toujours pris sur le réseau en priorité.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL_CACHE = 'shell-' + VERSION;
 const DATA_CACHE = 'data';
 const TILES_CACHE = 'tiles'; // fonds de carte et ressources lourdes : conservé d'une version à l'autre
@@ -24,12 +24,12 @@ const SHELL = [
   'js/meteo.js',
   'js/taux.js',
   'js/viewer.js',
+  'js/sauvegarde.js',
   'js/views/aujourdhui.js',
   'js/views/carte.js',
   'js/views/agenda.js',
   'js/views/pratique.js',
   'js/views/souvenirs.js',
-  'js/views/soon.js',
   'icons/icon-180.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
