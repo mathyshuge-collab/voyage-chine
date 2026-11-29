@@ -1,7 +1,7 @@
 {
   "voyage": {
     "titre": "Chine 2026",
-    "debut": "2026-12-25",
+    "debut": "2026-12-24",
     "fin": "2027-01-08",
     "fuseauDomicile": "Europe/Zurich",
     "voyageurs": 2
@@ -21,7 +21,28 @@
     { "id": "shanghai", "nom": "Shanghai", "nomZh": "上海", "lat": 31.2304, "lng": 121.4737, "fuseau": "Asia/Shanghai" }
   ],
 
-  "vols": [],
+  "vols": [
+    {
+      "id": "vol-aller",
+      "numero": "China Eastern",
+      "compagnie": "China Eastern",
+      "de":   { "iata": "GVA", "ville": "Genève",   "aeroport": "Aéroport de Genève", "fuseau": "Europe/Zurich", "lat": 46.2381, "lng": 6.1090 },
+      "vers": { "iata": "PVG", "ville": "Shanghai", "aeroport": "Shanghai Pudong",    "fuseau": "Asia/Shanghai", "lat": 31.1443, "lng": 121.8083 },
+      "depart": "2026-12-24T17:05",
+      "arrivee": "2026-12-25T14:35",
+      "notes": "1 escale, durée totale 14 h 30. Numéro de vol à compléter (voir « Mes réservations » Gotogate)."
+    },
+    {
+      "id": "vol-retour",
+      "numero": "China Eastern",
+      "compagnie": "China Eastern",
+      "de":   { "iata": "PVG", "ville": "Shanghai", "aeroport": "Shanghai Pudong",    "fuseau": "Asia/Shanghai", "lat": 31.1443, "lng": 121.8083 },
+      "vers": { "iata": "GVA", "ville": "Genève",   "aeroport": "Aéroport de Genève", "fuseau": "Europe/Zurich", "lat": 46.2381, "lng": 6.1090 },
+      "depart": "2027-01-08T00:50",
+      "arrivee": "2027-01-08T06:50",
+      "notes": "Vol de nuit : départ dans la nuit du jeudi 7 au vendredi 8 janvier. Durée 13 h. Numéro de vol à compléter."
+    }
+  ],
 
   "hotels": [],
 
