@@ -48,5 +48,132 @@
 
   "activites": [],
 
-  "idees": []
+  "idees": [],
+
+  "pratique": {
+    "urgences": [
+      { "numero": "110", "nom": "Police", "zh": "报警" },
+      { "numero": "120", "nom": "Ambulance", "zh": "急救" },
+      { "numero": "119", "nom": "Pompiers", "zh": "火警" },
+      { "numero": "122", "nom": "Accident de la route", "zh": "交通事故" }
+    ],
+    "consulats": [
+      {
+        "nom": "Consulat général de Suisse à Shanghai",
+        "pour": "Shanghai",
+        "adresse": "22F, Building A, Far East International Plaza, 319 Xianxia Road, 200051 Shanghai",
+        "adresseZh": "上海市长宁区仙霞路319号远东国际广场A座22楼",
+        "tel": "+86 21 6270 0519",
+        "email": "shanghai@eda.admin.ch",
+        "horaires": "Lun–ven 9:00–12:00",
+        "lat": 31.2064,
+        "lng": 121.4079
+      },
+      {
+        "nom": "Ambassade de Suisse à Pékin",
+        "pour": "Chongqing (le consulat de Chengdu est fermé temporairement ; les questions consulaires passent par Pékin)",
+        "adresse": "Sanlitun Dongwujie 3, 100600 Beijing",
+        "adresseZh": "北京市朝阳区三里屯东五街3号",
+        "tel": "+86 10 8532 8888",
+        "email": "beijing@eda.admin.ch",
+        "horaires": "",
+        "lat": 39.944,
+        "lng": 116.4577
+      },
+      {
+        "nom": "Helpline DFAE (24 h / 24, 7 j / 7)",
+        "pour": "Toute urgence consulaire, depuis n'importe où",
+        "tel": "+41 58 465 33 33",
+        "tel2": "+41 800 24 7 365",
+        "email": "helpline@eda.admin.ch"
+      }
+    ],
+    "sourceConsulats": "eda.admin.ch, vérifié le 30.11.2026",
+
+    "checklists": [
+      {
+        "id": "avant", "nom": "Avant de partir",
+        "items": [
+          { "id": "chk-passeport", "texte": "Passeport valable au moins 6 mois après le retour" },
+          { "id": "chk-visa", "texte": "Vérifier l'exemption de visa pour les Suisses (séjour ≤ 30 jours) à la date d'entrée" },
+          { "id": "chk-carte-arrivee", "texte": "Remplir la carte d'arrivée en ligne (NIA) avant l'atterrissage" },
+          { "id": "chk-alipay", "texte": "Installer Alipay et y lier une carte Visa ou Mastercard" },
+          { "id": "chk-wechat", "texte": "Installer WeChat et activer WeChat Pay" },
+          { "id": "chk-esim", "texte": "Acheter et installer une eSIM Chine" },
+          { "id": "chk-apps", "texte": "Installer Amap (高德地图) et Didi" },
+          { "id": "chk-traducteur", "texte": "Installer un traducteur avec chinois hors ligne" },
+          { "id": "chk-banque", "texte": "Prévenir la banque du voyage" },
+          { "id": "chk-assurance", "texte": "Assurance voyage (numéro dans la fiche Urgence)" },
+          { "id": "chk-horsligne", "texte": "Préparer le hors-ligne de cette app (en Wi-Fi)" },
+          { "id": "chk-documents", "texte": "Ajouter billets et réservations dans Documents" },
+          { "id": "chk-sauvegarde", "texte": "Faire une sauvegarde des données de l'app" },
+          { "id": "chk-checkin", "texte": "Enregistrement en ligne du vol aller" },
+          { "id": "chk-cash", "texte": "Avoir un peu de yuans en espèces" }
+        ]
+      },
+      {
+        "id": "valise", "nom": "Valise",
+        "items": [
+          { "id": "val-passeport", "texte": "Passeport + une copie" },
+          { "id": "val-chargeurs", "texte": "Chargeurs et câbles" },
+          { "id": "val-adaptateur", "texte": "Adaptateur (prises chinoises A / I, la prise suisse ne rentre pas)" },
+          { "id": "val-batterie", "texte": "Batterie externe ≤ 20 000 mAh avec marquage CCC, en cabine" },
+          { "id": "val-chaud", "texte": "Vêtements chauds et coupe-vent (5–12 °C, humide)" },
+          { "id": "val-chaussures", "texte": "Chaussures confortables" },
+          { "id": "val-parapluie", "texte": "Parapluie pliable" },
+          { "id": "val-medicaments", "texte": "Médicaments habituels et petite trousse" },
+          { "id": "val-mouchoirs", "texte": "Mouchoirs et papier toilette" },
+          { "id": "val-gel", "texte": "Gel hydroalcoolique" },
+          { "id": "val-ecouteurs", "texte": "Écouteurs" },
+          { "id": "val-sac", "texte": "Sac à dos pour la journée" },
+          { "id": "val-cartes", "texte": "Carte bancaire et un peu d'espèces" }
+        ]
+      }
+    ],
+
+    "phrases": [
+      { "cat": "Bases", "fr": "Bonjour", "zh": "你好", "py": "nǐ hǎo" },
+      { "cat": "Bases", "fr": "Merci", "zh": "谢谢", "py": "xièxie" },
+      { "cat": "Bases", "fr": "De rien", "zh": "不客气", "py": "bú kèqi" },
+      { "cat": "Bases", "fr": "Pardon, désolé", "zh": "对不起", "py": "duìbuqǐ" },
+      { "cat": "Bases", "fr": "Oui / Non", "zh": "是 / 不是", "py": "shì / bú shì" },
+      { "cat": "Bases", "fr": "Je ne parle pas chinois", "zh": "我不会说中文", "py": "wǒ bú huì shuō zhōngwén" },
+      { "cat": "Bases", "fr": "Je ne comprends pas", "zh": "我听不懂", "py": "wǒ tīng bu dǒng" },
+      { "cat": "Bases", "fr": "Vous parlez anglais ?", "zh": "你会说英语吗？", "py": "nǐ huì shuō yīngyǔ ma ?" },
+      { "cat": "Restaurant", "fr": "Le menu, s'il vous plaît", "zh": "请给我菜单", "py": "qǐng gěi wǒ càidān" },
+      { "cat": "Restaurant", "fr": "Je voudrais ceci", "zh": "我要这个", "py": "wǒ yào zhège" },
+      { "cat": "Restaurant", "fr": "Pas épicé", "zh": "不要辣", "py": "bú yào là" },
+      { "cat": "Restaurant", "fr": "Un peu épicé", "zh": "微辣", "py": "wēi là" },
+      { "cat": "Restaurant", "fr": "Nous sommes deux", "zh": "两个人", "py": "liǎng ge rén" },
+      { "cat": "Restaurant", "fr": "Une bouteille d'eau", "zh": "一瓶水", "py": "yì píng shuǐ" },
+      { "cat": "Restaurant", "fr": "C'est délicieux !", "zh": "很好吃！", "py": "hěn hǎochī !" },
+      { "cat": "Restaurant", "fr": "L'addition, s'il vous plaît", "zh": "买单", "py": "mǎidān" },
+      { "cat": "Achats", "fr": "Combien ça coûte ?", "zh": "多少钱？", "py": "duōshao qián ?" },
+      { "cat": "Achats", "fr": "C'est trop cher", "zh": "太贵了", "py": "tài guì le" },
+      { "cat": "Achats", "fr": "Un peu moins cher ?", "zh": "便宜一点吧？", "py": "piányi yìdiǎn ba ?" },
+      { "cat": "Achats", "fr": "Je peux payer avec Alipay ?", "zh": "可以用支付宝吗？", "py": "kěyǐ yòng zhīfùbǎo ma ?" },
+      { "cat": "Achats", "fr": "Vous acceptez la carte ?", "zh": "可以刷卡吗？", "py": "kěyǐ shuā kǎ ma ?" },
+      { "cat": "Transport", "fr": "Emmenez-moi à cette adresse", "zh": "请带我去这个地址", "py": "qǐng dài wǒ qù zhège dìzhǐ" },
+      { "cat": "Transport", "fr": "Arrêtez-vous ici", "zh": "请停在这里", "py": "qǐng tíng zài zhèlǐ" },
+      { "cat": "Transport", "fr": "Où est le métro ?", "zh": "地铁站在哪里？", "py": "dìtiě zhàn zài nǎlǐ ?" },
+      { "cat": "Transport", "fr": "Où sont les toilettes ?", "zh": "厕所在哪里？", "py": "cèsuǒ zài nǎlǐ ?" },
+      { "cat": "Transport", "fr": "À l'aéroport", "zh": "去机场", "py": "qù jīchǎng" },
+      { "cat": "Transport", "fr": "À la gare", "zh": "去火车站", "py": "qù huǒchē zhàn" },
+      { "cat": "Hôtel", "fr": "J'ai une réservation", "zh": "我有预订", "py": "wǒ yǒu yùdìng" },
+      { "cat": "Hôtel", "fr": "Peut-on laisser les bagages ?", "zh": "可以寄存行李吗？", "py": "kěyǐ jìcún xíngli ma ?" },
+      { "cat": "Hôtel", "fr": "Quel est le mot de passe du Wi-Fi ?", "zh": "WiFi密码是什么？", "py": "WiFi mìmǎ shì shénme ?" },
+      { "cat": "Urgence", "fr": "Au secours !", "zh": "救命！", "py": "jiùmìng !" },
+      { "cat": "Urgence", "fr": "Appelez une ambulance", "zh": "请叫救护车", "py": "qǐng jiào jiùhùchē" },
+      { "cat": "Urgence", "fr": "J'ai besoin d'un médecin", "zh": "我需要医生", "py": "wǒ xūyào yīshēng" },
+      { "cat": "Urgence", "fr": "Où est l'hôpital ?", "zh": "医院在哪里？", "py": "yīyuàn zài nǎlǐ ?" },
+      { "cat": "Urgence", "fr": "Une pharmacie", "zh": "药店", "py": "yàodiàn" },
+      { "cat": "Urgence", "fr": "Je suis perdu", "zh": "我迷路了", "py": "wǒ mílù le" },
+      { "cat": "Urgence", "fr": "J'ai perdu mon passeport", "zh": "我的护照丢了", "py": "wǒ de hùzhào diū le" }
+    ],
+
+    "metro": [
+      { "ville": "shanghai", "nom": "Métro de Shanghai", "fichier": "metro/shanghai.svg", "credit": "Yveltal, CC BY-SA 4.0, Wikimedia Commons", "lien": "https://service.shmetro.com/" },
+      { "ville": "chongqing", "nom": "Métro de Chongqing (déc. 2024)", "fichier": "metro/chongqing.svg", "credit": "Domaine public, Wikimedia Commons", "lien": "https://www.cqmetro.cn/" }
+    ]
+  }
 }

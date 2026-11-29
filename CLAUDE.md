@@ -56,6 +56,10 @@ Heures : toujours en **heure locale** du lieu, au format `HH:MM`. Dates : `AAAA-
 Fuseaux : `Asia/Shanghai` pour toute la Chine (UTC+8, sans heure d'été), `Europe/Zurich` pour Genève (UTC+1 en hiver).
 Dans une même journée, l'ordre est donné par `heure`, puis par le champ facultatif `ordre` (nombre).
 
+## Section `pratique` de voyage.json
+
+`urgences`, `consulats` (source : eda.admin.ch), `checklists` (listes par défaut ; ids `chk-…`/`val-…` stables, l'utilisateur peut en ajouter ou masquer dans l'app), `phrases` (`cat`, `fr`, `zh`, `py` = pinyin avec tons), `metro` (fichiers SVG dans `metro/`). Pour ajouter une phrase ou un élément de check-list, ajoute une ligne au même format.
+
 ## Données d'exemple
 
 Les éléments avec `"exemple": true` sont fictifs. Quand l'utilisateur demande de les supprimer, retire tous les objets portant `"exemple": true` dans `vols`, `hotels`, `activites` et `idees`, puis vérifie et publie.

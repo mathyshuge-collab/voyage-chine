@@ -4,6 +4,7 @@ import { TZ_CN, TZ_CH, fmtHeure, fmtJourLong, fmtJour, fmtJourCourt, fmtUtc, off
 import { prochains, enCours } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
 import { openFiche, amapUrl } from '../fiche.js';
+import { meteoJour, wmo } from '../meteo.js';
 
 let S = null;
 
@@ -15,6 +16,7 @@ export default {
     setInterval(() => { if (!document.hidden && root.classList.contains('active')) render(); }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
     app.on('etat', render);
+    app.on('meteo', render);
   },
   onShow() { render(); },
 };
@@ -27,7 +29,7 @@ function render() {
   if (ph.type === 'pendant') cards.push(dayCard(v, ph), nextCard(v, app, now), ...volsCards(v, ph.date), programmeCard(v, ph.date, app), hotelCard(v, ph.date));
   if (ph.type === 'apres') cards.push(finCard());
   cards.push(clocksCard(now));
-  if (ph.type === 'avant') cards.push(etapesCard(v), statsCard(v, app));
+  if (ph.type === 'avant') cards.push(meteoAvant(v, app), etapesCard(v), statsCard(v, app));
   S.body.replaceChildren(...cards.filter(Boolean));
 }
 
@@ -80,10 +82,27 @@ function statsCard(v, app) {
 
 function dayCard(v, ph) {
   const ville = v.villeForDate(ph.date);
+  const m = ville && meteoJour(S.app.meteo, ville.id, ph.date);
   return h('div', { class: 'card hero' },
     h('div', { class: 'card-label' }, `Jour ${ph.jour} sur ${v.days.length}`),
     h('div', { class: 'card-title', style: { fontSize: '34px' } }, ville ? ville.nom : 'En route'),
-    ville?.nomZh ? h('div', { class: 'card-sub zh' }, ville.nomZh) : null);
+    ville?.nomZh ? h('div', { class: 'card-sub zh' }, ville.nomZh) : null,
+    m ? h('div', { class: 'meteo-chip' }, `${m.normale ? '≈' : wmo(m.code).e} ${Math.round(m.tmax)}° · min ${Math.round(m.tmin)}°${m.pluie != null ? ` · 💧 ${m.pluie} %` : ''}${m.normale ? ' (moyenne de saison)' : ''}`) : null);
+}
+
+/** Avant le départ : météo prévue (ou moyenne de saison) à l'arrivée. */
+function meteoAvant(v, app) {
+  const villes = [...v.villes.values()];
+  const d = v.vols[0] ? v.vols[0].arrivee.slice(0, 10) : v.info.debut;
+  return h('div', { class: 'card' },
+    h('div', { class: 'card-label' }, `Météo à l’arrivée · ${fmtJourCourt(d)}`),
+    h('div', { class: 'meteo-row' }, villes.map((c) => {
+      const m = meteoJour(app.meteo, c.id, d);
+      return h('div', { class: 'meteo-city' },
+        h('div', { class: 'meteo-big' }, m ? `${m.normale ? '' : wmo(m.code).e + ' '}${Math.round(m.tmax)}°` : '—'),
+        h('div', { class: 'small muted' }, `${c.nom}${m ? ` · min ${Math.round(m.tmin)}°` : ''}`));
+    })),
+    h('div', { class: 'small muted', style: { marginTop: '8px' } }, 'Moyennes de saison tant que les prévisions (16 jours) ne couvrent pas la date.'));
 }
 
 /** Prochaine étape : compte à rebours, heure conseillée de départ, boutons taxi / Amap. */

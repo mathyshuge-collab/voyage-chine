@@ -3,6 +3,7 @@ import { loadVoyage, TZ_CN } from './data.js';
 import { store } from './store.js';
 import { $, setSons, chime } from './ui.js';
 import { initAlertes } from './alertes.js';
+import { getMeteo } from './meteo.js';
 import aujourdhui from './views/aujourdhui.js';
 import carte from './views/carte.js';
 import agenda from './views/agenda.js';
@@ -34,6 +35,8 @@ const app = {
     emit('reglages', k);
   },
   on(evt, fn) { (listeners[evt] ||= []).push(fn); },
+  emit,
+  meteo: null, // dernières prévisions (voir js/meteo.js)
   go: (tab) => show(tab),
 };
 window.app = app; // pratique pour déboguer
@@ -112,6 +115,15 @@ async function boot() {
   document.body.classList.add('ready');
   setTimeout(() => $('#splash')?.remove(), 700);
   store.persist();
+
+  // Météo : cache d'abord, puis mise à jour réseau si besoin (toutes les 3 h au plus)
+  const majMeteo = async (force) => {
+    const m = await getMeteo([...app.voyage.villes.values()], { force }).catch(() => null);
+    if (m) { app.meteo = m; emit('meteo'); }
+  };
+  majMeteo(false);
+  window.addEventListener('online', () => majMeteo(false));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) majMeteo(false); });
 }
 
 boot();

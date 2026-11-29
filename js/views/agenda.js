@@ -4,6 +4,7 @@ import { fmtJourComplet, fmtJourCourt, fmtDuree, fmtHeure, TZ_CN } from '../data
 import { programme } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
 import { openFiche, CITY_COLORS } from '../fiche.js';
+import { meteoJour, meteoTxt } from '../meteo.js';
 
 let S = null;
 
@@ -17,6 +18,7 @@ export default {
     swipe(S.content);
     render();
     app.on('etat', render);
+    app.on('meteo', render);
   },
   onShow() { render(); },
 };
@@ -54,6 +56,7 @@ function renderDay() {
   const head = h('div', { class: 'card day-head', style: { '--c': cityColor(v, ville) } },
     h('div', { class: 'card-label' }, `Jour ${v.dayNumber(d)} · ${ville ? ville.nom : v.hotels.length ? 'En route' : 'Ville à planifier'}`),
     h('div', { class: 'card-title' }, fmtJourComplet(d)),
+    (() => { const m = ville && meteoJour(app.meteo, ville.id, d); return m ? h('div', { class: 'meteo-chip' }, meteoTxt(m), m.normale ? h('span', { class: 'small muted' }, 'moyenne') : null) : null; })(),
     hot ? h('button', { class: 'day-hotel press', onclick: () => openFiche(app, hot.id) }, icon('bed'), h('span', null, hot.nom), icon('chevron', 'chev')) : null);
 
   const tl = h('div', { class: 'tl' });
