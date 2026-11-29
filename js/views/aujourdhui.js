@@ -1,6 +1,9 @@
 // Onglet « Aujourd'hui » : ce qui compte maintenant, en un coup d'œil.
-import { h, shell, icon, sheet, toggleRow, setSons } from '../ui.js';
+import { h, shell, icon, sheet, toggleRow, setSons, checkButton, taxi } from '../ui.js';
 import { TZ_CN, TZ_CH, fmtHeure, fmtJourLong, fmtJour, fmtJourCourt, fmtUtc, offsetMin, ymdIn } from '../data.js';
+import { prochains, enCours } from '../planning.js';
+import { trajetTxt } from '../trajet.js';
+import { openFiche, amapUrl } from '../fiche.js';
 
 let S = null;
 
@@ -21,7 +24,7 @@ function render() {
   S.sub.textContent = fmtJourLong(now, ph.type === 'pendant' ? TZ_CN : TZ_CH);
   const cards = [];
   if (ph.type === 'avant') cards.push(countdownCard(v, now));
-  if (ph.type === 'pendant') cards.push(dayCard(v, ph), ...volsCards(v, ph.date), hotelCard(v, ph.date), programmeCard(v, ph.date, app));
+  if (ph.type === 'pendant') cards.push(dayCard(v, ph), nextCard(v, app, now), ...volsCards(v, ph.date), programmeCard(v, ph.date, app), hotelCard(v, ph.date));
   if (ph.type === 'apres') cards.push(finCard());
   cards.push(clocksCard(now));
   if (ph.type === 'avant') cards.push(etapesCard(v), statsCard(v, app));
@@ -33,7 +36,7 @@ function countdownCard(v, now) {
   const ms = Math.max(0, v.start - now);
   const j = Math.floor(ms / 864e5), hh = Math.floor((ms % 864e5) / 36e5), mm = Math.floor((ms % 36e5) / 6e4);
   const num = (n, u) => h('span', null, h('span', { class: 'n' }, n), h('span', { class: 'u' }, u));
-  return h('div', { class: 'card hero' },
+  return h('div', { class: 'card hero press', onclick: () => f && openFiche(S.app, f.id) },
     h('div', { class: 'card-label' }, 'Départ dans'),
     h('div', { class: 'countdown' }, num(j, 'j'), num(hh, 'h'), num(mm, 'min')),
     f ? h('div', { class: 'card-sub' },
@@ -76,8 +79,40 @@ function dayCard(v, ph) {
     ville?.nomZh ? h('div', { class: 'card-sub zh' }, ville.nomZh) : null);
 }
 
+/** Prochaine étape : compte à rebours, heure conseillée de départ, boutons taxi / Amap. */
+function nextCard(v, app, now) {
+  const cur = enCours(v, app.etat, now);
+  const next = prochains(v, app.etat, now)[0];
+  if (!next && !cur) return null;
+  const rel = (ms) => {
+    const m = Math.round(ms / 60000);
+    if (m < 60) return `dans ${m} min`;
+    if (m < 24 * 60) return `dans ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+    return '';
+  };
+  const parts = [];
+  if (cur) parts.push(h('div', { class: 'now-line' }, h('span', { class: 'live-dot' }), `En cours : ${cur.ref.nom}`));
+  if (next) {
+    const nom = next.kind === 'vol' ? `Vol ${next.ref.numero} → ${next.ref.vers.ville}` : next.ref.nom;
+    const place = next.kind === 'vol' ? { ...next.ref.de, nom: next.ref.de.aeroport, nomZh: '', adresseZh: '' } : next.ref;
+    const leave = next.leaveAt;
+    const quand = rel(next.at - now) || `${fmtJour(next.date)} à ${next.heure}`;
+    parts.push(
+      h('div', { class: 'card-label' }, `À suivre · ${quand}`),
+      h('div', { class: 'card-title' }, nom),
+      h('div', { class: 'card-sub' }, [next.heure, next.ref.nomZh].filter(Boolean).join(' · ')),
+      leave ? h('div', { class: 'leave' + (leave <= now ? ' urgent' : '') },
+        leave <= now ? 'Il est temps de partir' : `Partir vers ${fmtHeure(leave, TZ_CN)}`,
+        next.trajet ? h('span', { class: 'muted' }, ' · ' + trajetTxt(next.trajet)) : next.kind === 'vol' ? h('span', { class: 'muted' }, ` · ${next.ref.de.fuseau !== next.ref.vers.fuseau ? '3' : '2'} h avant le vol`) : null) : null,
+      h('div', { class: 'mini-actions' },
+        next.ref.adresseZh ? h('button', { class: 'btn secondary press', onclick: (e) => { e.stopPropagation(); taxi(next.ref); } }, '🀄 Taxi') : null,
+        place.lat != null ? h('a', { class: 'btn secondary press', href: amapUrl(place), target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() }, '🧭 Amap') : null));
+  }
+  return h('div', { class: 'card next press', onclick: () => next && openFiche(app, next.ref.id) }, parts);
+}
+
 function volsCards(v, date) {
-  return v.volsForDate(date).map((f) => h('div', { class: 'card' },
+  return v.volsForDate(date).map((f) => h('div', { class: 'card press', onclick: () => openFiche(S.app, f.id) },
     h('div', { class: 'card-label' }, icon('plane'), `Vol ${f.numero}`),
     h('div', { class: 'card-title' }, `${f.de.iata} → ${f.vers.iata}`),
     h('div', { class: 'card-sub' },
@@ -87,21 +122,28 @@ function volsCards(v, date) {
 function hotelCard(v, date) {
   const hot = v.hotelForNight(date);
   if (!hot) return null;
-  return h('div', { class: 'card' },
+  return h('div', { class: 'card press', onclick: () => openFiche(S.app, hot.id) },
     h('div', { class: 'card-label' }, icon('bed'), 'Hôtel ce soir'),
     h('div', { class: 'card-title' }, hot.nom),
     h('div', { class: 'card-sub zh', style: { fontSize: '17px', color: 'var(--label)' } }, hot.nomZh),
-    h('div', { class: 'card-sub zh' }, hot.adresseZh));
+    h('div', { class: 'card-sub zh' }, hot.adresseZh),
+    h('div', { class: 'mini-actions' },
+      h('button', { class: 'btn press', onclick: (e) => { e.stopPropagation(); taxi(hot); } }, '🀄 Mode taxi'),
+      h('a', { class: 'btn secondary press', href: amapUrl(hot), target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() }, '🧭 Amap')));
 }
 
 function programmeCard(v, date, app) {
   const items = v.itemsForDate(date, app.etat);
   if (!items.length) return h('div', { class: 'card' }, h('div', { class: 'card-label' }, 'Programme'), h('div', { class: 'muted' }, 'Journée libre.'));
-  return h('div', { class: 'card' }, h('div', { class: 'card-label' }, 'Programme'),
-    h('div', { class: 'list' }, items.map((a) => h('div', { class: 'row' },
-      h('div', { class: 'time' }, a.heure || '—'),
-      h('div', { class: 'emoji' }, v.cat(a.categorie).emoji),
-      h('div', { class: 'grow' }, h('div', { class: 'title' }, a.nom), h('div', { class: 'sub zh' }, a.nomZh || ''))))));
+  return h('div', { class: 'card' }, h('div', { class: 'card-label' }, 'Programme du jour'),
+    h('div', { class: 'list' }, items.map((a) => {
+      const fait = !!app.etat.get(a.id)?.fait;
+      return h('div', { class: 'row press' + (fait ? ' fait' : ''), onclick: () => openFiche(app, a.id) },
+        h('div', { class: 'time' }, a.heure || '—'),
+        h('div', { class: 'emoji' }, v.cat(a.categorie).emoji),
+        h('div', { class: 'grow' }, h('div', { class: 'title' }, a.nom), h('div', { class: 'sub zh' }, a.nomZh || '')),
+        checkButton(fait, (on) => app.patchEtat(a.id, { fait: on, faitLe: on ? new Date().toISOString() : null })));
+    })));
 }
 
 function finCard() {

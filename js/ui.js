@@ -8,7 +8,7 @@ export function h(tag, props, ...kids) {
   for (const [k, v] of Object.entries(props || {})) {
     if (v == null || v === false) continue;
     if (k === 'class') el.className = v;
-    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k === 'style' && typeof v === 'object') { for (const [sk, sv] of Object.entries(v)) sk.startsWith('--') ? el.style.setProperty(sk, sv) : (el.style[sk] = sv); }
     else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
     else if (k === 'html') el.innerHTML = v;
     else el.setAttribute(k, v === true ? '' : v);
@@ -113,6 +113,48 @@ export function toggleRow(label, checked, onChange, sub = '') {
     h('span', { class: 'switch' }, input, h('span')));
 }
 
+/** Petit message temporaire en bas de l'écran. */
+export function toast(msg) {
+  const t = h('div', { class: 'toast', role: 'status' }, msg);
+  document.body.append(t);
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 2600);
+}
+
+/** Contrôle segmenté iOS. options = [[valeur, libellé], …] */
+export function segmented(options, value, onChange) {
+  const el = h('div', { class: 'segmented', role: 'tablist' });
+  for (const [v, label] of options) {
+    el.append(h('button', {
+      class: v === value ? 'on' : '', role: 'tab', 'data-v': v,
+      onclick: () => { for (const b of el.children) b.classList.toggle('on', b.dataset.v === v); onChange(v); },
+    }, label));
+  }
+  return el;
+}
+
+/** Bouton rond « fait ». */
+export function checkButton(done, onToggle) {
+  return h('button', {
+    class: 'check press' + (done ? ' on' : ''), 'aria-label': done ? 'Marquer comme à faire' : 'Marquer comme fait',
+    onclick: (e) => { e.stopPropagation(); onToggle(!done); },
+  }, h('span', { class: 'check-ic', html: '<svg viewBox="0 0 24 24" fill="none"><path d="m6 12.5 4 4 8-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' }));
+}
+
+/** Mode taxi : adresse en chinois, en très gros, plein écran, à montrer au chauffeur. */
+export function taxi({ nom, nomZh, adresseZh }) {
+  const fit = (s, base) => `${Math.max(26, Math.min(base, Math.floor(base * 12 / Math.max(6, [...(s || '')].length))))}px`;
+  const ov = h('div', { class: 'taxi', role: 'dialog', 'aria-label': 'Mode taxi' },
+    h('div', { class: 'taxi-ask zh' }, '您好，请带我去：'),
+    nomZh ? h('div', { class: 'taxi-name zh', style: { fontSize: fit(nomZh, 64) } }, nomZh) : null,
+    adresseZh ? h('div', { class: 'taxi-addr zh', style: { fontSize: fit(adresseZh, 52) } }, adresseZh) : null,
+    h('div', { class: 'taxi-fr' }, nom || ''),
+    h('div', { class: 'taxi-thanks zh' }, '谢谢！'),
+    h('button', { class: 'taxi-close press', onclick: () => { ov.classList.remove('show'); setTimeout(() => ov.remove(), 350); } }, 'Fermer'));
+  document.body.append(ov);
+  requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('show')));
+}
+
 // ---------- Sons discrets au toucher (désactivés par défaut) ----------
 let sons = false, actx = null;
 export function setSons(v, retour = false) { sons = !!v; if (sons && retour) tick(); }
@@ -133,6 +175,24 @@ function tick() {
     o.start(t); o.stop(t + 0.06);
   } catch { /* pas de son, tant pis */ }
 }
+/** Petit carillon (alerte de départ), seulement si les sons sont activés. */
+export function chime() {
+  if (!sons) return;
+  try {
+    actx ||= new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    [880, 1318].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * 0.16);
+      g.gain.exponentialRampToValueAtTime(0.06, t + i * 0.16 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.16 + 0.5);
+      o.connect(g).connect(actx.destination);
+      o.start(t + i * 0.16); o.stop(t + i * 0.16 + 0.55);
+    });
+  } catch { /* rien */ }
+}
+
 document.addEventListener('pointerdown', (e) => {
   if (e.target.closest('button, .press, [role=button], label.switch')) tick();
 }, { passive: true });

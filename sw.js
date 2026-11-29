@@ -1,7 +1,7 @@
 // Service worker : fait fonctionner l'app hors ligne.
 // ⚠️ Changer VERSION à chaque modification du CODE (html, css, js, icônes).
 //    Inutile pour data/voyage.json : il est toujours pris sur le réseau en priorité.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = 'shell-' + VERSION;
 const DATA_CACHE = 'data';
 
@@ -14,6 +14,10 @@ const SHELL = [
   'js/data.js',
   'js/store.js',
   'js/ui.js',
+  'js/trajet.js',
+  'js/planning.js',
+  'js/fiche.js',
+  'js/alertes.js',
   'js/views/aujourdhui.js',
   'js/views/carte.js',
   'js/views/agenda.js',

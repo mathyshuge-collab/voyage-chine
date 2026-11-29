@@ -1,7 +1,8 @@
 // Démarrage de l'app : données, stockage local, onglets, écran de démarrage.
 import { loadVoyage, TZ_CN } from './data.js';
 import { store } from './store.js';
-import { $, setSons } from './ui.js';
+import { $, setSons, chime } from './ui.js';
+import { initAlertes } from './alertes.js';
 import aujourdhui from './views/aujourdhui.js';
 import carte from './views/carte.js';
 import agenda from './views/agenda.js';
@@ -103,6 +104,8 @@ async function boot() {
 
   for (const b of document.querySelectorAll('#tabbar button')) b.addEventListener('click', () => show(b.dataset.tab));
   show('aujourdhui');
+  app.alerteSon = chime;
+  initAlertes(app);
 
   await minSplash;
   document.body.classList.add('ready');
