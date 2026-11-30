@@ -1,7 +1,7 @@
 // Service worker : fait fonctionner l'app hors ligne.
 // ⚠️ Changer VERSION à chaque modification du CODE (html, css, js, icônes).
 //    Inutile pour data/voyage.json : il est toujours pris sur le réseau en priorité.
-const VERSION = 'v11';
+const VERSION = 'v12';
 const SHELL_CACHE = 'shell-' + VERSION;
 const DATA_CACHE = 'data';
 const TILES_CACHE = 'tiles'; // fonds de carte et ressources lourdes : conservé d'une version à l'autre
@@ -26,6 +26,12 @@ const SHELL = [
   'js/taux.js',
   'js/viewer.js',
   'js/sauvegarde.js',
+  'js/air.js',
+  'js/theme.js',
+  'js/decouverte.js',
+  'js/menus.js',
+  'js/voix.js',
+  'plats/img/neutre.svg',
   'js/views/aujourdhui.js',
   'js/views/carte.js',
   'js/views/agenda.js',
@@ -51,7 +57,9 @@ self.addEventListener('install', (e) => {
     // cache: 'reload' évite de reprendre une vieille copie du cache HTTP de GitHub Pages
     await c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
     const d = await caches.open(DATA_CACHE);
-    try { const r = await fetch('data/voyage.json', { cache: 'no-store' }); if (r.ok) await d.put('data/voyage.json', r); } catch {}
+    for (const f of ['data/voyage.json', 'data/plats.json']) {
+      try { const r = await fetch(f, { cache: 'no-store' }); if (r.ok) await d.put(f, r); } catch {}
+    }
     await self.skipWaiting();
   })());
 });
@@ -72,15 +80,17 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return; // météo, taux de change… gérés par l'app
 
   // Données du voyage : réseau d'abord (pour voir mes mises à jour), sinon dernière copie.
-  if (url.pathname.endsWith('/data/voyage.json')) {
+  const dataFile = ['/data/voyage.json', '/data/plats.json'].find((f) => url.pathname.endsWith(f));
+  if (dataFile) {
+    const key = dataFile.slice(1);
     e.respondWith((async () => {
       const c = await caches.open(DATA_CACHE);
       try {
         const r = await Promise.race([fetch(req, { cache: 'no-store' }), timeout(5000)]);
-        if (r.ok) { await c.put('data/voyage.json', r.clone()); return r; }
+        if (r.ok) { await c.put(key, r.clone()); return r; }
         throw new Error(r.status);
       } catch {
-        return (await c.match('data/voyage.json')) || new Response('{}', { status: 503 });
+        return (await c.match(key)) || new Response('{}', { status: 503 });
       }
     })());
     return;
@@ -112,7 +122,7 @@ self.addEventListener('fetch', (e) => {
     if (hit) return hit;
     const r = await fetch(req);
     if (r.ok && r.type === 'basic' && !req.headers.has('range')) {
-      const c = await caches.open(url.pathname.includes('/vendor/') || url.pathname.includes('/metro/') ? TILES_CACHE : SHELL_CACHE);
+      const c = await caches.open(url.pathname.includes('/vendor/') || url.pathname.includes('/metro/') || url.pathname.includes('/plats/') ? TILES_CACHE : SHELL_CACHE);
       c.put(req, r.clone());
     }
     return r;

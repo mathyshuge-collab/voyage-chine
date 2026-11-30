@@ -19,10 +19,16 @@
 
   "affichage": { "couleurIdees": "#EEF3FA", "couleurHotels": "#FFFFFF" },
 
+  "themes": {
+    "neutre":    { "nom": "Néon",      "accent": "#3DF5FF", "accent2": "#B44DFF", "accent3": "#FF3DBE", "accentClair": "#0097C4", "encre": "#011318" },
+    "chongqing": { "nom": "Chongqing", "accent": "#FF4A3D", "accent2": "#FF9A1F", "accent3": "#FF2E6E", "accentClair": "#D93A2B", "encre": "#FFFFFF" },
+    "shanghai":  { "nom": "Shanghai",  "accent": "#4D8DFF", "accent2": "#A04DFF", "accent3": "#3DD5FF", "accentClair": "#2F6FE0", "encre": "#FFFFFF" }
+  },
+
   "villes": [
-    { "id": "chongqing", "nom": "Chongqing", "nomZh": "重庆", "lat": 29.563, "lng": 106.5516, "fuseau": "Asia/Shanghai" },
-    { "id": "shanghai", "nom": "Shanghai", "nomZh": "上海", "lat": 31.2304, "lng": 121.4737, "fuseau": "Asia/Shanghai" },
-    { "id": "chengdu", "nom": "Chengdu", "nomZh": "成都", "lat": 30.6598, "lng": 104.0657, "fuseau": "Asia/Shanghai" }
+    { "id": "chongqing", "nom": "Chongqing", "nomZh": "重庆", "theme": "chongqing", "lat": 29.563, "lng": 106.5516, "fuseau": "Asia/Shanghai" },
+    { "id": "shanghai", "nom": "Shanghai", "nomZh": "上海", "theme": "shanghai", "lat": 31.2304, "lng": 121.4737, "fuseau": "Asia/Shanghai" },
+    { "id": "chengdu", "nom": "Chengdu", "nomZh": "成都", "theme": "chongqing", "lat": 30.6598, "lng": 104.0657, "fuseau": "Asia/Shanghai" }
   ],
 
   "jours": {

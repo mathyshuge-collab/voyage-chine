@@ -7,11 +7,12 @@
 //   journal    date AAAA-MM-JJ → { texte, photo (Blob) }
 //   documents  id → { nom, type, blob, lie (id d'élément), ajouteLe }
 //   prive      clé → infos sensibles (codes de réservation, assurance…)
-//   cache      clé → données réseau gardées hors ligne (météo, taux de change)
+//   cache      clé → données réseau gardées hors ligne (météo, air, taux de change)
+//   trace      horodatage → { lat, lng, acc } : positions GPS (carte à découvrir)
 
 const DB_NAME = 'voyage-chine';
-const DB_VERSION = 1;
-export const STORES = ['etat', 'reglages', 'depenses', 'journal', 'documents', 'prive', 'cache'];
+const DB_VERSION = 2; // v2 : ajout du magasin « trace » (carte à découvrir)
+export const STORES = ['etat', 'reglages', 'depenses', 'journal', 'documents', 'prive', 'cache', 'trace'];
 
 let dbp = null;
 function open() {

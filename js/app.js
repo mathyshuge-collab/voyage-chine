@@ -4,6 +4,9 @@ import { store } from './store.js';
 import { $, h, setSons, chime, toast, play, typeText } from './ui.js';
 import { initAlertes } from './alertes.js';
 import { getMeteo } from './meteo.js';
+import { getAir } from './air.js';
+import { initTheme } from './theme.js';
+import { initDecouverte } from './decouverte.js';
 import aujourdhui from './views/aujourdhui.js';
 import carte from './views/carte.js';
 import agenda from './views/agenda.js';
@@ -121,6 +124,8 @@ async function boot() {
     return;
   }
   setSons(!!app.reglages.sons);
+  await initDecouverte(app);
+  initTheme(app);
   typeText($('#splash-msg'), await splashMessage());
 
   for (const b of document.querySelectorAll('#tabbar button')) b.addEventListener('click', () => show(b.dataset.tab));
@@ -138,6 +143,8 @@ async function boot() {
   const majMeteo = async (force) => {
     const m = await getMeteo([...app.voyage.villes.values()], { force }).catch(() => null);
     if (m) { app.meteo = m; emit('meteo'); }
+    const a = await getAir([...app.voyage.villes.values()], { force }).catch(() => null);
+    if (a) { app.air = a; emit('meteo'); }
   };
   majMeteo(false);
   window.addEventListener('online', () => majMeteo(false));

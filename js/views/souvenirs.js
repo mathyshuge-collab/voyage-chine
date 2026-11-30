@@ -5,6 +5,8 @@ import { programme } from '../planning.js';
 import { distanceKm } from '../trajet.js';
 import { getTaux, fmtCHF, fmtCNY } from '../taux.js';
 import { ouvrirSauvegarde } from '../sauvegarde.js';
+import { kmPied, pourcentages, tracePoints } from '../decouverte.js';
+import { statsPlats } from '../menus.js';
 
 let S = null;
 
@@ -131,7 +133,9 @@ async function stats() {
   const villes = new Set(v.days.filter((d) => !today || d <= today).map((d) => v.villeForDate(d)?.id).filter(Boolean));
   const topCat = [...parCat].sort((a, b) => b[1] - a[1])[0];
   const topDep = [...depCat].sort((a, b) => b[1] - a[1])[0];
-  return { ph, kmVol, hVol, nVols: volsFaits.length, kmSol, lieux, topCat, totCHF, cny: totCHF * taux.cnyParChf, topDep, joursPasses, nJours: v.days.length, villes: villes.size, nJournal: journalE.length, photos };
+  const pied = kmPied(), decouv = pourcentages(v).filter((x) => x.pct > 0 || tracePoints().length);
+  const plats = await statsPlats(app);
+  return { pied, decouv, trace: tracePoints().length, plats, ph, kmVol, hVol, nVols: volsFaits.length, kmSol, lieux, topCat, totCHF, cny: totCHF * taux.cnyParChf, topDep, joursPasses, nJours: v.days.length, villes: villes.size, nJournal: journalE.length, photos };
 }
 
 const DEP_NOMS = { bouffe: 'Repas', transport: 'Transport', hebergement: 'Hébergement', visite: 'Visites', shopping: 'Shopping', autre: 'Autre' };
@@ -148,7 +152,13 @@ async function recapCard() {
     h('div', { class: 'card' }, h('div', { class: 'grid-2 recap-grid' },
       stat(`${km(s.kmVol)} km`, 'en avion'), stat(`${km(s.kmSol)} km`, 'sur place (estimé)'),
       stat(s.lieux, 'lieux visités'), stat(fmtCHF(s.totCHF), 'dépensés (ma part)'),
-      stat(s.nVols, 'vols'), stat(s.nJournal, 'jours dans le journal'))));
+      stat(s.nVols, 'vols'), stat(s.nJournal, 'jours dans le journal'),
+      stat(`${s.pied.toFixed(1).replace('.', ',')} km`, 'à pied (trace GPS)'), stat(s.plats.goutes, 'plats goûtés'))),
+    s.trace ? h('div', { class: 'card' }, h('div', { class: 'card-label' }, 'Carte à découvrir'),
+      h('div', { class: 'stack', style: { gap: '10px' } }, s.decouv.map((x) => h('div', null,
+        h('div', { class: 'decouv-l' }, h('span', null, x.ville.nom), h('span', null, `${x.pct.toFixed(1).replace('.', ',')} %`)),
+        h('div', { class: 'progress' }, h('span', { style: { width: Math.min(100, x.pct) + '%' } })))))) :
+      h('div', { class: 'card muted small' }, '🌫️ Active « Carte à découvrir » dans les réglages (roue dentée) pour suivre les kilomètres à pied et les zones découvertes.'));
 }
 const stat = (n, l) => h('div', { class: 'stat', style: { textAlign: 'left' } }, h('div', { class: 'n', style: { fontSize: '24px' } }, n), h('div', { class: 'l' }, l));
 
@@ -163,9 +173,11 @@ function wrapped(s) {
     { bg: ['#059669', '#0f766e'], emoji: '🚶', big: `${km(s.kmSol)} km`, sub: 'parcourus sur place', small: 'estimation d’après les trajets entre les étapes' },
     { bg: ['#db2777', '#7c3aed'], emoji: '📍', big: String(s.lieux), sub: `lieu${s.lieux > 1 ? 'x' : ''} visité${s.lieux > 1 ? 's' : ''}`, small: cat ? `surtout ${cat.emoji} ${cat.nom} (${s.topCat[1]})` : '' },
     { bg: ['#ea580c', '#b91c1c'], emoji: '💰', big: fmtCHF(s.totCHF), sub: `≈ ${fmtCNY(s.cny)} · ma part`, small: s.topDep ? `poste n° 1 : ${DEP_NOMS[s.topDep[0]] || s.topDep[0]}${s.joursPasses ? ` · ${fmtCHF(s.totCHF / s.joursPasses)} par jour` : ''}` : '' },
+    s.trace ? { bg: ['#0f766e', '#1e1b4b'], emoji: '🌫️', big: `${s.pied.toFixed(1).replace('.', ',')} km`, sub: 'à pied, d’après ta trace', small: s.decouv.filter((x) => x.pct >= 0.5).map((x) => `${x.ville.nom} découverte à ${Math.round(x.pct)} %`).join(' · ') } : null,
+    s.plats.goutes ? { bg: ['#c2410c', '#831843'], emoji: '🥢', big: String(s.plats.goutes), sub: `plat${s.plats.goutes > 1 ? 's' : ''} goûté${s.plats.goutes > 1 ? 's' : ''}`, small: s.plats.coeur ? `coup de cœur : ${s.plats.coeur.zh} · ${s.plats.coeur.fr}` : '' } : null,
     { bg: ['#4338ca', '#0f172a'], emoji: '📸', big: String(s.nJournal), sub: `jour${s.nJournal > 1 ? 's' : ''} raconté${s.nJournal > 1 ? 's' : ''} dans le journal`, photos: urls },
     { bg: ['#111827', '#7f1d1d'], big: '再见', sub: 'zàijiàn · à bientôt, la Chine', share: true },
-  ];
+  ].filter(Boolean);
   let i = 0, timer = null;
   const bars = h('div', { class: 'w-bars' }, slides.map(() => h('div', { class: 'w-bar' }, h('span'))));
   const stage = h('div', { class: 'w-stage' });

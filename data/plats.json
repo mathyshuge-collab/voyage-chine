@@ -1,0 +1,3625 @@
+{
+ "maj": "2026-11-30",
+ "plats": [
+  {
+   "id": "huoguo",
+   "zh": "重庆火锅",
+   "py": "chóngqìng huǒguō",
+   "fr": "Fondue de Chongqing",
+   "region": "Chongqing",
+   "piment": 3,
+   "allergenes": [],
+   "desc": "Marmite bouillonnante de bouillon au suif de bœuf, piments et poivre du Sichuan, où l’on cuit soi-même viandes, abats et légumes. Le plat emblématique de Chongqing, à partager.",
+   "ingredients": [
+    "suif de bœuf",
+    "piments séchés",
+    "poivre du Sichuan",
+    "viandes",
+    "abats",
+    "légumes"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Fondue_chinoise",
+   "photo": {
+    "fichier": "plats/img/912564c2d8.jpg",
+    "auteur": "Praneeth Thalla",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_Pot.jpg"
+   }
+  },
+  {
+   "id": "yuanyang-guo",
+   "zh": "鸳鸯锅",
+   "py": "yuānyāng guō",
+   "fr": "Fondue yin-yang",
+   "region": "Chongqing",
+   "piment": 2,
+   "allergenes": [],
+   "desc": "Marmite séparée en deux : un côté au bouillon rouge très épicé, l’autre au bouillon clair. Idéal pour goûter sans se brûler la langue.",
+   "ingredients": [
+    "bouillon épicé",
+    "bouillon clair",
+    "viandes",
+    "légumes"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Fondue_chinoise",
+   "photo": {
+    "fichier": "plats/img/912564c2d8.jpg",
+    "auteur": "Praneeth Thalla",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_Pot.jpg"
+   }
+  },
+  {
+   "id": "maodu",
+   "zh": "毛肚",
+   "py": "máodù",
+   "fr": "Panse de bœuf (fondue)",
+   "region": "Chongqing",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Feuillets de panse de bœuf, l’ingrédient star de la fondue de Chongqing. On les trempe 10 à 15 secondes dans le bouillon : ils restent croquants.",
+   "ingredients": [
+    "panse de bœuf"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Tripes",
+   "photo": {
+    "fichier": "plats/img/6c173f016c.jpg",
+    "auteur": "Lucarelli",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Trippa.jpg"
+   }
+  },
+  {
+   "id": "yachang",
+   "zh": "鸭肠",
+   "py": "yācháng",
+   "fr": "Intestins de canard (fondue)",
+   "region": "Chongqing",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Longs rubans d’intestin de canard à plonger quelques secondes dans la fondue. Texture croquante très appréciée localement.",
+   "ingredients": [
+    "intestins de canard"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%B8%AD%E8%82%A0",
+   "photo": {
+    "fichier": "plats/img/9215116786.jpg",
+    "auteur": "François Nguyen",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Water-cured_duck_intestines_(2).jpg"
+   }
+  },
+  {
+   "id": "huanghou",
+   "zh": "黄喉",
+   "py": "huánghóu",
+   "fr": "Aorte de bœuf (fondue)",
+   "region": "Chongqing",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Morceaux d’aorte de bœuf ou de porc, croquants et sans goût fort, classiques de la fondue. Cuisson rapide.",
+   "ingredients": [
+    "aorte de bœuf"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%BB%84%E5%96%89",
+   "photo": {
+    "fichier": "plats/img/80fec62bca.jpg",
+    "auteur": "François Nguyen",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Watery_yellow_throats.jpg"
+   }
+  },
+  {
+   "id": "nen-niurou",
+   "zh": "嫩牛肉",
+   "py": "nèn niúròu",
+   "fr": "Bœuf tendre mariné (fondue)",
+   "region": "Chongqing",
+   "piment": 1,
+   "allergenes": [],
+   "desc": "Fines tranches de bœuf marinées, souvent au poivre ou au piment, à cuire dans la fondue. Une valeur sûre.",
+   "ingredients": [
+    "bœuf",
+    "marinade",
+    "épices"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E5%AB%A9%E7%89%9B%E8%82%89",
+   "photo": null
+  },
+  {
+   "id": "xiahua",
+   "zh": "虾滑",
+   "py": "xiā huá",
+   "fr": "Pâte de crevettes (fondue)",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Farce de crevettes que l’on forme en boulettes à la cuillère directement dans le bouillon. Moelleux et doux.",
+   "ingredients": [
+    "crevettes",
+    "fécule"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E8%99%BE%E6%BB%91",
+   "photo": null
+  },
+  {
+   "id": "wucanrou",
+   "zh": "午餐肉",
+   "py": "wǔcān ròu",
+   "fr": "Viande en conserve (fondue)",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Tranches de viande de porc en conserve façon « luncheon meat », très populaires dans la fondue et les plats sautés.",
+   "ingredients": [
+    "porc",
+    "fécule"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Assiette_anglaise",
+   "photo": {
+    "fichier": "plats/img/283d309e9f.jpg",
+    "auteur": "Bi-frie (talk)",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:13-08-31-wien-redaktionstreffen-EuT-by-Bi-frie-168.jpg"
+   }
+  },
+  {
+   "id": "kuanfen",
+   "zh": "宽粉",
+   "py": "kuān fěn",
+   "fr": "Larges vermicelles (fondue)",
+   "region": "Chongqing",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Larges nouilles transparentes de patate douce, élastiques, qui absorbent le bouillon épicé.",
+   "ingredients": [
+    "fécule de patate douce"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E5%AE%BD%E7%B2%89",
+   "photo": null
+  },
+  {
+   "id": "xiaomian",
+   "zh": "重庆小面",
+   "py": "chóngqìng xiǎomiàn",
+   "fr": "Petites nouilles de Chongqing",
+   "region": "Chongqing",
+   "piment": 3,
+   "allergenes": [
+    "gluten",
+    "arachides"
+   ],
+   "desc": "Le petit-déjeuner des Chongqingais : nouilles de blé dans une sauce d’huile pimentée, poivre du Sichuan, cacahuètes et légumes verts. Simple, brûlant et addictif.",
+   "ingredients": [
+    "nouilles de blé",
+    "huile pimentée",
+    "poivre du Sichuan",
+    "cacahuètes",
+    "ciboule"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Chongqing_noodles",
+   "photo": {
+    "fichier": "plats/img/e976b6d648.jpg",
+    "auteur": "Guilhem Vellut from Paris, France",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ChongQing_Noodles,_Sucr%C3%A9pic%C3%A9,_Paris_001.jpg"
+   }
+  },
+  {
+   "id": "wanzamian",
+   "zh": "豌杂面",
+   "py": "wān zá miàn",
+   "fr": "Nouilles aux pois jaunes et porc haché",
+   "region": "Chongqing",
+   "piment": 2,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Nouilles garnies de pois jaunes fondants et de porc haché sauté, avec la sauce pimentée de Chongqing. Plus doux et réconfortant que le xiaomian.",
+   "ingredients": [
+    "nouilles de blé",
+    "pois jaunes",
+    "porc haché",
+    "huile pimentée"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E8%B1%8C%E6%9D%82%E9%9D%A2",
+   "photo": {
+    "fichier": "plats/img/eb7a97584f.jpg",
+    "auteur": "NAN LIU",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wanzamian.jpg"
+   }
+  },
+  {
+   "id": "mapo-doufu",
+   "zh": "麻婆豆腐",
+   "py": "mápó dòufu",
+   "fr": "Mapo tofu",
+   "region": "Sichuan",
+   "piment": 3,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Tofu soyeux mijoté dans une sauce rouge au doubanjiang (pâte de fèves pimentée), viande hachée et poivre du Sichuan. Piquant et engourdissant, à manger avec du riz.",
+   "ingredients": [
+    "tofu",
+    "viande hachée",
+    "doubanjiang",
+    "poivre du Sichuan"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Mapo_doufu",
+   "photo": {
+    "fichier": "plats/img/8806d3cfeb.jpg",
+    "auteur": "ZhengZhou",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chen_Mapo_Tofu.jpg"
+   }
+  },
+  {
+   "id": "gongbao-jiding",
+   "zh": "宫保鸡丁",
+   "py": "gōngbǎo jīdīng",
+   "fr": "Poulet kung pao",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "arachides"
+   ],
+   "desc": "Dés de poulet sautés avec piments séchés, cacahuètes grillées et une sauce légèrement sucrée-acide. Un classique accessible.",
+   "ingredients": [
+    "poulet",
+    "cacahuètes",
+    "piments séchés",
+    "poivre du Sichuan",
+    "ciboule"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Poulet_imp%C3%A9rial",
+   "photo": {
+    "fichier": "plats/img/c22a2e9d1b.jpg",
+    "auteur": "Steven G. Johnson",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg"
+   }
+  },
+  {
+   "id": "laziji",
+   "zh": "辣子鸡",
+   "py": "làzǐ jī",
+   "fr": "Poulet épicé de Geleshan",
+   "region": "Chongqing",
+   "piment": 3,
+   "allergenes": [],
+   "desc": "Petits morceaux de poulet frits, cachés dans une montagne de piments séchés et de poivre du Sichuan. On cherche le poulet au milieu des piments, on ne mange pas ceux-ci.",
+   "ingredients": [
+    "poulet",
+    "piments séchés",
+    "poivre du Sichuan",
+    "sésame"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Laziji",
+   "photo": {
+    "fichier": "plats/img/9e553a21fe.jpg",
+    "auteur": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laziji_at_Beijing_Yibin_Hostel_(20210625111300).jpg"
+   }
+  },
+  {
+   "id": "hongyou-chaoshou",
+   "zh": "红油抄手",
+   "py": "hóngyóu chāoshǒu",
+   "fr": "Wontons à l’huile pimentée",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Raviolis de porc à pâte fine nappés d’huile pimentée, de sauce soja et d’ail. Les « chaoshou » sont le nom sichuanais des wontons.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "huile pimentée",
+    "ail",
+    "sauce soja"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Wonton",
+   "photo": {
+    "fichier": "plats/img/397b9735b9.jpg",
+    "auteur": "Sumit Surai",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pork_Steamed_Wontons.jpg"
+   }
+  },
+  {
+   "id": "dandanmian",
+   "zh": "担担面",
+   "py": "dàndàn miàn",
+   "fr": "Nouilles dan dan",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "gluten",
+    "porc",
+    "arachides"
+   ],
+   "desc": "Nouilles avec porc haché croustillant, légumes saumurés et sauce pimentée au sésame. Vendues autrefois par des marchands ambulants portant une palanche.",
+   "ingredients": [
+    "nouilles",
+    "porc haché",
+    "sésame",
+    "huile pimentée",
+    "légumes saumurés"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Dandan_mian",
+   "photo": {
+    "fichier": "plats/img/d2a8e4662f.jpg",
+    "auteur": "Steven G. Johnson",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dan-dan_noodles,_Shanghai.jpg"
+   }
+  },
+  {
+   "id": "tianshuimian",
+   "zh": "甜水面",
+   "py": "tiánshuǐ miàn",
+   "fr": "Nouilles « eau sucrée »",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "gluten",
+    "arachides"
+   ],
+   "desc": "Grosses nouilles épaisses servies froides dans une sauce sucrée, pimentée et à l’ail. Un en-cas de Chengdu au goût surprenant.",
+   "ingredients": [
+    "nouilles épaisses",
+    "sauce soja sucrée",
+    "huile pimentée",
+    "ail"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E7%94%9C%E6%B0%B4%E9%9D%A2",
+   "photo": null
+  },
+  {
+   "id": "zhong-shuijiao",
+   "zh": "钟水饺",
+   "py": "zhōng shuǐjiǎo",
+   "fr": "Raviolis Zhong",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Raviolis au porc de Chengdu nappés d’une sauce soja sucrée, d’huile pimentée et d’ail.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "sauce soja sucrée",
+    "huile pimentée",
+    "ail"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%92%9F%E6%B0%B4%E9%A5%BA",
+   "photo": null
+  },
+  {
+   "id": "long-chaoshou",
+   "zh": "龙抄手",
+   "py": "lóng chāoshǒu",
+   "fr": "Wontons Long en bouillon",
+   "region": "Sichuan",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Wontons de Chengdu servis dans un bouillon clair parfumé. La version douce des chaoshou.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "bouillon"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%BE%99%E6%8A%84%E6%89%8B",
+   "photo": {
+    "fichier": "plats/img/da17892908.jpg",
+    "auteur": "地底深山",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Didishenshan13.jpg"
+   }
+  },
+  {
+   "id": "shuizhuyu",
+   "zh": "水煮鱼",
+   "py": "shuǐzhǔ yú",
+   "fr": "Poisson poché à l’huile pimentée",
+   "region": "Sichuan",
+   "piment": 3,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Filets de poisson tendres pochés puis recouverts d’huile brûlante, de piments et de poivre du Sichuan. Spectaculaire et très épicé.",
+   "ingredients": [
+    "poisson",
+    "piments séchés",
+    "poivre du Sichuan",
+    "pousses de soja"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Shuizhu",
+   "photo": {
+    "fichier": "plats/img/add2587793.jpg",
+    "auteur": "Liu Nan",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shuizhuniurou.jpg"
+   }
+  },
+  {
+   "id": "shuizhu-niurou",
+   "zh": "水煮牛肉",
+   "py": "shuǐzhǔ niúròu",
+   "fr": "Bœuf poché à l’huile pimentée",
+   "region": "Sichuan",
+   "piment": 3,
+   "allergenes": [],
+   "desc": "Tranches de bœuf pochées sur un lit de légumes, couvertes d’huile pimentée fumante.",
+   "ingredients": [
+    "bœuf",
+    "piments",
+    "poivre du Sichuan",
+    "légumes"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Shuizhu",
+   "photo": {
+    "fichier": "plats/img/add2587793.jpg",
+    "auteur": "Liu Nan",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shuizhuniurou.jpg"
+   }
+  },
+  {
+   "id": "huiguorou",
+   "zh": "回锅肉",
+   "py": "huíguō ròu",
+   "fr": "Porc deux fois cuit",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Poitrine de porc bouillie puis sautée en fines tranches avec poireau, doubanjiang et haricots noirs fermentés. Gras, parfumé, incontournable.",
+   "ingredients": [
+    "poitrine de porc",
+    "poireau",
+    "doubanjiang",
+    "haricots noirs fermentés"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Twice-cooked_pork",
+   "photo": {
+    "fichier": "plats/img/bb2ec2d474.jpg",
+    "auteur": "Guilhem Vellut from Paris, France",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Twice_cooked_pork,_Jia_Yan,_5_rue_Humblot,_Paris_003.jpg"
+   }
+  },
+  {
+   "id": "yuxiang-rousi",
+   "zh": "鱼香肉丝",
+   "py": "yúxiāng ròusī",
+   "fr": "Porc sauce « parfum de poisson »",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Lamelles de porc sautées avec champignons noirs et pousses de bambou, dans une sauce aigre-douce-pimentée. Il n’y a pas de poisson dedans : c’est le nom de la sauce.",
+   "ingredients": [
+    "porc",
+    "champignons noirs",
+    "pousses de bambou",
+    "piment",
+    "ail",
+    "vinaigre"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Yuxiang_shredded_pork",
+   "photo": {
+    "fichier": "plats/img/3121a075f0.jpg",
+    "auteur": "avlxyz on flickr",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish_flavoured_sliced_pork_from_Melbourne.jpg"
+   }
+  },
+  {
+   "id": "fuqi-feipian",
+   "zh": "夫妻肺片",
+   "py": "fūqī fèipiàn",
+   "fr": "Bœuf et abats en sauce pimentée",
+   "region": "Sichuan",
+   "piment": 3,
+   "allergenes": [
+    "arachides"
+   ],
+   "desc": "Tranches fines de bœuf et d’abats servies froides dans une huile pimentée, avec cacahuètes et coriandre. Nom signifiant « tranches de poumon du couple ».",
+   "ingredients": [
+    "bœuf",
+    "abats",
+    "huile pimentée",
+    "cacahuètes",
+    "coriandre"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Fuqi_feipian",
+   "photo": {
+    "fichier": "plats/img/ce215677fe.jpg",
+    "auteur": "No machine-readable author provided. Dice~commonswiki assumed (based on copyrigh",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuqi_Fei_Pian.jpg"
+   }
+  },
+  {
+   "id": "koushuiji",
+   "zh": "口水鸡",
+   "py": "kǒushuǐ jī",
+   "fr": "Poulet « qui fait saliver »",
+   "region": "Sichuan",
+   "piment": 3,
+   "allergenes": [
+    "arachides"
+   ],
+   "desc": "Poulet poché servi froid, noyé dans une sauce d’huile pimentée, sésame, cacahuètes et poivre du Sichuan.",
+   "ingredients": [
+    "poulet",
+    "huile pimentée",
+    "sésame",
+    "cacahuètes"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E5%8F%A3%E6%B0%B4%E9%B8%A1",
+   "photo": {
+    "fichier": "plats/img/a690c9d09d.jpg",
+    "auteur": "Liu Nan",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koushuiji.jpg"
+   }
+  },
+  {
+   "id": "bangbangji",
+   "zh": "棒棒鸡",
+   "py": "bàngbàng jī",
+   "fr": "Poulet bang bang",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "arachides"
+   ],
+   "desc": "Poulet effiloché froid avec une sauce sésame-piment-cacahuète. Nom venant du bâton utilisé pour attendrir la viande.",
+   "ingredients": [
+    "poulet",
+    "sauce sésame",
+    "cacahuètes",
+    "huile pimentée"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bang_bang_chicken",
+   "photo": {
+    "fichier": "plats/img/22b44b65b8.jpg",
+    "auteur": "rick",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bon_bon_chicken_with_sauce.jpg"
+   }
+  },
+  {
+   "id": "maoxuewang",
+   "zh": "毛血旺",
+   "py": "máo xuè wàng",
+   "fr": "Ragoût épicé au sang de canard",
+   "region": "Chongqing",
+   "piment": 3,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Ragoût bouillant de sang de canard caillé, tripes, porc et légumes dans un bouillon rouge. Spécialité de Chongqing pour les aventuriers.",
+   "ingredients": [
+    "sang de canard",
+    "tripes",
+    "porc",
+    "piments",
+    "poivre du Sichuan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mao_xue_wang",
+   "photo": {
+    "fichier": "plats/img/a8a30e9e6d.jpg",
+    "auteur": "Alpha",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mao_Xuewang_1.jpg"
+   }
+  },
+  {
+   "id": "chuanchuan",
+   "zh": "串串香",
+   "py": "chuànchuàn xiāng",
+   "fr": "Brochettes à la fondue",
+   "region": "Sichuan",
+   "piment": 3,
+   "allergenes": [],
+   "desc": "Petites brochettes de viandes et légumes à tremper dans une marmite épicée. On paie au nombre de brochettes.",
+   "ingredients": [
+    "brochettes de viande",
+    "légumes",
+    "bouillon épicé"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Malatang",
+   "photo": {
+    "fichier": "plats/img/8f12dd503a.jpg",
+    "auteur": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Malatang_from_Hope_Tree_(20220226172344).jpg"
+   }
+  },
+  {
+   "id": "maocai",
+   "zh": "冒菜",
+   "py": "màocài",
+   "fr": "Fondue individuelle",
+   "region": "Sichuan",
+   "piment": 3,
+   "allergenes": [],
+   "desc": "Version individuelle de la fondue : on choisit ses ingrédients, cuits pour soi dans un bouillon épicé et servis dans un bol.",
+   "ingredients": [
+    "ingrédients au choix",
+    "bouillon épicé"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Maocai",
+   "photo": {
+    "fichier": "plats/img/8dae68680f.png",
+    "auteur": "Modiified by zh:User:mikepanhuOriginal photo by Theodoranian on zh.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ChineseDishLogo.png"
+   }
+  },
+  {
+   "id": "suanlafen",
+   "zh": "酸辣粉",
+   "py": "suānlà fěn",
+   "fr": "Vermicelles aigres-piquants",
+   "region": "Chongqing",
+   "piment": 3,
+   "allergenes": [
+    "arachides"
+   ],
+   "desc": "Vermicelles de patate douce transparents dans un bouillon vinaigré et pimenté, avec cacahuètes et légumes saumurés. Street food de Chongqing.",
+   "ingredients": [
+    "vermicelles de patate douce",
+    "vinaigre",
+    "piment",
+    "cacahuètes"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Hot_and_sour_noodles",
+   "photo": {
+    "fichier": "plats/img/8849e71dc1.jpg",
+    "auteur": "Jpatokal",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_and_sour_noodles_with_pork_intestines.jpg"
+   }
+  },
+  {
+   "id": "kaoyu",
+   "zh": "重庆烤鱼",
+   "py": "chóngqìng kǎoyú",
+   "fr": "Poisson grillé de Chongqing",
+   "region": "Chongqing",
+   "piment": 3,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Poisson entier grillé puis mijoté sur un réchaud dans une sauce épicée avec légumes. Se partage à plusieurs.",
+   "ingredients": [
+    "poisson",
+    "piments",
+    "poivre du Sichuan",
+    "légumes"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Gaoyou",
+   "photo": {
+    "fichier": "plats/img/c35df5dfbb.jpg",
+    "auteur": "Huangchenhai",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haichao_Bridge_north.jpg"
+   }
+  },
+  {
+   "id": "suancaiyu",
+   "zh": "酸菜鱼",
+   "py": "suāncài yú",
+   "fr": "Poisson aux légumes fermentés",
+   "region": "Chongqing",
+   "piment": 2,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Filets de poisson dans un bouillon acidulé aux feuilles de moutarde fermentées, relevé de piment. Plus acide que piquant.",
+   "ingredients": [
+    "poisson",
+    "moutarde fermentée",
+    "piment",
+    "poivre du Sichuan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Fish_with_pickled_mustard_greens",
+   "photo": {
+    "fichier": "plats/img/54239b73b6.jpg",
+    "auteur": "Alpha from Melbourne, Australia",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%85%B8%E8%8F%9C%E9%B1%BC_Preserved_Mustard_Green_with_Fish_-_Charming_Spice_AUD24.80_(4104355401).jpg"
+   }
+  },
+  {
+   "id": "ganbian-sijidou",
+   "zh": "干煸四季豆",
+   "py": "gānbiān sìjìdòu",
+   "fr": "Haricots verts sautés à sec",
+   "region": "Sichuan",
+   "piment": 1,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Haricots verts frits jusqu’à être fripés, puis sautés avec porc haché, ail et piment. Un accompagnement excellent.",
+   "ingredients": [
+    "haricots verts",
+    "porc haché",
+    "ail",
+    "piment"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E5%B9%B2%E7%85%B8%E5%9B%9B%E5%AD%A3%E8%B1%86",
+   "photo": null
+  },
+  {
+   "id": "mala-xiaolongxia",
+   "zh": "麻辣小龙虾",
+   "py": "málà xiǎolóngxiā",
+   "fr": "Écrevisses épicées",
+   "region": "Chine",
+   "piment": 3,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Écrevisses cuites dans une sauce piquante et engourdissante. On les décortique avec des gants fournis.",
+   "ingredients": [
+    "écrevisses",
+    "piments",
+    "poivre du Sichuan",
+    "ail"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/%C3%89crevisses_et_langoustines_en_cuisine",
+   "photo": {
+    "fichier": "plats/img/1c05af8981.jpg",
+    "auteur": "Justin Watt",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dish_of_crawdads.jpg"
+   }
+  },
+  {
+   "id": "zhangchaya",
+   "zh": "樟茶鸭",
+   "py": "zhāngchá yā",
+   "fr": "Canard fumé au thé",
+   "region": "Sichuan",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Canard mariné, fumé au thé et aux branches de camphrier, puis cuit à la vapeur et frit. Peau croustillante, goût fumé.",
+   "ingredients": [
+    "canard",
+    "thé",
+    "épices"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Canard_Zhangcha",
+   "photo": {
+    "fichier": "plats/img/88b699c0df.jpg",
+    "auteur": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhangcha_Duck_at_Restaurant_Zen,_Qianmen_(20211008185323).jpg"
+   }
+  },
+  {
+   "id": "jiza",
+   "zh": "鸡杂",
+   "py": "jī zá",
+   "fr": "Abats de poulet épicés",
+   "region": "Chongqing",
+   "piment": 3,
+   "allergenes": [],
+   "desc": "Gésiers, cœurs et foies de poulet sautés avec piments frais et légumes saumurés. Plat populaire des petits restos de Chongqing.",
+   "ingredients": [
+    "abats de poulet",
+    "piments",
+    "légumes saumurés"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%B8%A1%E6%9D%82",
+   "photo": null
+  },
+  {
+   "id": "jianjiaoji",
+   "zh": "尖椒鸡",
+   "py": "jiānjiāo jī",
+   "fr": "Poulet aux piments verts",
+   "region": "Chongqing",
+   "piment": 3,
+   "allergenes": [],
+   "desc": "Poulet sauté avec une grande quantité de piments verts frais et de poivre du Sichuan vert. Très parfumé, très piquant.",
+   "ingredients": [
+    "poulet",
+    "piments verts",
+    "poivre du Sichuan vert"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E5%B0%96%E6%A4%92%E9%B8%A1",
+   "photo": null
+  },
+  {
+   "id": "shaobai",
+   "zh": "烧白",
+   "py": "shāobái",
+   "fr": "Porc vapeur aux légumes salés",
+   "region": "Sichuan",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Tranches de poitrine de porc cuites longuement à la vapeur sur des légumes salés séchés. Fondant et salé, souvent servi aux banquets.",
+   "ingredients": [
+    "poitrine de porc",
+    "légumes salés séchés"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Kou_rou",
+   "photo": {
+    "fichier": "plats/img/afbb6f57e4.jpg",
+    "auteur": "Brücke-Osteuropa",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuisine_of_China_0074.JPG"
+   }
+  },
+  {
+   "id": "suanni-bairou",
+   "zh": "蒜泥白肉",
+   "py": "suànní báiròu",
+   "fr": "Porc à l’ail",
+   "region": "Sichuan",
+   "piment": 1,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Fines tranches de porc bouilli roulées et nappées d’une sauce à l’ail, soja sucrée et huile pimentée. Servi froid.",
+   "ingredients": [
+    "porc",
+    "ail",
+    "sauce soja",
+    "huile pimentée"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E8%92%9C%E6%B3%A5%E7%99%BD%E8%82%89",
+   "photo": {
+    "fichier": "plats/img/19ec28aad7.jpg",
+    "auteur": "Yunseul1118",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%8B%9B%E7%89%8C%E8%92%9C%E6%B3%A5%E7%99%BD%E8%82%89.jpg"
+   }
+  },
+  {
+   "id": "suanla-tudousi",
+   "zh": "酸辣土豆丝",
+   "py": "suānlà tǔdòusī",
+   "fr": "Pommes de terre râpées aigres-piquantes",
+   "region": "Chine",
+   "piment": 1,
+   "allergenes": [],
+   "desc": "Allumettes de pomme de terre sautées rapidement pour rester croquantes, avec vinaigre et piment. Simple et végétarien.",
+   "ingredients": [
+    "pomme de terre",
+    "vinaigre",
+    "piment"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%85%B8%E8%BE%A3%E5%9C%9F%E8%B1%86%E4%B8%9D",
+   "photo": null
+  },
+  {
+   "id": "bingfen",
+   "zh": "冰粉",
+   "py": "bīngfěn",
+   "fr": "Gelée glacée",
+   "region": "Sichuan",
+   "piment": 0,
+   "allergenes": [
+    "arachides"
+   ],
+   "desc": "Dessert rafraîchissant de gelée transparente nappée de sirop de sucre roux, avec cacahuètes, raisins secs ou fruits. Parfait après une fondue.",
+   "ingredients": [
+    "gelée de graines",
+    "sucre roux",
+    "cacahuètes",
+    "fruits secs"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bingfen",
+   "photo": null
+  },
+  {
+   "id": "hongtang-ciba",
+   "zh": "红糖糍粑",
+   "py": "hóngtáng cíbā",
+   "fr": "Galettes de riz gluant au sucre roux",
+   "region": "Sichuan",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Pâte de riz gluant frite, croustillante dehors et moelleuse dedans, arrosée de sirop de sucre roux et de poudre de soja.",
+   "ingredients": [
+    "riz gluant",
+    "sucre roux",
+    "poudre de soja"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E7%BA%A2%E7%B3%96%E7%B3%8D%E7%B2%91",
+   "photo": null
+  },
+  {
+   "id": "xiaolongbao",
+   "zh": "小笼包",
+   "py": "xiǎolóngbāo",
+   "fr": "Xiaolongbao",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Petites brioches vapeur à pâte fine remplies de porc et d’un bouillon brûlant. On mord un petit trou, on aspire le bouillon, puis on mange avec du vinaigre et du gingembre.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "gelée de bouillon",
+    "gingembre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Xiaolongbao",
+   "photo": {
+    "fichier": "plats/img/3afaae5bc3.jpg",
+    "auteur": "Peachyeung316",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Xiaolongbao_from_The_Modern_Shanghai.jpg"
+   }
+  },
+  {
+   "id": "xiefen-xiaolong",
+   "zh": "蟹粉小笼",
+   "py": "xièfěn xiǎolóng",
+   "fr": "Xiaolongbao au crabe",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc",
+    "fruits de mer"
+   ],
+   "desc": "Xiaolongbao garnis de chair et de corail de crabe en plus du porc. Plus riche, et plus cher.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "crabe",
+    "bouillon"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Xiaolongbao",
+   "photo": {
+    "fichier": "plats/img/3afaae5bc3.jpg",
+    "auteur": "Peachyeung316",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Xiaolongbao_from_The_Modern_Shanghai.jpg"
+   }
+  },
+  {
+   "id": "shengjianbao",
+   "zh": "生煎包",
+   "py": "shēngjiān bāo",
+   "fr": "Shengjianbao",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Brioches au porc et au bouillon, cuites à la poêle : dessous croustillant, dessus moelleux parsemé de sésame et de ciboule. Le petit-déj shanghaïen par excellence.",
+   "ingredients": [
+    "pâte levée",
+    "porc",
+    "bouillon",
+    "sésame",
+    "ciboule"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Shengjian_mantou",
+   "photo": {
+    "fichier": "plats/img/61efd19e0b.jpg",
+    "auteur": "Brian Harrington Spier",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sheng_Jian_Bao_on_a_pan.jpg"
+   }
+  },
+  {
+   "id": "majiangmian",
+   "zh": "麻酱面",
+   "py": "májiàng miàn",
+   "fr": "Nouilles à la sauce sésame",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "arachides"
+   ],
+   "desc": "Nouilles mélangées à une sauce crémeuse de pâte de sésame et sauce soja. Souvent servies avec du porc épicé ou une soupe claire.",
+   "ingredients": [
+    "nouilles",
+    "pâte de sésame",
+    "sauce soja"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%BA%BB%E9%85%B1%E9%9D%A2",
+   "photo": {
+    "fichier": "plats/img/f6e5f6248a.jpg",
+    "auteur": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Noodles_with_sesame_sauce_before_stirring_(20220726112356).jpg"
+   }
+  },
+  {
+   "id": "congyou-banmian",
+   "zh": "葱油拌面",
+   "py": "cōngyóu bànmiàn",
+   "fr": "Nouilles à l’huile de ciboule",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Nouilles fines enrobées d’huile de ciboule caramélisée et de sauce soja sucrée. Simple et réconfortant.",
+   "ingredients": [
+    "nouilles",
+    "ciboule",
+    "huile",
+    "sauce soja"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E8%91%B1%E6%B2%B9%E6%8B%8C%E9%9D%A2",
+   "photo": {
+    "fichier": "plats/img/c42dc5766e.jpg",
+    "auteur": "Suginami",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%91%B1%E8%8A%B1%E8%91%B1%E6%B2%B9%E6%8B%8C%E9%9D%A2.jpg"
+   }
+  },
+  {
+   "id": "hongshaorou",
+   "zh": "红烧肉",
+   "py": "hóngshāo ròu",
+   "fr": "Porc braisé rouge",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Cubes de poitrine de porc braisés longuement dans la sauce soja, le vin de riz et le sucre, jusqu’à être fondants et laqués.",
+   "ingredients": [
+    "poitrine de porc",
+    "sauce soja",
+    "sucre",
+    "vin de riz"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Hongshao_rou",
+   "photo": {
+    "fichier": "plats/img/f4cc512cdf.jpg",
+    "auteur": "FotoosVanRobin Photostream",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%B4%85%E7%87%92%E8%82%89_Braised_pork_in_brown_sauce.jpg"
+   }
+  },
+  {
+   "id": "dazhaxie",
+   "zh": "大闸蟹",
+   "py": "dàzhá xiè",
+   "fr": "Crabe chinois (crabe poilu)",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Crabe d’eau douce cuit à la vapeur, star de l’automne et du début de l’hiver. Mangé avec du vinaigre au gingembre et du vin jaune.",
+   "ingredients": [
+    "crabe",
+    "vinaigre",
+    "gingembre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Crabe_chinois",
+   "photo": {
+    "fichier": "plats/img/7048260506.jpg",
+    "auteur": "Christian Fischer",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:EriocheirSinensis1.jpg"
+   }
+  },
+  {
+   "id": "youbaoxia",
+   "zh": "油爆虾",
+   "py": "yóubào xiā",
+   "fr": "Crevettes frites à la shanghaïenne",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Petites crevettes frites avec leur carapace puis glacées d’une sauce soja sucrée. On les croque entières.",
+   "ingredients": [
+    "crevettes",
+    "sauce soja",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E6%B2%B9%E7%88%86%E8%99%BE",
+   "photo": null
+  },
+  {
+   "id": "qingchao-xiaren",
+   "zh": "清炒虾仁",
+   "py": "qīngchǎo xiārén",
+   "fr": "Crevettes décortiquées sautées",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Petites crevettes décortiquées sautées nature, très délicates, servies avec un peu de vinaigre.",
+   "ingredients": [
+    "crevettes",
+    "blanc d’œuf",
+    "fécule"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E6%B8%85%E7%82%92%E8%99%BE%E4%BB%81",
+   "photo": null
+  },
+  {
+   "id": "paigu-niangao",
+   "zh": "排骨年糕",
+   "py": "páigǔ niángāo",
+   "fr": "Côtelette de porc et gâteau de riz",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Côtelette de porc panée et frite servie avec des tranches de gâteau de riz, nappées de sauce sucrée. Snack shanghaïen traditionnel.",
+   "ingredients": [
+    "côtelette de porc",
+    "gâteau de riz",
+    "sauce"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E6%8E%92%E9%AA%A8%E5%B9%B4%E7%B3%95",
+   "photo": {
+    "fichier": "plats/img/f1f7f13a4e.jpg",
+    "auteur": "Shwangtianyuan",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Xiandelai_Pork_chop_with_Nian_gao-20240106.jpg"
+   }
+  },
+  {
+   "id": "chao-niangao",
+   "zh": "炒年糕",
+   "py": "chǎo niángāo",
+   "fr": "Gâteau de riz sauté",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Tranches de gâteau de riz sautées avec chou, porc et sauce soja. Texture élastique.",
+   "ingredients": [
+    "gâteau de riz",
+    "chou",
+    "porc",
+    "sauce soja"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Nian_gao",
+   "photo": {
+    "fichier": "plats/img/cb51861356.jpg",
+    "auteur": "Peachyeung316",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_homemade_nian_gao_from_old_woman_in_yuen_long.jpg"
+   }
+  },
+  {
+   "id": "zuiji",
+   "zh": "醉鸡",
+   "py": "zuì jī",
+   "fr": "Poulet ivre",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Poulet poché puis mariné dans le vin jaune de Shaoxing, servi froid. Parfumé et tendre.",
+   "ingredients": [
+    "poulet",
+    "vin jaune",
+    "sel"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Drunken_chicken",
+   "photo": {
+    "fichier": "plats/img/29a775c454.jpg",
+    "auteur": "bryan... from Taipei, Taiwan",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_%E9%86%89%E9%9B%9E,_%E6%B8%85%E7%82%92%E9%B1%94%E7%B3%8A,_%E9%BA%B5%E6%89%98%E9%B1%88%E9%AD%9A,_%E9%9B%AA%E8%8F%9C%E7%99%BE%E9%A0%81,_%E8%94%A5%E9%96%8B%E7%85%A8%E9%BA%B5,_%E5%B7%9D%E6%8F%9A%E9%83%81%E5%9D%8A%E5%B0%8F%E9%A4%A8,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan_(46339220145).jpg"
+   }
+  },
+  {
+   "id": "xunyu",
+   "zh": "熏鱼",
+   "py": "xūn yú",
+   "fr": "Poisson « fumé » sucré",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Tranches de poisson frites puis trempées dans une sauce sucrée épicée. Malgré le nom, il n’est pas fumé. Servi froid en entrée.",
+   "ingredients": [
+    "poisson",
+    "sauce soja",
+    "sucre",
+    "épices"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Poisson_fum%C3%A9",
+   "photo": {
+    "fichier": "plats/img/8586b32a17.jpg",
+    "auteur": "Silar",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:02015_1146_Ger%C3%A4ucherte_Spezialit%C3%A4ten_aus_Schlesien.JPG"
+   }
+  },
+  {
+   "id": "kaofu",
+   "zh": "烤麸",
+   "py": "kǎofū",
+   "fr": "Gluten braisé",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Éponges de gluten braisées avec champignons, cacahuètes ou fèves dans une sauce sucrée. Entrée froide végétarienne.",
+   "ingredients": [
+    "gluten de blé",
+    "champignons",
+    "sauce soja",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Seitan",
+   "photo": {
+    "fichier": "plats/img/17259baf1c.jpg",
+    "auteur": "Amy Stephenson from New York, USA",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seitan_Platter_(4139727246).jpg"
+   }
+  },
+  {
+   "id": "tangcu-paigu",
+   "zh": "糖醋排骨",
+   "py": "tángcù páigǔ",
+   "fr": "Travers de porc aigres-doux",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Petits morceaux de travers frits puis laqués dans une sauce sucrée au vinaigre noir.",
+   "ingredients": [
+    "travers de porc",
+    "sucre",
+    "vinaigre noir"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8",
+   "photo": {
+    "fichier": "plats/img/bf8b41ffa0.jpg",
+    "auteur": "Lim Ashley",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:T%C3%A1ngc%C3%B9_p%C3%A1ig%C7%94.jpg"
+   }
+  },
+  {
+   "id": "shizitou",
+   "zh": "狮子头",
+   "py": "shīzi tóu",
+   "fr": "Boulettes « tête de lion »",
+   "region": "Jiangsu",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Grosses boulettes de porc très moelleuses, braisées ou mijotées en bouillon avec du chou. Nom venant de leur forme.",
+   "ingredients": [
+    "porc haché",
+    "chou",
+    "bouillon"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Lion%27s_Head_(food)",
+   "photo": {
+    "fichier": "plats/img/15c125083d.jpg",
+    "auteur": "三猎",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%8B%AE%E5%AD%90%E6%A5%BC%E7%8B%AE%E5%AD%90%E5%A4%B4.jpg"
+   }
+  },
+  {
+   "id": "xiao-huntun",
+   "zh": "小馄饨",
+   "py": "xiǎo húntun",
+   "fr": "Petits wontons en bouillon",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc",
+    "fruits de mer"
+   ],
+   "desc": "Minuscules wontons à pâte très fine dans un bouillon parfumé aux crevettes séchées, algues et ciboule.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "crevettes séchées",
+    "algues"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Wonton",
+   "photo": {
+    "fichier": "plats/img/397b9735b9.jpg",
+    "auteur": "Sumit Surai",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pork_Steamed_Wontons.jpg"
+   }
+  },
+  {
+   "id": "da-huntun",
+   "zh": "大馄饨",
+   "py": "dà húntun",
+   "fr": "Gros wontons de Shanghai",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Gros wontons farcis de porc et de légumes verts (荠菜), servis en soupe ou secs avec sauce.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "légumes verts"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Wonton",
+   "photo": {
+    "fichier": "plats/img/397b9735b9.jpg",
+    "auteur": "Sumit Surai",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pork_Steamed_Wontons.jpg"
+   }
+  },
+  {
+   "id": "cifantuan",
+   "zh": "粢饭团",
+   "py": "cífàn tuán",
+   "fr": "Boule de riz gluant fourrée",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Riz gluant enroulé autour d’un youtiao (beignet), de porc effiloché et de légumes saumurés. Petit-déj à emporter.",
+   "ingredients": [
+    "riz gluant",
+    "beignet",
+    "porc séché",
+    "légumes saumurés"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Cifantuan",
+   "photo": {
+    "fichier": "plats/img/66e3c91cc2.png",
+    "auteur": "Alan Mak",
+    "licence": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:CiFanTuan.png"
+   }
+  },
+  {
+   "id": "congyoubing",
+   "zh": "葱油饼",
+   "py": "cōngyóu bǐng",
+   "fr": "Galette à la ciboule",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Galette feuilletée et croustillante parfumée à la ciboule, cuite à la poêle. Street food du matin.",
+   "ingredients": [
+    "farine",
+    "ciboule",
+    "huile"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Scallion_pancake",
+   "photo": {
+    "fichier": "plats/img/3a5de5b77f.jpg",
+    "auteur": "Howard61313",
+    "licence": "GFDL",
+    "source": "https://commons.wikimedia.org/wiki/File:Spring_onion_pancake_2013.JPG"
+   }
+  },
+  {
+   "id": "yanduxian",
+   "zh": "腌笃鲜",
+   "py": "yān dǔ xiān",
+   "fr": "Soupe porc salé et bambou",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Soupe laiteuse mijotée avec porc frais, porc salé et pousses de bambou. Plat d’hiver réconfortant.",
+   "ingredients": [
+    "porc frais",
+    "porc salé",
+    "pousses de bambou"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Yanduxian",
+   "photo": {
+    "fichier": "plats/img/3cd4e7f098.jpg",
+    "auteur": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:I-Toq_Si_(20141106190320).JPG"
+   }
+  },
+  {
+   "id": "xiefen-doufu",
+   "zh": "蟹粉豆腐",
+   "py": "xièfěn dòufu",
+   "fr": "Tofu au crabe",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Tofu soyeux dans une sauce onctueuse à la chair et au corail de crabe.",
+   "ingredients": [
+    "tofu",
+    "crabe"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E8%9F%B9%E7%B2%89%E8%B1%86%E8%85%90",
+   "photo": null
+  },
+  {
+   "id": "jiuniang-yuanzi",
+   "zh": "酒酿圆子",
+   "py": "jiǔniàng yuánzi",
+   "fr": "Boulettes au riz fermenté",
+   "region": "Jiangnan",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Petites boulettes de riz gluant dans une soupe sucrée au riz fermenté légèrement alcoolisé, parfois avec osmanthe.",
+   "ingredients": [
+    "riz gluant",
+    "riz fermenté",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%85%92%E9%85%BF%E5%9C%86%E5%AD%90",
+   "photo": null
+  },
+  {
+   "id": "babaofan",
+   "zh": "八宝饭",
+   "py": "bābǎo fàn",
+   "fr": "Riz aux huit trésors",
+   "region": "Shanghai",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Dessert de riz gluant cuit à la vapeur avec fruits confits et pâte de haricots rouges. Servi aux fêtes.",
+   "ingredients": [
+    "riz gluant",
+    "fruits confits",
+    "haricots rouges",
+    "sucre"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Eight_treasure_rice",
+   "photo": {
+    "fichier": "plats/img/07a2f0c979.jpg",
+    "auteur": "Gary Stevens (Gary Soup)",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gary_Stevens_(Gary_Soup)_Eight_Treasure_Rice.jpg"
+   }
+  },
+  {
+   "id": "jiaohuaji",
+   "zh": "叫花鸡",
+   "py": "jiàohuā jī",
+   "fr": "Poulet du mendiant",
+   "region": "Hangzhou",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Poulet farci enveloppé de feuilles de lotus et cuit dans une croûte d’argile. Très tendre.",
+   "ingredients": [
+    "poulet",
+    "feuilles de lotus",
+    "porc",
+    "champignons"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Beggar%27s_chicken",
+   "photo": {
+    "fichier": "plats/img/df217c7326.jpg",
+    "auteur": "Zheng Zhou",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beggar%27s_Chicken_by_Hangzhou%27s_%22Mountain_Beyond_Mountain%22_Restaurant.jpg"
+   }
+  },
+  {
+   "id": "dongporou",
+   "zh": "东坡肉",
+   "py": "dōngpō ròu",
+   "fr": "Porc Dongpo",
+   "region": "Hangzhou",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Pavé de poitrine de porc braisé lentement dans la sauce soja et le vin jaune, fondant à la cuillère.",
+   "ingredients": [
+    "poitrine de porc",
+    "sauce soja",
+    "vin jaune",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Porc_Dongpo",
+   "photo": {
+    "fichier": "plats/img/fdf21d7d8f.jpg",
+    "auteur": "Archon6812",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:BCfood12.JPG"
+   }
+  },
+  {
+   "id": "longjing-xiaren",
+   "zh": "龙井虾仁",
+   "py": "lóngjǐng xiārén",
+   "fr": "Crevettes au thé Longjing",
+   "region": "Hangzhou",
+   "piment": 0,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Crevettes décortiquées sautées avec des feuilles de thé vert Longjing. Délicat et parfumé.",
+   "ingredients": [
+    "crevettes",
+    "thé vert"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Longjing_prawns",
+   "photo": {
+    "fichier": "plats/img/8d52004233.jpg",
+    "auteur": "猫猫的日记本",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Longjing_prawns_in_Hangzhou_Restaurant_2015-07.JPG"
+   }
+  },
+  {
+   "id": "jiaozi",
+   "zh": "饺子",
+   "py": "jiǎozi",
+   "fr": "Raviolis",
+   "region": "Chine du Nord",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Raviolis en demi-lune farcis de viande et de légumes, bouillis, cuits vapeur ou poêlés. Avec vinaigre et ail.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "chou",
+    "ciboule"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Jiaozi",
+   "photo": {
+    "fichier": "plats/img/885c59fa4a.jpg",
+    "auteur": "Yeepunchmen",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou,_Taiwan_Caotun_dumplings.jpg"
+   }
+  },
+  {
+   "id": "guotie",
+   "zh": "锅贴",
+   "py": "guōtiē",
+   "fr": "Raviolis grillés",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Raviolis allongés poêlés, dorés et croustillants dessous. À tremper dans du vinaigre.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "légumes"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Guotie",
+   "photo": {
+    "fichier": "plats/img/41cafeab4f.jpg",
+    "auteur": "User: (WT-shared) ResTpeTw at wts wikivoyage",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Guotie_in_Ningxia_Night_Market_20070923.jpg"
+   }
+  },
+  {
+   "id": "jianjiao",
+   "zh": "煎饺",
+   "py": "jiānjiǎo",
+   "fr": "Raviolis poêlés",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Raviolis poêlés croustillants, comme chez Pan Fang Chun. Un petit-déj ou un en-cas pas cher.",
+   "ingredients": [
+    "pâte de blé",
+    "porc"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Jiaozi",
+   "photo": {
+    "fichier": "plats/img/885c59fa4a.jpg",
+    "auteur": "Yeepunchmen",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou,_Taiwan_Caotun_dumplings.jpg"
+   }
+  },
+  {
+   "id": "baozi",
+   "zh": "包子",
+   "py": "bāozi",
+   "fr": "Brioche vapeur fourrée",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Brioche moelleuse cuite à la vapeur, fourrée de viande, de légumes ou de pâte sucrée. Partout au petit-déj.",
+   "ingredients": [
+    "pâte levée",
+    "porc ou légumes"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Baozi",
+   "photo": {
+    "fichier": "plats/img/f4ecfffe6d.jpg",
+    "auteur": "Popo le Chien",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baozi_Chengdu.JPG"
+   }
+  },
+  {
+   "id": "chashaobao",
+   "zh": "叉烧包",
+   "py": "chāshāo bāo",
+   "fr": "Brioche au porc laqué",
+   "region": "Canton",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Brioche vapeur fourrée de porc laqué sucré-salé. Classique des dim sum.",
+   "ingredients": [
+    "pâte levée",
+    "porc laqué"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Cha_siu_bao",
+   "photo": {
+    "fichier": "plats/img/6cbf5b87ac.jpg",
+    "auteur": "Takeaway",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Char_siu_bao.jpg"
+   }
+  },
+  {
+   "id": "shaomai",
+   "zh": "烧卖",
+   "py": "shāomai",
+   "fr": "Shaomai",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc",
+    "fruits de mer"
+   ],
+   "desc": "Bouchées vapeur ouvertes au sommet, farcies de porc, crevettes ou riz gluant selon les régions.",
+   "ingredients": [
+    "pâte de blé",
+    "porc",
+    "crevettes ou riz gluant"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Shaomai",
+   "photo": {
+    "fichier": "plats/img/550edacb05.jpg",
+    "auteur": "Mshuang2",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yellow_dim_sum_in_steamer_basket.jpg"
+   }
+  },
+  {
+   "id": "mantou",
+   "zh": "馒头",
+   "py": "mántou",
+   "fr": "Pain vapeur",
+   "region": "Chine du Nord",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Petit pain blanc cuit à la vapeur, sans garniture, moelleux et neutre. Accompagne les plats en sauce.",
+   "ingredients": [
+    "farine de blé",
+    "levure"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Mantou",
+   "photo": {
+    "fichier": "plats/img/5a915cc371.jpg",
+    "auteur": "Aumrino970",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B9%82%E0%B8%95%E0%B9%8A%E0%B8%B0%E0%B8%88%E0%B8%B5%E0%B8%99%E0%B8%AB%E0%B8%A1%E0%B8%B1%E0%B9%88%E0%B8%99%E0%B9%82%E0%B8%96%E0%B8%A7.jpg"
+   }
+  },
+  {
+   "id": "danchaofan",
+   "zh": "蛋炒饭",
+   "py": "dàn chǎofàn",
+   "fr": "Riz sauté à l’œuf",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Riz sauté au wok avec œuf et ciboule. Le plat sûr quand on ne sait pas quoi commander.",
+   "ingredients": [
+    "riz",
+    "œuf",
+    "ciboule"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Riz_frit",
+   "photo": {
+    "fichier": "plats/img/c35bc5b011.jpg",
+    "auteur": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg"
+   }
+  },
+  {
+   "id": "yangzhou-chaofan",
+   "zh": "扬州炒饭",
+   "py": "yángzhōu chǎofàn",
+   "fr": "Riz cantonais (Yangzhou)",
+   "region": "Jiangsu",
+   "piment": 0,
+   "allergenes": [
+    "porc",
+    "fruits de mer"
+   ],
+   "desc": "Riz sauté avec œuf, jambon ou porc, crevettes et petits pois. Ce que l’on appelle « riz cantonais » en Europe.",
+   "ingredients": [
+    "riz",
+    "œuf",
+    "porc",
+    "crevettes",
+    "petits pois"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Riz_cantonais",
+   "photo": {
+    "fichier": "plats/img/0abdb959a0.jpg",
+    "auteur": "stu_spivack from C &amp; Y Chinese Restaurant in Cleveland's Chinatown, Ohio",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_fried_rice_by_stu_spivack_in_Cleveland,_OH.jpg"
+   }
+  },
+  {
+   "id": "chaomian",
+   "zh": "炒面",
+   "py": "chǎomiàn",
+   "fr": "Nouilles sautées",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Nouilles de blé sautées au wok avec légumes et viande. Varie selon le restaurant.",
+   "ingredients": [
+    "nouilles",
+    "légumes",
+    "viande",
+    "sauce soja"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Chow_mein",
+   "photo": {
+    "fichier": "plats/img/a6688bf085.jpg",
+    "auteur": "Peachyeung316",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg"
+   }
+  },
+  {
+   "id": "niuroumian",
+   "zh": "兰州牛肉面",
+   "py": "lánzhōu niúròu miàn",
+   "fr": "Nouilles au bœuf de Lanzhou",
+   "region": "Gansu",
+   "piment": 1,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Nouilles étirées à la main devant vous, dans un bouillon clair de bœuf avec radis, coriandre et huile pimentée. Restaurants halal partout en Chine.",
+   "ingredients": [
+    "nouilles étirées",
+    "bouillon de bœuf",
+    "radis",
+    "coriandre"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Lanzhou_beef_noodles",
+   "photo": {
+    "fichier": "plats/img/c921bc867c.jpg",
+    "auteur": "Super koikeyuriko",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%98%AD%E5%B7%9E%E7%89%9B%E8%82%89%E6%8B%89%E9%BA%BA.jpg"
+   }
+  },
+  {
+   "id": "lamian",
+   "zh": "拉面",
+   "py": "lāmiàn",
+   "fr": "Nouilles étirées à la main",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Nouilles fraîches étirées à la main, servies en soupe ou sautées. Le mot désigne la technique.",
+   "ingredients": [
+    "farine de blé"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Lamian",
+   "photo": {
+    "fichier": "plats/img/0cb05684b8.jpg",
+    "auteur": "三猎",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2.jpg"
+   }
+  },
+  {
+   "id": "liangpi",
+   "zh": "凉皮",
+   "py": "liángpí",
+   "fr": "Nouilles froides « peau froide »",
+   "region": "Shaanxi",
+   "piment": 2,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Larges nouilles froides et glissantes avec concombre, gluten, vinaigre et huile pimentée.",
+   "ingredients": [
+    "nouilles de blé",
+    "concombre",
+    "vinaigre",
+    "huile pimentée"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Liang_Pi",
+   "photo": {
+    "fichier": "plats/img/a872ed9f16.jpg",
+    "auteur": "Jucember",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:LIANG_PI.jpg"
+   }
+  },
+  {
+   "id": "roujiamo",
+   "zh": "肉夹馍",
+   "py": "ròujiāmó",
+   "fr": "Burger chinois",
+   "region": "Shaanxi",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Galette croustillante fourrée de viande braisée hachée. Souvent appelé « hamburger chinois ».",
+   "ingredients": [
+    "galette de blé",
+    "porc braisé"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Rou_jia_mo",
+   "photo": {
+    "fichier": "plats/img/c53779eda2.jpg",
+    "auteur": "Gary Soup",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roujiamo.jpg"
+   }
+  },
+  {
+   "id": "beijing-kaoya",
+   "zh": "北京烤鸭",
+   "py": "běijīng kǎoyā",
+   "fr": "Canard laqué de Pékin",
+   "region": "Pékin",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Canard rôti à la peau laquée et croustillante, servi en fines tranches à rouler dans des crêpes avec sauce et concombre.",
+   "ingredients": [
+    "canard",
+    "crêpes",
+    "sauce hoisin",
+    "concombre",
+    "ciboule"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Canard_laqu%C3%A9_de_P%C3%A9kin",
+   "photo": {
+    "fichier": "plats/img/814d205472.jpg",
+    "auteur": "City Foodsters",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peking_Duck,_2014_(02).jpg"
+   }
+  },
+  {
+   "id": "tangcu-liji",
+   "zh": "糖醋里脊",
+   "py": "tángcù lǐji",
+   "fr": "Porc aigre-doux",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Lamelles de filet de porc frites et enrobées de sauce aigre-douce. Plat aimé des enfants et des voyageurs.",
+   "ingredients": [
+    "filet de porc",
+    "sucre",
+    "vinaigre",
+    "ketchup"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E7%B3%96%E9%86%8B%E9%87%8C%E8%84%8A",
+   "photo": null
+  },
+  {
+   "id": "gulaorou",
+   "zh": "咕咾肉",
+   "py": "gūlǎo ròu",
+   "fr": "Porc aigre-doux à l’ananas",
+   "region": "Canton",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Morceaux de porc frits avec ananas et poivrons dans une sauce aigre-douce rouge.",
+   "ingredients": [
+    "porc",
+    "ananas",
+    "poivron",
+    "sauce aigre-douce"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Porc_aigre-doux",
+   "photo": {
+    "fichier": "plats/img/2e4ecf248b.jpg",
+    "auteur": "ProjectManhattan",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sweet_and_sour_pork.jpg"
+   }
+  },
+  {
+   "id": "fanqie-chaodan",
+   "zh": "西红柿炒鸡蛋",
+   "py": "xīhóngshì chǎo jīdàn",
+   "fr": "Œufs brouillés aux tomates",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Œufs brouillés sautés avec des tomates, légèrement sucrés. Le plat familial préféré des Chinois.",
+   "ingredients": [
+    "œufs",
+    "tomates",
+    "sucre"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Tomato_and_egg_soup",
+   "photo": {
+    "fichier": "plats/img/25ddfc19af.jpg",
+    "auteur": "NNU-10-HanRongrong",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomato_and_egg_soup.jpg"
+   }
+  },
+  {
+   "id": "qingjiao-rousi",
+   "zh": "青椒肉丝",
+   "py": "qīngjiāo ròusī",
+   "fr": "Porc aux poivrons verts",
+   "region": "Chine",
+   "piment": 1,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Fines lamelles de porc sautées avec des poivrons verts. Simple et légèrement piquant.",
+   "ingredients": [
+    "porc",
+    "poivrons verts",
+    "sauce soja"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Pepper_steak",
+   "photo": {
+    "fichier": "plats/img/9d3f61788b.jpg",
+    "auteur": "Bakkai撮影",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pepper_steak.jpg"
+   }
+  },
+  {
+   "id": "disanxian",
+   "zh": "地三鲜",
+   "py": "dì sān xiān",
+   "fr": "Trio de légumes sautés",
+   "region": "Chine du Nord-Est",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Aubergine, pomme de terre et poivron frits puis sautés en sauce. Végétarien et savoureux.",
+   "ingredients": [
+    "aubergine",
+    "pomme de terre",
+    "poivron",
+    "ail"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Disanxian",
+   "photo": {
+    "fichier": "plats/img/553419de31.jpg",
+    "auteur": "Riverhugger",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Disanxian.jpg"
+   }
+  },
+  {
+   "id": "yuxiang-qiezi",
+   "zh": "鱼香茄子",
+   "py": "yúxiāng qiézi",
+   "fr": "Aubergines sauce « parfum de poisson »",
+   "region": "Sichuan",
+   "piment": 2,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Aubergines fondantes dans une sauce aigre-douce-pimentée à l’ail. Souvent avec un peu de porc haché.",
+   "ingredients": [
+    "aubergines",
+    "ail",
+    "piment",
+    "vinaigre",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%B1%BC%E9%A6%99%E8%8C%84%E5%AD%90",
+   "photo": {
+    "fichier": "plats/img/fb1042d3fe.jpg",
+    "auteur": "Popo le Chien",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Qiezi.jpg"
+   }
+  },
+  {
+   "id": "jiachang-doufu",
+   "zh": "家常豆腐",
+   "py": "jiācháng dòufu",
+   "fr": "Tofu à la maison",
+   "region": "Sichuan",
+   "piment": 1,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Tranches de tofu frites puis sautées avec porc, champignons et sauce légèrement pimentée.",
+   "ingredients": [
+    "tofu",
+    "porc",
+    "champignons",
+    "doubanjiang"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E5%AE%B6%E5%B8%B8%E8%B1%86%E8%85%90",
+   "photo": null
+  },
+  {
+   "id": "suanla-tang",
+   "zh": "酸辣汤",
+   "py": "suānlà tāng",
+   "fr": "Soupe aigre-piquante",
+   "region": "Chine",
+   "piment": 2,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Soupe épaisse au vinaigre et au poivre blanc, avec tofu, champignons noirs, œuf et pousses de bambou.",
+   "ingredients": [
+    "tofu",
+    "champignons noirs",
+    "œuf",
+    "vinaigre",
+    "poivre blanc"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Soupe_suanla",
+   "photo": {
+    "fichier": "plats/img/3a069862de.jpg",
+    "auteur": "BrokenSphere",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ping_SJ_hot_%26_sour_soup.JPG"
+   }
+  },
+  {
+   "id": "pidan-doufu",
+   "zh": "皮蛋豆腐",
+   "py": "pídàn dòufu",
+   "fr": "Tofu froid aux œufs de cent ans",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Tofu soyeux froid avec œufs de cent ans (œufs conservés noirs), sauce soja et ciboule. Goût fort, à tester.",
+   "ingredients": [
+    "tofu",
+    "œuf de cent ans",
+    "sauce soja"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/%C5%92uf_de_cent_ans",
+   "photo": {
+    "fichier": "plats/img/636c1587ab.jpg",
+    "auteur": "en:User:Kowloonese",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Century_egg_sliced_open.jpeg"
+   }
+  },
+  {
+   "id": "yangrouchuan",
+   "zh": "羊肉串",
+   "py": "yángròu chuàn",
+   "fr": "Brochettes d’agneau",
+   "region": "Xinjiang",
+   "piment": 2,
+   "allergenes": [],
+   "desc": "Brochettes d’agneau grillées au cumin et au piment. Street food du soir.",
+   "ingredients": [
+    "agneau",
+    "cumin",
+    "piment"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Kawap",
+   "photo": {
+    "fichier": "plats/img/87bf0d53e8.jpg",
+    "auteur": "SoHome Jacaranda Lilau",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbecued_lamb_sticks.jpg"
+   }
+  },
+  {
+   "id": "zhou",
+   "zh": "粥",
+   "py": "zhōu",
+   "fr": "Congee (bouillie de riz)",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Bouillie de riz servie nature ou avec garnitures (porc, œuf de cent ans, poisson). Doux pour l’estomac au petit-déj.",
+   "ingredients": [
+    "riz",
+    "eau",
+    "garnitures"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Congee",
+   "photo": {
+    "fichier": "plats/img/58d216a485.jpg",
+    "auteur": "Daiju Azuma",
+    "licence": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_rice_congee.jpg"
+   }
+  },
+  {
+   "id": "pidan-shourou-zhou",
+   "zh": "皮蛋瘦肉粥",
+   "py": "pídàn shòuròu zhōu",
+   "fr": "Congee au porc et œuf de cent ans",
+   "region": "Canton",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Congee crémeux avec porc maigre et morceaux d’œuf de cent ans. Classique du matin.",
+   "ingredients": [
+    "riz",
+    "porc",
+    "œuf de cent ans"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Congee",
+   "photo": {
+    "fichier": "plats/img/58d216a485.jpg",
+    "auteur": "Daiju Azuma",
+    "licence": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_rice_congee.jpg"
+   }
+  },
+  {
+   "id": "chayedan",
+   "zh": "茶叶蛋",
+   "py": "cháyè dàn",
+   "fr": "Œuf au thé",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Œuf dur mijoté dans le thé, la sauce soja et les épices, à la coquille marbrée. Vendu dans les supérettes.",
+   "ingredients": [
+    "œuf",
+    "thé",
+    "sauce soja",
+    "anis"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/%C5%92ufs_au_th%C3%A9_noir",
+   "photo": {
+    "fichier": "plats/img/f9d790ef33.jpg",
+    "auteur": "Daniela Eftimova",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tea_eggs_1.jpg"
+   }
+  },
+  {
+   "id": "zongzi",
+   "zh": "粽子",
+   "py": "zòngzi",
+   "fr": "Zongzi",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "porc"
+   ],
+   "desc": "Riz gluant enveloppé dans des feuilles de bambou, fourré de porc, jaune d’œuf salé ou pâte sucrée.",
+   "ingredients": [
+    "riz gluant",
+    "feuilles de bambou",
+    "porc ou haricots"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Zongzi",
+   "photo": {
+    "fichier": "plats/img/4291617e44.jpg",
+    "auteur": "The original uploader was Allentchang at English Wikipedia.",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zongzi.jpg"
+   }
+  },
+  {
+   "id": "mala-tang",
+   "zh": "麻辣烫",
+   "py": "málà tàng",
+   "fr": "Malatang",
+   "region": "Sichuan",
+   "piment": 3,
+   "allergenes": [],
+   "desc": "On choisit ses ingrédients dans un frigo-buffet, ils sont pesés puis cuits dans un bouillon épicé. Rapide et pas cher.",
+   "ingredients": [
+    "ingrédients au choix",
+    "bouillon épicé"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Malatang",
+   "photo": {
+    "fichier": "plats/img/10d5cdb291.jpg",
+    "auteur": "linan0827",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MaLaTang.JPG"
+   }
+  },
+  {
+   "id": "huangmenji",
+   "zh": "黄焖鸡米饭",
+   "py": "huángmèn jī mǐfàn",
+   "fr": "Poulet mijoté et riz",
+   "region": "Shandong",
+   "piment": 1,
+   "allergenes": [],
+   "desc": "Poulet mijoté en cocotte avec champignons et poivrons dans une sauce brune, servi avec du riz. Chaîne de fast-food très répandue.",
+   "ingredients": [
+    "poulet",
+    "champignons",
+    "poivron",
+    "sauce soja",
+    "riz"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%BB%84%E7%84%96%E9%B8%A1%E7%B1%B3%E9%A5%AD",
+   "photo": {
+    "fichier": "plats/img/0689dc8d98.jpg",
+    "auteur": "汮汐",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%BB%84%E7%84%96%E9%B8%A1%E7%B1%B3%E9%A5%AD.jpg"
+   }
+  },
+  {
+   "id": "dapanji",
+   "zh": "大盘鸡",
+   "py": "dà pán jī",
+   "fr": "Grand plat de poulet",
+   "region": "Xinjiang",
+   "piment": 2,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Ragoût épicé de poulet et pommes de terre servi sur de larges nouilles plates.",
+   "ingredients": [
+    "poulet",
+    "pommes de terre",
+    "poivron",
+    "piment",
+    "nouilles"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Dapanji",
+   "photo": {
+    "fichier": "plats/img/169cdf674a.jpg",
+    "auteur": "Pravit",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Dapanji_urumqi.jpg"
+   }
+  },
+  {
+   "id": "xiaolongxia-shisan",
+   "zh": "十三香小龙虾",
+   "py": "shísān xiāng xiǎolóngxiā",
+   "fr": "Écrevisses aux treize épices",
+   "region": "Jiangsu",
+   "piment": 1,
+   "allergenes": [
+    "fruits de mer"
+   ],
+   "desc": "Écrevisses cuites dans un mélange de treize épices, parfumées plus que piquantes.",
+   "ingredients": [
+    "écrevisses",
+    "épices"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/%C3%89crevisses_et_langoustines_en_cuisine",
+   "photo": {
+    "fichier": "plats/img/1c05af8981.jpg",
+    "auteur": "Justin Watt",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dish_of_crawdads.jpg"
+   }
+  },
+  {
+   "id": "chaofen",
+   "zh": "炒河粉",
+   "py": "chǎo héfěn",
+   "fr": "Nouilles de riz sautées",
+   "region": "Canton",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Larges nouilles de riz sautées au wok avec bœuf, pousses de soja et sauce soja.",
+   "ingredients": [
+    "nouilles de riz",
+    "bœuf",
+    "pousses de soja"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Shahe_fen",
+   "photo": {
+    "fichier": "plats/img/97fb6885dd.jpg",
+    "auteur": "Eileen216 from (optional)",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HofanUpClose.jpg"
+   }
+  },
+  {
+   "id": "choudoufu",
+   "zh": "臭豆腐",
+   "py": "chòu dòufu",
+   "fr": "Tofu puant",
+   "region": "Changsha",
+   "piment": 1,
+   "allergenes": [],
+   "desc": "Tofu fermenté frit, à l’odeur très forte mais au goût plus doux. Street food à tester une fois.",
+   "ingredients": [
+    "tofu fermenté",
+    "sauce pimentée"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Tofu_puant",
+   "photo": {
+    "fichier": "plats/img/ca1d52c9b6.jpg",
+    "auteur": "Pilzland",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stinkender_Tofu_1.JPG"
+   }
+  },
+  {
+   "id": "jianbing",
+   "zh": "煎饼果子",
+   "py": "jiānbǐng guǒzi",
+   "fr": "Crêpe jianbing",
+   "region": "Tianjin",
+   "piment": 1,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Crêpe cuite devant vous avec un œuf, sauce, ciboule, coriandre et un croustillant au milieu. Le petit-déj de rue le plus populaire.",
+   "ingredients": [
+    "crêpe de farine",
+    "œuf",
+    "sauce",
+    "beignet croustillant",
+    "ciboule"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Jianbing",
+   "photo": {
+    "fichier": "plats/img/3a3830bfd1.jpg",
+    "auteur": "Amazingloong",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%85%8E%E9%A5%BC%E9%A6%83%E5%AD%90%E5%88%B6%E4%BD%9C%E8%BF%87%E7%A8%8B5.jpg"
+   }
+  },
+  {
+   "id": "youtiao",
+   "zh": "油条",
+   "py": "yóutiáo",
+   "fr": "Beignet youtiao",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Long beignet doré et léger, à tremper dans le lait de soja. Indissociable du petit-déj chinois.",
+   "ingredients": [
+    "farine",
+    "huile"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/You_tiao",
+   "photo": {
+    "fichier": "plats/img/783db57810.jpg",
+    "auteur": "Popo le Chien",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Youtiao.jpg"
+   }
+  },
+  {
+   "id": "doujiang",
+   "zh": "豆浆",
+   "py": "dòujiāng",
+   "fr": "Lait de soja",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Lait de soja chaud, sucré (甜) ou salé (咸) selon la région. Avec un youtiao, le combo classique.",
+   "ingredients": [
+    "soja",
+    "eau",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Lait_de_soja",
+   "photo": {
+    "fichier": "plats/img/fcd63dbc89.jpg",
+    "auteur": "Kjokkenutstyr",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:004-soymilk.jpg"
+   }
+  },
+  {
+   "id": "doufuhua",
+   "zh": "豆腐花",
+   "py": "dòufu huā",
+   "fr": "Tofu pudding (douhua)",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Tofu très soyeux servi chaud : sucré au sirop dans le sud, salé avec sauce et garnitures à Shanghai et dans le nord, pimenté au Sichuan (豆花).",
+   "ingredients": [
+    "tofu soyeux",
+    "sirop ou sauce"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Fleur_de_tofu",
+   "photo": {
+    "fichier": "plats/img/e4dd30154c.jpg",
+    "auteur": "David",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:David_enjoying_D%C3%B2uhu%C4%81.jpg"
+   }
+  },
+  {
+   "id": "jidan-guanbing",
+   "zh": "鸡蛋灌饼",
+   "py": "jīdàn guàn bǐng",
+   "fr": "Galette fourrée à l’œuf",
+   "region": "Henan",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Galette feuilletée dans laquelle on verse un œuf, garnie de laitue et de sauce. Petit-déj de rue.",
+   "ingredients": [
+    "farine",
+    "œuf",
+    "laitue",
+    "sauce"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E9%B8%A1%E8%9B%8B%E7%81%8C%E9%A5%BC",
+   "photo": {
+    "fichier": "plats/img/f6fab24da4.png",
+    "auteur": "Suginami",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%B8%A1%E8%9B%8B%E7%81%8C%E9%A5%BC_Jidan_Guanbing.png"
+   }
+  },
+  {
+   "id": "shuijianbao",
+   "zh": "水煎包",
+   "py": "shuǐjiān bāo",
+   "fr": "Brioches poêlées-vapeur",
+   "region": "Chine du Nord",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Brioches fourrées cuites à la poêle avec un peu d’eau : fond croustillant et dessus moelleux.",
+   "ingredients": [
+    "pâte levée",
+    "porc ou légumes"
+   ],
+   "wiki": "https://fr.wikipedia.org/w/index.php?search=%E6%B0%B4%E7%85%8E%E5%8C%85",
+   "photo": {
+    "fichier": "plats/img/cd54c9fbe4.jpg",
+    "auteur": "Brücke-Osteuropa",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuisine_of_China_0050.JPG"
+   }
+  },
+  {
+   "id": "fantuan",
+   "zh": "饭团",
+   "py": "fàntuán",
+   "fr": "Boule de riz fourrée",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "porc"
+   ],
+   "desc": "Boule de riz gluant fourrée à emporter, souvent avec beignet et porc séché.",
+   "ingredients": [
+    "riz gluant",
+    "garnitures"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Cifantuan",
+   "photo": {
+    "fichier": "plats/img/66e3c91cc2.png",
+    "auteur": "Alan Mak",
+    "licence": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:CiFanTuan.png"
+   }
+  },
+  {
+   "id": "tangyuan",
+   "zh": "汤圆",
+   "py": "tāngyuán",
+   "fr": "Boulettes de riz gluant",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "arachides"
+   ],
+   "desc": "Boulettes de riz gluant fourrées au sésame noir ou aux cacahuètes, servies dans une eau sucrée chaude.",
+   "ingredients": [
+    "riz gluant",
+    "sésame noir",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Tangyuan_(nourriture)",
+   "photo": {
+    "fichier": "plats/img/347f79c2ec.jpg",
+    "auteur": "cherrylet",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pumpkin_tangyuan_(%E6%B1%A4%E5%9C%86)_with_red_bean_baste_and_black_sesame_fillings.jpg"
+   }
+  },
+  {
+   "id": "naicha",
+   "zh": "奶茶",
+   "py": "nǎichá",
+   "fr": "Thé au lait",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Thé au lait sucré, chaud ou glacé. On peut choisir le sucre : 无糖 sans, 半糖 à moitié, 全糖 normal.",
+   "ingredients": [
+    "thé",
+    "lait",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Th%C3%A9_au_lait_hongkongais",
+   "photo": {
+    "fichier": "plats/img/4e2e475cbb.jpg",
+    "auteur": "Nikoletic126",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Milk_Tea,_Cha_Chaan_Teng-style_with_Black_and_White_cup.jpg"
+   }
+  },
+  {
+   "id": "zhenzhu-naicha",
+   "zh": "珍珠奶茶",
+   "py": "zhēnzhū nǎichá",
+   "fr": "Bubble tea",
+   "region": "Taïwan",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Thé au lait avec perles de tapioca à aspirer à la paille large. Partout, notamment chez Mixue.",
+   "ingredients": [
+    "thé",
+    "lait",
+    "perles de tapioca",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Th%C3%A9_aux_perles",
+   "photo": {
+    "fichier": "plats/img/a2568d7863.png",
+    "auteur": "Howief",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bubble_Tea.png"
+   }
+  },
+  {
+   "id": "mixue-icecream",
+   "zh": "冰淇淋",
+   "py": "bīngqílín",
+   "fr": "Glace",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Glace à l’italienne vendue partout, le cornet Mixue ne coûte que quelques yuans.",
+   "ingredients": [
+    "lait",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Cr%C3%A8me_glac%C3%A9e",
+   "photo": {
+    "fichier": "plats/img/f357234c35.jpg",
+    "auteur": "Steven Depolo",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vanilla_Ice_Cream_Cone_at_Camp_Manitoulin.jpg"
+   }
+  },
+  {
+   "id": "zhimahu",
+   "zh": "芝麻糊",
+   "py": "zhīma hú",
+   "fr": "Crème de sésame noir",
+   "region": "Canton",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Crème chaude et épaisse de sésame noir, sucrée. Dessert réconfortant.",
+   "ingredients": [
+    "sésame noir",
+    "riz",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Soupe_de_s%C3%A9same_noir",
+   "photo": {
+    "fichier": "plats/img/eff394b5b0.jpg",
+    "auteur": "bryan... from Taipei, Taiwan",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_sesame_paste.jpg"
+   }
+  },
+  {
+   "id": "lvdou-tang",
+   "zh": "绿豆汤",
+   "py": "lǜdòu tāng",
+   "fr": "Soupe de haricots mungo",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Soupe sucrée de haricots mungo, servie froide ou tiède, réputée rafraîchissante.",
+   "ingredients": [
+    "haricots mungo",
+    "sucre"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Thua_khiao_tom_namtan",
+   "photo": {
+    "fichier": "plats/img/70df9ae02f.jpg",
+    "auteur": "bryan... from Taipei, Taiwan",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_%E7%B6%A0%E8%B1%86%E6%B9%AF,_%E5%86%B0%E7%B3%96%E9%8A%80%E8%80%B3,_%E9%98%BF%E7%8C%9C%E5%AC%A4,_%E7%94%9C%E6%B9%AF%E9%B9%B9%E5%9C%93,_%E5%8F%B0%E5%8C%97_(17296663148).jpg"
+   }
+  },
+  {
+   "id": "danta",
+   "zh": "蛋挞",
+   "py": "dàntà",
+   "fr": "Tartelette aux œufs",
+   "region": "Canton",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Petite tarte feuilletée garnie de flan aux œufs, servie tiède.",
+   "ingredients": [
+    "pâte feuilletée",
+    "œufs",
+    "lait",
+    "sucre"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Tarte_aux_%C5%93ufs",
+   "photo": {
+    "fichier": "plats/img/bc6d870532.jpg",
+    "auteur": "LNAM Haoi",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HK_SSP_%E9%95%B7%E6%B2%99%E7%81%A3_Cheung_Sha_Wan_%E6%B7%B1%E7%9B%9B%E8%B7%AF_Sham_Shing_Road_%E6%B3%93%E6%99%AF%E6%BB%99%E5%95%86%E5%A0%B4_Banyan_Mall_shop_%E8%9B%8B%E6%92%BB%E7%8E%8B_King_Bakery_Studio_December_2019_SS2_egg_tarts.jpg"
+   }
+  },
+  {
+   "id": "yuebing",
+   "zh": "月饼",
+   "py": "yuèbǐng",
+   "fr": "Gâteau de lune",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten",
+    "arachides"
+   ],
+   "desc": "Gâteau dense fourré de pâte de lotus, haricots rouges ou noix, souvent avec un jaune d’œuf salé.",
+   "ingredients": [
+    "farine",
+    "pâte de lotus",
+    "jaune d’œuf salé"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/G%C3%A2teau_de_lune",
+   "photo": {
+    "fichier": "plats/img/ba035a12e4.jpg",
+    "auteur": "Fanny Schertzer",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mooncake_3-4,_lotus_seed_paste.jpg"
+   }
+  },
+  {
+   "id": "pijiu",
+   "zh": "啤酒",
+   "py": "píjiǔ",
+   "fr": "Bière",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [
+    "gluten"
+   ],
+   "desc": "Bière blonde légère, souvent servie à température ambiante sauf si on demande 冰的 (glacée). Marques courantes : Tsingtao, Snow, Chongqing Beer.",
+   "ingredients": [
+    "malt",
+    "houblon"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Beer_in_China",
+   "photo": {
+    "fichier": "plats/img/7d054bad13.jpg",
+    "auteur": "N509FZ",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tsingtao_Beer_variations_at_BHG_Lifestyle_Market,_Shangdi_(20210813162723).jpg"
+   }
+  },
+  {
+   "id": "baijiu",
+   "zh": "白酒",
+   "py": "báijiǔ",
+   "fr": "Alcool blanc (baijiu)",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Alcool de sorgho très fort (40–60 %), bu en petits verres lors des repas et des toasts (干杯 gānbēi).",
+   "ingredients": [
+    "sorgho"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Baijiu",
+   "photo": {
+    "fichier": "plats/img/6053355b08.jpg",
+    "auteur": "Badagnani",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jiugui.jpg"
+   }
+  },
+  {
+   "id": "lvcha",
+   "zh": "绿茶",
+   "py": "lǜchá",
+   "fr": "Thé vert",
+   "region": "Chine",
+   "piment": 0,
+   "allergenes": [],
+   "desc": "Thé vert infusé, souvent offert à table. Le Longjing de Hangzhou est le plus célèbre.",
+   "ingredients": [
+    "feuilles de thé"
+   ],
+   "wiki": "https://fr.wikipedia.org/wiki/Th%C3%A9_vert",
+   "photo": {
+    "fichier": "plats/img/3682e7b9ee.jpg",
+    "auteur": "Alessandro Martini",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_tea_3_appearances.jpg"
+   }
+  }
+ ],
+ "lexique": [
+  {
+   "zh": "牛肉",
+   "py": "niúròu",
+   "fr": "bœuf"
+  },
+  {
+   "zh": "牛",
+   "py": "niú",
+   "fr": "bœuf"
+  },
+  {
+   "zh": "猪肉",
+   "py": "zhūròu",
+   "fr": "porc"
+  },
+  {
+   "zh": "猪",
+   "py": "zhū",
+   "fr": "porc"
+  },
+  {
+   "zh": "肉",
+   "py": "ròu",
+   "fr": "viande (souvent porc)"
+  },
+  {
+   "zh": "鸡",
+   "py": "jī",
+   "fr": "poulet"
+  },
+  {
+   "zh": "鸡肉",
+   "py": "jīròu",
+   "fr": "poulet"
+  },
+  {
+   "zh": "鸭",
+   "py": "yā",
+   "fr": "canard"
+  },
+  {
+   "zh": "鹅",
+   "py": "é",
+   "fr": "oie"
+  },
+  {
+   "zh": "羊肉",
+   "py": "yángròu",
+   "fr": "agneau, mouton"
+  },
+  {
+   "zh": "羊",
+   "py": "yáng",
+   "fr": "agneau, mouton"
+  },
+  {
+   "zh": "鱼",
+   "py": "yú",
+   "fr": "poisson"
+  },
+  {
+   "zh": "虾",
+   "py": "xiā",
+   "fr": "crevette"
+  },
+  {
+   "zh": "虾仁",
+   "py": "xiārén",
+   "fr": "crevettes décortiquées"
+  },
+  {
+   "zh": "蟹",
+   "py": "xiè",
+   "fr": "crabe"
+  },
+  {
+   "zh": "鱿鱼",
+   "py": "yóuyú",
+   "fr": "calamar"
+  },
+  {
+   "zh": "贝",
+   "py": "bèi",
+   "fr": "coquillage"
+  },
+  {
+   "zh": "蛙",
+   "py": "wā",
+   "fr": "grenouille"
+  },
+  {
+   "zh": "兔",
+   "py": "tù",
+   "fr": "lapin"
+  },
+  {
+   "zh": "排骨",
+   "py": "páigǔ",
+   "fr": "travers, côtes"
+  },
+  {
+   "zh": "里脊",
+   "py": "lǐji",
+   "fr": "filet"
+  },
+  {
+   "zh": "五花肉",
+   "py": "wǔhuāròu",
+   "fr": "poitrine de porc"
+  },
+  {
+   "zh": "肥肠",
+   "py": "féicháng",
+   "fr": "intestins de porc"
+  },
+  {
+   "zh": "毛肚",
+   "py": "máodù",
+   "fr": "panse de bœuf"
+  },
+  {
+   "zh": "腰花",
+   "py": "yāohuā",
+   "fr": "rognons"
+  },
+  {
+   "zh": "肝",
+   "py": "gān",
+   "fr": "foie"
+  },
+  {
+   "zh": "血",
+   "py": "xuè",
+   "fr": "sang"
+  },
+  {
+   "zh": "蛋",
+   "py": "dàn",
+   "fr": "œuf"
+  },
+  {
+   "zh": "鸡蛋",
+   "py": "jīdàn",
+   "fr": "œuf"
+  },
+  {
+   "zh": "豆腐",
+   "py": "dòufu",
+   "fr": "tofu"
+  },
+  {
+   "zh": "腊肉",
+   "py": "làròu",
+   "fr": "lard séché"
+  },
+  {
+   "zh": "香肠",
+   "py": "xiāngcháng",
+   "fr": "saucisse"
+  },
+  {
+   "zh": "火腿",
+   "py": "huǒtuǐ",
+   "fr": "jambon"
+  },
+  {
+   "zh": "丁",
+   "py": "dīng",
+   "fr": "en dés"
+  },
+  {
+   "zh": "丝",
+   "py": "sī",
+   "fr": "en lamelles fines"
+  },
+  {
+   "zh": "片",
+   "py": "piàn",
+   "fr": "en tranches"
+  },
+  {
+   "zh": "块",
+   "py": "kuài",
+   "fr": "en morceaux"
+  },
+  {
+   "zh": "丸",
+   "py": "wán",
+   "fr": "boulettes"
+  },
+  {
+   "zh": "末",
+   "py": "mò",
+   "fr": "haché"
+  },
+  {
+   "zh": "条",
+   "py": "tiáo",
+   "fr": "en bâtonnets"
+  },
+  {
+   "zh": "炒",
+   "py": "chǎo",
+   "fr": "sauté au wok"
+  },
+  {
+   "zh": "爆炒",
+   "py": "bàochǎo",
+   "fr": "sauté à feu vif"
+  },
+  {
+   "zh": "煮",
+   "py": "zhǔ",
+   "fr": "bouilli"
+  },
+  {
+   "zh": "水煮",
+   "py": "shuǐzhǔ",
+   "fr": "poché à l’huile pimentée"
+  },
+  {
+   "zh": "蒸",
+   "py": "zhēng",
+   "fr": "à la vapeur"
+  },
+  {
+   "zh": "炖",
+   "py": "dùn",
+   "fr": "mijoté"
+  },
+  {
+   "zh": "烤",
+   "py": "kǎo",
+   "fr": "grillé, rôti"
+  },
+  {
+   "zh": "炸",
+   "py": "zhá",
+   "fr": "frit"
+  },
+  {
+   "zh": "煎",
+   "py": "jiān",
+   "fr": "poêlé"
+  },
+  {
+   "zh": "红烧",
+   "py": "hóngshāo",
+   "fr": "braisé à la sauce soja"
+  },
+  {
+   "zh": "焖",
+   "py": "mèn",
+   "fr": "étouffé, braisé"
+  },
+  {
+   "zh": "卤",
+   "py": "lǔ",
+   "fr": "braisé en saumure épicée"
+  },
+  {
+   "zh": "凉拌",
+   "py": "liángbàn",
+   "fr": "en salade froide"
+  },
+  {
+   "zh": "干煸",
+   "py": "gānbiān",
+   "fr": "sauté à sec"
+  },
+  {
+   "zh": "干锅",
+   "py": "gānguō",
+   "fr": "en marmite sèche épicée"
+  },
+  {
+   "zh": "熏",
+   "py": "xūn",
+   "fr": "fumé"
+  },
+  {
+   "zh": "拌",
+   "py": "bàn",
+   "fr": "mélangé"
+  },
+  {
+   "zh": "涮",
+   "py": "shuàn",
+   "fr": "trempé (fondue)"
+  },
+  {
+   "zh": "酱",
+   "py": "jiàng",
+   "fr": "à la sauce"
+  },
+  {
+   "zh": "爆",
+   "py": "bào",
+   "fr": "saisi"
+  },
+  {
+   "zh": "烧",
+   "py": "shāo",
+   "fr": "braisé"
+  },
+  {
+   "zh": "麻",
+   "py": "má",
+   "fr": "engourdissant (poivre du Sichuan)"
+  },
+  {
+   "zh": "辣",
+   "py": "là",
+   "fr": "piquant"
+  },
+  {
+   "zh": "麻辣",
+   "py": "málà",
+   "fr": "piquant et engourdissant"
+  },
+  {
+   "zh": "甜",
+   "py": "tián",
+   "fr": "sucré"
+  },
+  {
+   "zh": "酸",
+   "py": "suān",
+   "fr": "acide"
+  },
+  {
+   "zh": "咸",
+   "py": "xián",
+   "fr": "salé"
+  },
+  {
+   "zh": "苦",
+   "py": "kǔ",
+   "fr": "amer"
+  },
+  {
+   "zh": "香",
+   "py": "xiāng",
+   "fr": "parfumé"
+  },
+  {
+   "zh": "鲜",
+   "py": "xiān",
+   "fr": "frais, savoureux"
+  },
+  {
+   "zh": "糖醋",
+   "py": "tángcù",
+   "fr": "aigre-doux"
+  },
+  {
+   "zh": "鱼香",
+   "py": "yúxiāng",
+   "fr": "sauce « parfum de poisson »"
+  },
+  {
+   "zh": "椒盐",
+   "py": "jiāoyán",
+   "fr": "sel et poivre"
+  },
+  {
+   "zh": "蒜",
+   "py": "suàn",
+   "fr": "ail"
+  },
+  {
+   "zh": "葱",
+   "py": "cōng",
+   "fr": "ciboule"
+  },
+  {
+   "zh": "姜",
+   "py": "jiāng",
+   "fr": "gingembre"
+  },
+  {
+   "zh": "香菜",
+   "py": "xiāngcài",
+   "fr": "coriandre"
+  },
+  {
+   "zh": "花椒",
+   "py": "huājiāo",
+   "fr": "poivre du Sichuan"
+  },
+  {
+   "zh": "辣椒",
+   "py": "làjiāo",
+   "fr": "piment"
+  },
+  {
+   "zh": "微辣",
+   "py": "wēilà",
+   "fr": "peu piquant"
+  },
+  {
+   "zh": "中辣",
+   "py": "zhōnglà",
+   "fr": "moyennement piquant"
+  },
+  {
+   "zh": "特辣",
+   "py": "tèlà",
+   "fr": "très piquant"
+  },
+  {
+   "zh": "不辣",
+   "py": "bú là",
+   "fr": "pas piquant"
+  },
+  {
+   "zh": "清汤",
+   "py": "qīngtāng",
+   "fr": "bouillon clair"
+  },
+  {
+   "zh": "红油",
+   "py": "hóngyóu",
+   "fr": "huile pimentée"
+  },
+  {
+   "zh": "麻酱",
+   "py": "májiàng",
+   "fr": "sauce sésame"
+  },
+  {
+   "zh": "醋",
+   "py": "cù",
+   "fr": "vinaigre"
+  },
+  {
+   "zh": "酱油",
+   "py": "jiàngyóu",
+   "fr": "sauce soja"
+  },
+  {
+   "zh": "芝麻",
+   "py": "zhīma",
+   "fr": "sésame"
+  },
+  {
+   "zh": "面",
+   "py": "miàn",
+   "fr": "nouilles"
+  },
+  {
+   "zh": "米饭",
+   "py": "mǐfàn",
+   "fr": "riz blanc"
+  },
+  {
+   "zh": "饭",
+   "py": "fàn",
+   "fr": "riz, repas"
+  },
+  {
+   "zh": "炒饭",
+   "py": "chǎofàn",
+   "fr": "riz sauté"
+  },
+  {
+   "zh": "粉",
+   "py": "fěn",
+   "fr": "vermicelles"
+  },
+  {
+   "zh": "粥",
+   "py": "zhōu",
+   "fr": "bouillie de riz"
+  },
+  {
+   "zh": "饺子",
+   "py": "jiǎozi",
+   "fr": "raviolis"
+  },
+  {
+   "zh": "饺",
+   "py": "jiǎo",
+   "fr": "ravioli"
+  },
+  {
+   "zh": "包子",
+   "py": "bāozi",
+   "fr": "brioche fourrée"
+  },
+  {
+   "zh": "包",
+   "py": "bāo",
+   "fr": "brioche fourrée"
+  },
+  {
+   "zh": "馒头",
+   "py": "mántou",
+   "fr": "pain vapeur"
+  },
+  {
+   "zh": "饼",
+   "py": "bǐng",
+   "fr": "galette"
+  },
+  {
+   "zh": "汤",
+   "py": "tāng",
+   "fr": "soupe"
+  },
+  {
+   "zh": "锅",
+   "py": "guō",
+   "fr": "marmite"
+  },
+  {
+   "zh": "火锅",
+   "py": "huǒguō",
+   "fr": "fondue"
+  },
+  {
+   "zh": "串",
+   "py": "chuàn",
+   "fr": "brochette"
+  },
+  {
+   "zh": "抄手",
+   "py": "chāoshǒu",
+   "fr": "wontons (Sichuan)"
+  },
+  {
+   "zh": "馄饨",
+   "py": "húntun",
+   "fr": "wontons"
+  },
+  {
+   "zh": "年糕",
+   "py": "niángāo",
+   "fr": "gâteau de riz"
+  },
+  {
+   "zh": "菜",
+   "py": "cài",
+   "fr": "légume, plat"
+  },
+  {
+   "zh": "青菜",
+   "py": "qīngcài",
+   "fr": "légumes verts"
+  },
+  {
+   "zh": "白菜",
+   "py": "báicài",
+   "fr": "chou chinois"
+  },
+  {
+   "zh": "土豆",
+   "py": "tǔdòu",
+   "fr": "pomme de terre"
+  },
+  {
+   "zh": "茄子",
+   "py": "qiézi",
+   "fr": "aubergine"
+  },
+  {
+   "zh": "豆角",
+   "py": "dòujiǎo",
+   "fr": "haricots verts"
+  },
+  {
+   "zh": "四季豆",
+   "py": "sìjìdòu",
+   "fr": "haricots verts"
+  },
+  {
+   "zh": "黄瓜",
+   "py": "huángguā",
+   "fr": "concombre"
+  },
+  {
+   "zh": "西红柿",
+   "py": "xīhóngshì",
+   "fr": "tomate"
+  },
+  {
+   "zh": "番茄",
+   "py": "fānqié",
+   "fr": "tomate"
+  },
+  {
+   "zh": "蘑菇",
+   "py": "mógu",
+   "fr": "champignons"
+  },
+  {
+   "zh": "木耳",
+   "py": "mù’ěr",
+   "fr": "champignon noir"
+  },
+  {
+   "zh": "藕",
+   "py": "ǒu",
+   "fr": "racine de lotus"
+  },
+  {
+   "zh": "笋",
+   "py": "sǔn",
+   "fr": "pousses de bambou"
+  },
+  {
+   "zh": "韭菜",
+   "py": "jiǔcài",
+   "fr": "ciboulette chinoise"
+  },
+  {
+   "zh": "花生",
+   "py": "huāshēng",
+   "fr": "cacahuètes"
+  },
+  {
+   "zh": "豌豆",
+   "py": "wāndòu",
+   "fr": "pois"
+  },
+  {
+   "zh": "玉米",
+   "py": "yùmǐ",
+   "fr": "maïs"
+  },
+  {
+   "zh": "豆芽",
+   "py": "dòuyá",
+   "fr": "pousses de soja"
+  },
+  {
+   "zh": "菠菜",
+   "py": "bōcài",
+   "fr": "épinards"
+  },
+  {
+   "zh": "小",
+   "py": "xiǎo",
+   "fr": "petit"
+  },
+  {
+   "zh": "大",
+   "py": "dà",
+   "fr": "grand"
+  },
+  {
+   "zh": "份",
+   "py": "fèn",
+   "fr": "portion"
+  },
+  {
+   "zh": "碗",
+   "py": "wǎn",
+   "fr": "bol"
+  },
+  {
+   "zh": "盘",
+   "py": "pán",
+   "fr": "assiette"
+  },
+  {
+   "zh": "杯",
+   "py": "bēi",
+   "fr": "verre, tasse"
+  },
+  {
+   "zh": "冰",
+   "py": "bīng",
+   "fr": "glacé"
+  },
+  {
+   "zh": "热",
+   "py": "rè",
+   "fr": "chaud"
+  },
+  {
+   "zh": "招牌",
+   "py": "zhāopái",
+   "fr": "spécialité de la maison"
+  },
+  {
+   "zh": "特色",
+   "py": "tèsè",
+   "fr": "spécialité"
+  },
+  {
+   "zh": "套餐",
+   "py": "tàocān",
+   "fr": "formule, menu"
+  },
+  {
+   "zh": "素",
+   "py": "sù",
+   "fr": "végétarien"
+  },
+  {
+   "zh": "荤",
+   "py": "hūn",
+   "fr": "avec viande"
+  },
+  {
+   "zh": "啤酒",
+   "py": "píjiǔ",
+   "fr": "bière"
+  },
+  {
+   "zh": "茶",
+   "py": "chá",
+   "fr": "thé"
+  },
+  {
+   "zh": "水",
+   "py": "shuǐ",
+   "fr": "eau"
+  },
+  {
+   "zh": "奶茶",
+   "py": "nǎichá",
+   "fr": "thé au lait"
+  },
+  {
+   "zh": "果汁",
+   "py": "guǒzhī",
+   "fr": "jus de fruits"
+  },
+  {
+   "zh": "无糖",
+   "py": "wútáng",
+   "fr": "sans sucre"
+  },
+  {
+   "zh": "半糖",
+   "py": "bàntáng",
+   "fr": "moitié sucre"
+  },
+  {
+   "zh": "去冰",
+   "py": "qùbīng",
+   "fr": "sans glaçons"
+  },
+  {
+   "zh": "家常",
+   "py": "jiācháng",
+   "fr": "façon maison"
+  },
+  {
+   "zh": "宫保",
+   "py": "gōngbǎo",
+   "fr": "kung pao (sauté aux cacahuètes)"
+  },
+  {
+   "zh": "重庆",
+   "py": "chóngqìng",
+   "fr": "Chongqing"
+  },
+  {
+   "zh": "四川",
+   "py": "sìchuān",
+   "fr": "Sichuan"
+  },
+  {
+   "zh": "川",
+   "py": "chuān",
+   "fr": "du Sichuan"
+  },
+  {
+   "zh": "上海",
+   "py": "shànghǎi",
+   "fr": "Shanghai"
+  },
+  {
+   "zh": "北京",
+   "py": "běijīng",
+   "fr": "Pékin"
+  }
+ ]
+}

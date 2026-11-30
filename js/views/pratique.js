@@ -7,6 +7,8 @@ import { getTaux, fmtCHF, fmtCNY } from '../taux.js';
 import { viewer } from '../viewer.js';
 import { amapUrl } from '../fiche.js';
 import { ajouterHorsLigne } from '../horsligne.js';
+import { parler } from '../voix.js';
+import { ouvrirMenus, chargerPlats } from '../menus.js';
 
 let S = null;
 
@@ -15,6 +17,9 @@ export default {
     S = { app, ...shell(root, { title: 'Pratique' }) };
     const metro = app.voyage.raw.pratique?.metro || [];
     ajouterHorsLigne(metro.map((m) => m.fichier));
+    // photos des plats : téléchargées avec « Préparer le hors-ligne »
+    ajouterHorsLigne(['data/plats.json', 'plats/img/neutre.svg']);
+    chargerPlats().then((d) => ajouterHorsLigne([...new Set(d.plats.map((p) => p.photo?.fichier).filter(Boolean))])).catch(() => {});
     render();
     app.on('meteo', render);
   },
@@ -39,6 +44,7 @@ async function render() {
   S.body.replaceChildren(
     await meteoCard(app),
     tile('🀄', 'Mode taxi', 'Adresse en chinois, en très grand', () => ouvrirTaxi(app), 'tile-hero'),
+    tile('🥢', 'Décodeur de menus', 'Plats, caractères, « à goûter »', () => ouvrirMenus(app), 'tile-hero tile-menus'),
     h('div', { class: 'grid-2' },
       tile('🆘', 'Urgence', 'Numéros, consulats, assurance', () => urgence(app), 'tile-red'),
       tile('💰', 'Budget', deps.length ? `${deps.length} dépense${deps.length > 1 ? 's' : ''}` : 'Dépenses et convertisseur', () => budget(app)),
@@ -335,18 +341,6 @@ function checklists(app) {
 }
 
 // ------------------------------------------------------------------ Phrases
-let voixZh = null;
-function parler(txt) {
-  if (!('speechSynthesis' in window)) return toast('Synthèse vocale indisponible');
-  const synth = window.speechSynthesis;
-  voixZh ||= synth.getVoices().find((v) => /zh[-_]CN/i.test(v.lang)) || synth.getVoices().find((v) => /^zh/i.test(v.lang)) || null;
-  synth.cancel();
-  const u = new SpeechSynthesisUtterance(txt.replace(/[/／]/g, '，'));
-  u.lang = 'zh-CN'; u.rate = 0.8;
-  if (voixZh) u.voice = voixZh;
-  synth.speak(u);
-}
-if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { voixZh = null; });
 
 function phrases() {
   const ph = P().phrases || [];

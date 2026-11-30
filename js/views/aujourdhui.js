@@ -1,10 +1,11 @@
 // Onglet « Aujourd'hui » : ce qui compte maintenant, en un coup d'œil.
-import { h, shell, icon, sheet, toggleRow, setSons, checkButton, taxi, tagStatut, play, heureVive } from '../ui.js';
+import { h, shell, icon, sheet, toggleRow, setSons, checkButton, taxi, tagStatut, play, heureVive, segmented, toast } from '../ui.js';
 import { TZ_CN, TZ_CH, fmtHeure, fmtJourLong, fmtJour, fmtJourCourt, fmtUtc, offsetMin, ymdIn } from '../data.js';
 import { prochains, enCours } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
 import { openFiche, boutonPied } from '../fiche.js';
 import { meteoJour, wmo } from '../meteo.js';
+import { airJour, airBadge } from '../air.js';
 
 let S = null;
 
@@ -94,6 +95,7 @@ function dayCard(v, ph) {
     h('div', { class: 'card-title', style: { fontSize: '34px' } }, ville ? ville.nom : 'En route'),
     ville?.nomZh ? h('div', { class: 'card-sub zh' }, ville.nomZh) : null,
     m ? h('div', { class: 'meteo-chip' }, `${m.normale ? '≈' : wmo(m.code).e} ${Math.round(m.tmax)}° · min ${Math.round(m.tmin)}°${m.pluie != null ? ` · 💧 ${m.pluie} %` : ''}${m.normale ? ' (moyenne de saison)' : ''}`) : null,
+    ville ? airBadge(airJour(S.app.air, ville.id, ph.date, ph.date)) : null,
     v.notesJours[ph.date] ? h('div', { class: 'card-sub', style: { marginTop: '10px' } }, '📝 ' + v.notesJours[ph.date]) : null);
 }
 
@@ -107,7 +109,8 @@ function meteoAvant(v, app) {
       const m = meteoJour(app.meteo, c.id, d);
       return h('div', { class: 'meteo-city' },
         h('div', { class: 'meteo-big' }, m ? `${m.normale ? '' : wmo(m.code).e + ' '}${Math.round(m.tmax)}°` : '—'),
-        h('div', { class: 'small muted' }, `${c.nom}${m ? ` · min ${Math.round(m.tmin)}°` : ''}`));
+        h('div', { class: 'small muted' }, `${c.nom}${m ? ` · min ${Math.round(m.tmin)}°` : ''}`),
+        airBadge(airJour(app.air, c.id, d, ymdIn(app.now(), TZ_CN)), { conseil: false, petit: true }));
     })),
     h('div', { class: 'small muted', style: { marginTop: '8px' } }, 'Moyennes de saison tant que les prévisions (16 jours) ne couvrent pas la date.'));
 }
@@ -191,7 +194,18 @@ function reglages(app) {
     title: 'Réglages',
     content: h('div', { class: 'stack' },
       h('div', { class: 'list' },
-        toggleRow('Sons au toucher', app.reglages.sons, (on) => { app.setReglage('sons', on); setSons(on, true); }, 'Petits clics discrets')),
+        toggleRow('Sons au toucher', app.reglages.sons, (on) => { app.setReglage('sons', on); setSons(on, true); }, 'Petits clics discrets'),
+        toggleRow('Carte à découvrir', app.reglages.decouverte, (on) => {
+          app.setReglage('decouverte', on);
+          // demande l'autorisation de localisation tout de suite
+          if (on) navigator.geolocation?.getCurrentPosition(() => {}, () => toast('Localisation refusée : active-la dans Réglages › Safari ou pour l’app'), { timeout: 15000 });
+        }, 'Brouillard sur la carte, effacé là où tu passes')),
+      h('div', { class: 'muted small', style: { padding: '0 4px', marginTop: '-6px' } },
+        '📍 Sur iPhone, la trace ne s’enregistre que quand l’app est ouverte à l’écran (indicateur « ● Trace » en haut). Elle reste uniquement sur le téléphone.'),
+      h('div', { class: 'card' },
+        h('div', { class: 'card-label' }, 'Thème de couleurs'),
+        segmented([['auto', 'Auto'], ...Object.entries(app.voyage.raw.themes || {}).map(([id, t]) => [id, t.nom])], app.reglages.theme || 'auto', (x) => app.setReglage('theme', x)),
+        h('div', { class: 'small muted', style: { marginTop: '8px' } }, `Auto : selon ta position ou la ville du jour. Actuellement : ${app.theme?.nom || '—'} (${app.theme?.raison || ''}).`)),
       h('div', { class: 'list' },
         h('button', { class: 'row press', style: { width: '100%', textAlign: 'left' }, onclick: () => app.verifierMaj({ manuel: true }) },
           h('div', { class: 'emoji' }, '🔄'),

@@ -69,6 +69,16 @@ Dans une même journée, l'ordre est donné par `heure`, puis par le champ facul
 
 `urgences`, `consulats` (source : eda.admin.ch), `checklists` (listes par défaut ; ids `chk-…`/`val-…` stables, l'utilisateur peut en ajouter ou masquer dans l'app), `phrases` (`cat`, `fr`, `zh`, `py` = pinyin avec tons), `metro` (fichiers SVG dans `metro/`). Pour ajouter une phrase ou un élément de check-list, ajoute une ligne au même format.
 
+## Décodeur de menus
+
+Source : `scripts/plats-source.mjs` (une ligne `P(...)` par plat, plus le lexique). Après une modification, lance `node scripts/build-plats.mjs` (hors bac à sable). Il cherche les photos libres Wikimedia Commons et les liens Wikipédia, puis écrit `data/plats.json` et `plats/img/`. Ne modifie pas `data/plats.json` à la main.
+
+## Thèmes, qualité de l'air, carte à découvrir
+
+- `themes` dans voyage.json, plus `"theme"` sur chaque ville. Un thème = `accent`, `accent2`, `accent3`, `accentClair` (mode clair) et `encre` (texte des boutons). Code : `js/theme.js`.
+- Qualité de l'air : `js/air.js` (Open-Meteo Air Quality, cache 2 h).
+- Carte à découvrir : `js/decouverte.js`. La trace GPS est stockée dans IndexedDB (magasin `trace`), jamais dans le dépôt.
+
 ## Données d'exemple
 
 Les éléments avec `"exemple": true` sont fictifs. Quand l'utilisateur demande de les supprimer, retire tous les objets portant `"exemple": true` dans `vols`, `hotels`, `activites` et `idees`, puis vérifie et publie.

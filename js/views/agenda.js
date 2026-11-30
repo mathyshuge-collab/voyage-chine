@@ -5,6 +5,8 @@ import { programme } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
 import { openFiche, CITY_COLORS, amapUrl } from '../fiche.js';
 import { meteoJour, meteoTxt } from '../meteo.js';
+import { airJour, airBadge } from '../air.js';
+import { ymdIn, TZ_CN as CN } from '../data.js';
 
 let S = null;
 
@@ -57,6 +59,7 @@ function renderDay() {
     h('div', { class: 'card-label' }, `Jour ${v.dayNumber(d)} · ${ville ? ville.nom : v.volsForDate(d).length ? 'En route' : 'Ville à planifier'}`),
     h('div', { class: 'card-title' }, fmtJourComplet(d)),
     (() => { const m = ville && meteoJour(app.meteo, ville.id, d); return m ? h('div', { class: 'meteo-chip' }, meteoTxt(m), m.normale ? h('span', { class: 'small muted' }, 'moyenne') : null) : null; })(),
+    ville ? airBadge(airJour(app.air, ville.id, d, ymdIn(app.now(), CN)), { petit: true }) : null,
     v.notesJours[d] ? h('div', { class: 'day-note' }, '📝 ', v.notesJours[d]) : null,
     hot ? h('button', { class: 'day-hotel press', onclick: () => openFiche(app, hot.id) }, icon('bed'), h('span', null, hot.nom), icon('chevron', 'chev')) : null);
 

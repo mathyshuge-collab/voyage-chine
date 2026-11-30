@@ -5,6 +5,7 @@ import { programme } from '../planning.js';
 import { openFiche, CITY_COLORS } from '../fiche.js';
 import { mapStyle } from '../map-style.js';
 import * as hl from '../horsligne.js';
+import { brouillardGeoJSON } from '../decouverte.js';
 
 // Couleurs des catégories, des idées et des hôtels : définies dans data/voyage.json.
 const COUL_FAIT = '#5B6676';
@@ -20,6 +21,8 @@ export default {
     root.append(S.mapEl, overlay());
     loadMap();
     app.on('etat', () => S.map?.loaded() && refresh());
+  app.on('trace', () => S.map?.loaded() && majBrouillard());
+  app.on('reglages', (k) => { if ((k === 'decouverte' || k === 'brouillard') && S.map?.loaded()) majBrouillard(); });
   },
   onShow() {
     S.visible = true;
@@ -61,6 +64,7 @@ async function loadMap() {
   map.on('load', () => {
     addAppLayers();
     refresh();
+    majBrouillard();
     vueInitiale();
     startAnim();
   });
@@ -70,7 +74,10 @@ async function loadMap() {
 // ---------------------------------------------------------------- calques de l'app
 function addAppLayers() {
   const m = S.map, empty = { type: 'FeatureCollection', features: [] };
-  for (const id of ['routes', 'route-labels', 'vols', 'aeroports', 'villes', 'lieux', 'moi']) m.addSource(id, { type: 'geojson', data: empty });
+  for (const id of ['routes', 'route-labels', 'vols', 'aeroports', 'villes', 'lieux', 'moi', 'brouillard']) m.addSource(id, { type: 'geojson', data: empty });
+  // Carte à découvrir : voile sombre, visible à partir du zoom ville, sous les repères
+  m.addLayer({ id: 'brouillard', type: 'fill', source: 'brouillard', layout: { visibility: 'none' },
+    paint: { 'fill-color': '#03050c', 'fill-antialias': false, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0, 11.5, 0.62, 15, 0.7] } });
   const FONT = ['Noto Sans Medium'];
 
   m.addLayer({ id: 'villes-ring', type: 'circle', source: 'villes', maxzoom: 10,
@@ -272,10 +279,22 @@ function overlay() {
   const villes = h('div', { class: 'map-bottom-left' }, S.legend,
     h('div', { class: 'map-cities' }, [...v.villes.values()].map((c) => h('button', { class: 'glass-pill press', onclick: () => allerVille(c) }, c.nom))));
   drawLegend();
-  const side = h('div', { class: 'map-side' },
+  S.fogBtn = h('button', { class: 'glass-round press fog-btn', 'aria-label': 'Afficher ou masquer le brouillard', onclick: () => { app.setReglage('brouillard', app.reglages.brouillard === false); toast(app.reglages.brouillard === false ? 'Brouillard masqué' : 'Brouillard affiché'); } }, '🌫️');
+  const side = h('div', { class: 'map-side' }, S.fogBtn,
     h('button', { class: 'glass-round press', 'aria-label': 'Ma position', onclick: localiser, html: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.4.1 1.6l6.6 1.5 1.5 6.6c.2.8 1.3.9 1.6.1L20.5 3.5z"/></svg>' }),
     h('button', { class: 'glass-round press', 'aria-label': 'Vue d’ensemble', onclick: () => { S.map?.easeTo({ bearing: 0, pitch: 0 }); vueEnsemble(); }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></svg>' }));
   return h('div', { class: 'map-ui' }, top, side, villes);
+}
+
+/** Brouillard : affiché si la carte à découvrir est activée et que le voile n'est pas masqué. */
+function majBrouillard() {
+  const m = S.map, app = S.app;
+  if (!m?.getSource('brouillard')) return;
+  const on = !!app.reglages.decouverte && app.reglages.brouillard !== false;
+  m.setLayoutProperty('brouillard', 'visibility', on ? 'visible' : 'none');
+  if (on) m.getSource('brouillard').setData(brouillardGeoJSON(app.voyage));
+  S.fogBtn?.classList.toggle('on', on);
+  if (S.fogBtn) S.fogBtn.style.display = app.reglages.decouverte ? '' : 'none';
 }
 
 /** Légende repliable = filtre : toucher une couleur affiche ou masque ses points. */
