@@ -13,6 +13,7 @@ const ZONES = [
   { id: 'chine', nom: 'Chine de l’Est', bbox: [100, 20, 125, 42], z: [5, 7] },
   { id: 'chongqing', nom: 'Chongqing', bbox: [106.3, 29.4, 106.8, 29.8], z: [8, 14] },
   { id: 'shanghai', nom: 'Shanghai', bbox: [121.2, 31.0, 121.85, 31.42], z: [8, 14] },
+  { id: 'chengdu', nom: 'Chengdu (pandas)', bbox: [104.0, 30.6, 104.18, 30.77], z: [8, 14] },
 ];
 
 const lon2x = (lon, z) => Math.floor(((lon + 180) / 360) * 2 ** z);

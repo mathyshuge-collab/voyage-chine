@@ -11,9 +11,9 @@ const C = {
 const NAME = ['coalesce', ['get', 'name:fr'], ['get', 'name:en'], ['get', 'name']];
 // Nom latin + nom chinois en dessous quand ils diffèrent
 const NAME2 = ['case',
-  ['all', ['has', 'name:en'], ['!=', ['get', 'name:en'], ['get', 'name']]],
+  ['all', ['has', 'name'], ['has', 'name:en'], ['!=', ['get', 'name:en'], ['get', 'name']]],
   ['format', ['coalesce', ['get', 'name:fr'], ['get', 'name:en']], {}, '\n', {}, ['get', 'name'], { 'font-scale': 0.78 }],
-  ['get', 'name']];
+  ['coalesce', ['get', 'name'], ['get', 'name:en'], '']];
 const FONT = ['Noto Sans Regular'];
 const FONT_B = ['Noto Sans Medium'];
 const z = (...stops) => ['interpolate', ['exponential', 1.6], ['zoom'], ...stops];

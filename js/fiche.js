@@ -1,5 +1,5 @@
 // Fiches détaillées (lieu, hôtel, vol) qui montent du bas, + liens Amap / Didi.
-import { h, sheet, icon, taxi, toast, checkButton } from './ui.js';
+import { h, sheet, icon, taxi, toast, checkButton, tagStatut } from './ui.js';
 import { fmtJourComplet, fmtJourCourt, fmtJour, fmtDuree, fmtHeure, diffDays, TZ_CN } from './data.js';
 
 // ---------- Liens vers les apps chinoises ----------
@@ -68,14 +68,14 @@ function ficheLieu(app, a) {
     h('div', { class: 'fiche-head' },
       h('div', { class: 'fiche-emoji', style: { '--c': cat.couleur } }, cat.emoji),
       h('div', { class: 'grow' },
-        h('div', { class: 'chip', style: { '--c': estIdee ? 'var(--purple)' : cat.couleur } }, estIdee ? `Idée · ${cat.nom}` : cat.nom),
+        h('div', { class: 'chip', style: { '--c': cat.couleur } }, estIdee ? `Idée · ${cat.nom}` : cat.nom, plan.date ? tagStatut(a) : null),
         h('div', { class: 'fiche-nom' }, a.nom),
         a.nomZh ? h('div', { class: 'fiche-zh zh selectable' }, a.nomZh) : null),
       plan.date ? checkButton(fait, async (on) => { await app.patchEtat(a.id, { fait: on, faitLe: on ? new Date().toISOString() : null }); s.close(); }) : null),
     a.lat != null ? actions(a) : null,
     adresse(a),
     infos([
-      ['Quand', plan.date ? `${fmtJourComplet(plan.date)}${plan.heure ? ' à ' + plan.heure : ''}` : 'Pas encore placée'],
+      ['Quand', plan.date ? h('span', null, `${fmtJourComplet(plan.date)}${plan.heure ? ' à ' + plan.heure : ''}`, a.provisoire ? h('span', { class: 'small muted' }, ' (à confirmer)') : null) : 'Pas encore placée'],
       ['Durée', a.duree ? fmtDuree(a.duree) : ''],
       ['Horaires', a.horaires],
       ['Prix', a.prix],
@@ -126,8 +126,8 @@ function ficheVol(app, f) {
       h('div', { class: 'fiche-head' },
         h('div', { class: 'fiche-emoji', style: { '--c': '#3DF5FF' } }, '✈️'),
         h('div', { class: 'grow' },
-          h('div', { class: 'chip', style: { '--c': '#3DF5FF' } }, f.compagnie),
-          h('div', { class: 'fiche-nom' }, `Vol ${f.numero}`),
+          h('div', { class: 'chip', style: { '--c': '#3DF5FF' } }, f.compagnie, tagStatut(f)),
+          h('div', { class: 'fiche-nom' }, f.statut === 'a-reserver' ? 'Vol à réserver' : `Vol ${f.numero}`),
           h('div', { class: 'card-sub' }, `${f.de.ville} → ${f.vers.ville} · ${fmtDuree(dur)}`))),
       h('div', { class: 'card' }, h('div', { class: 'grid-2' }, side('Départ', f.de, f.dep), side('Arrivée', f.vers, f.arr)),
         h('div', { class: 'card-sub small', style: { marginTop: '12px' } }, 'Heures locales de chaque aéroport.')),

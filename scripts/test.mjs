@@ -38,12 +38,14 @@ if (retour) {
   const list = prochains(v, new Map(), zoned('2027-01-07', '18:00', TZ_CN));
   const r = list.find((x) => x.id === 'vol-retour');
   t('Le vol retour apparaît dès le 7 au soir', !!r);
-  if (r) t('Partir vers 21:05 le 7 (3 h + 45 min avant 00:50)', iso(r.leaveAt) === '2027-01-07T13:05Z', iso(r.leaveAt));
+  if (r) t('Partir à 21:30 le 7 (rappel lié au vol)', iso(r.leaveAt) === '2027-01-07T13:30Z', iso(r.leaveAt));
+  t('Le rappel apparaît dans l’agenda du 7', programme(v, new Map(), '2027-01-07').timed.some((x) => x.kind === 'rappel'));
 }
 
 // 5. Planning avec données fictives (copie en mémoire, le fichier n'est pas modifié)
 const demo = new Voyage({
   ...raw,
+  vols: raw.vols.filter((f) => f.id === 'vol-aller' || f.id === 'vol-retour'),
   hotels: [{ id: 'hot-t', nom: 'H', nomZh: 'H', adresseZh: 'x', ville: 'shanghai', lat: 31.2372, lng: 121.4876, arrivee: '2026-12-25', depart: '2027-01-02' }],
   activites: [
     { id: 'act-a', nom: 'A', categorie: 'visite', ville: 'shanghai', date: '2026-12-26', heure: '10:00', lat: 31.2397, lng: 121.4906 },

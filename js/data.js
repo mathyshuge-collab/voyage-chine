@@ -93,6 +93,11 @@ export class Voyage {
     this.hotels = (raw.hotels || []).map((x) => ({ ...x, _type: 'hotel' })).sort((a, b) => a.arrivee.localeCompare(b.arrivee));
     this.activites = (raw.activites || []).map((x) => ({ ...x, _type: 'activite' }));
     this.idees = (raw.idees || []).map((x) => ({ ...x, _type: 'idee' }));
+    this.rappels = (raw.rappels || []).map((x) => ({ ...x, _type: 'rappel' }));
+    this.notesJours = raw.jours || {};
+    const aff = raw.affichage || {};
+    this.couleurIdees = aff.couleurIdees || '#EEF3FA';
+    this.couleurHotels = aff.couleurHotels || '#FFFFFF';
     this.byId = new Map();
     for (const x of [...this.vols, ...this.hotels, ...this.activites, ...this.idees]) this.byId.set(x.id, x);
     this.days = [];

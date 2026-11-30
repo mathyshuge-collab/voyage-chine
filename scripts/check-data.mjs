@@ -135,6 +135,22 @@ for (const [i, a] of (d.idees || []).entries()) {
   checkPlace(a, w, false);
 }
 
+// --- rappels (ex. départ pour l'aéroport)
+for (const [i, r] of (d.rappels || []).entries()) {
+  const w = `rappels[${i}] ${r.id || ''}`;
+  checkId(r, 'rap-', w);
+  if (!YMD.test(r.date || '') || !inTrip(r.date)) err(w, 'date AAAA-MM-JJ du voyage attendue');
+  if (!HM.test(r.heure || '')) err(w, 'heure HH:MM attendue');
+  if (!str(r.texte)) err(w, 'texte manquant');
+  if (r.lie && !ids.has(r.lie)) err(w, `lie : id « ${r.lie} » inconnu`);
+}
+// --- notes par jour
+for (const k of Object.keys(d.jours || {})) if (!YMD.test(k) || !inTrip(k)) err(`jours.${k}`, 'date du voyage AAAA-MM-JJ attendue');
+// --- statut des vols
+for (const f of d.vols || []) if (f.statut && f.statut !== 'a-reserver') err(`vols ${f.id}`, 'statut : seule valeur possible « a-reserver »');
+// --- chaque élément a une catégorie avec une couleur
+for (const a of [...(d.activites || []), ...(d.idees || [])]) if (!(d.categories || []).find((c) => c.id === a.categorie)?.couleur) err(a.id, 'catégorie sans couleur');
+
 for (const w of warnings) console.warn('! ' + w);
 if (errors.length) {
   for (const e of errors) console.error('✗ ' + e);

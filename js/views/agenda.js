@@ -1,5 +1,5 @@
 // Onglet « Agenda » : frise jour par jour + idées en vrac.
-import { h, shell, icon, segmented, checkButton } from '../ui.js';
+import { h, shell, icon, segmented, checkButton, tagStatut } from '../ui.js';
 import { fmtJourComplet, fmtJourCourt, fmtDuree, fmtHeure, TZ_CN } from '../data.js';
 import { programme } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
@@ -57,6 +57,7 @@ function renderDay() {
     h('div', { class: 'card-label' }, `Jour ${v.dayNumber(d)} · ${ville ? ville.nom : v.volsForDate(d).length ? 'En route' : 'Ville à planifier'}`),
     h('div', { class: 'card-title' }, fmtJourComplet(d)),
     (() => { const m = ville && meteoJour(app.meteo, ville.id, d); return m ? h('div', { class: 'meteo-chip' }, meteoTxt(m), m.normale ? h('span', { class: 'small muted' }, 'moyenne') : null) : null; })(),
+    v.notesJours[d] ? h('div', { class: 'day-note' }, '📝 ', v.notesJours[d]) : null,
     hot ? h('button', { class: 'day-hotel press', onclick: () => openFiche(app, hot.id) }, icon('bed'), h('span', null, hot.nom), icon('chevron', 'chev')) : null);
 
   const tl = h('div', { class: 'tl' });
@@ -79,7 +80,7 @@ function tlItem(it) {
       h('div', { class: 'tl-card card press', onclick: () => openFiche(app, a.id) },
         h('div', { class: 'tl-title' }, `${cat.emoji} ${a.nom}`),
         a.nomZh ? h('div', { class: 'tl-sub zh' }, a.nomZh) : null,
-        h('div', { class: 'tl-meta' }, [a.duree ? fmtDuree(a.duree) : '', a.prix, idee ? 'idée placée' : ''].filter(Boolean).join(' · '))),
+        h('div', { class: 'tl-meta' }, tagStatut(a), [a.duree ? fmtDuree(a.duree) : '', a.prix, idee ? 'idée placée' : ''].filter(Boolean).join(' · '))),
       checkButton(fait, (on) => app.patchEtat(a.id, { fait: on, faitLe: on ? new Date().toISOString() : null }))));
   } else if (it.kind === 'vol') {
     const f = it.ref;
@@ -89,10 +90,16 @@ function tlItem(it) {
       h('div', { class: 'tl-time' }, it.heure),
       h('div', { class: 'tl-dot' }),
       h('div', { class: 'tl-card card press vol', onclick: () => openFiche(app, f.id) },
-        h('div', { class: 'tl-title' }, `✈️ Vol ${f.numero}`),
+        h('div', { class: 'tl-title' }, f.statut === 'a-reserver' ? `✈️ Vol ${f.de.ville} → ${f.vers.ville}` : `✈️ Vol ${f.numero}`),
         h('div', { class: 'tl-sub' }, `${dep} → ${arr}`),
-        h('div', { class: 'tl-meta' }, ['heures locales', note, f.de.terminal && it.depHere ? 'terminal ' + f.de.terminal : ''].filter(Boolean).join(' · '))),
+        h('div', { class: 'tl-meta' }, tagStatut(f), ['heures locales', note, f.de.terminal && it.depHere ? 'terminal ' + f.de.terminal : ''].filter(Boolean).join(' · '))),
       h('div', { class: 'check-spacer' })));
+  } else if (it.kind === 'rappel') {
+    const r = it.ref;
+    out.push(h('div', { class: 'tl-item mini rappel', style: { '--c': '#FFD84D' } },
+      h('div', { class: 'tl-time' }, it.heure),
+      h('div', { class: 'tl-dot' }),
+      h('button', { class: 'tl-mini press', onclick: () => r.lie && openFiche(app, r.lie) }, `⏰ ${r.texte}`)));
   } else {
     const x = it.ref, inn = it.kind === 'checkin';
     out.push(h('div', { class: 'tl-item mini', style: { '--c': '#ffffff' } },

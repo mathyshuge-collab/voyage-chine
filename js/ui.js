@@ -113,6 +113,14 @@ export function toggleRow(label, checked, onChange, sub = '') {
     h('span', { class: 'switch' }, input, h('span')));
 }
 
+/** Petite étiquette discrète : « à confirmer » (horaire provisoire) ou « à réserver ». */
+export function tagStatut(item) {
+  if (!item) return null;
+  if (item.statut === 'a-reserver') return h('span', { class: 'tag tag-reserver' }, 'à réserver');
+  if (item.provisoire) return h('span', { class: 'tag' }, 'à confirmer');
+  return null;
+}
+
 /** Petit message temporaire en bas de l'écran. */
 export function toast(msg) {
   const t = h('div', { class: 'toast', role: 'status' }, msg);

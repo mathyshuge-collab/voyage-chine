@@ -1,5 +1,5 @@
 // Onglet « Aujourd'hui » : ce qui compte maintenant, en un coup d'œil.
-import { h, shell, icon, sheet, toggleRow, setSons, checkButton, taxi } from '../ui.js';
+import { h, shell, icon, sheet, toggleRow, setSons, checkButton, taxi, tagStatut } from '../ui.js';
 import { TZ_CN, TZ_CH, fmtHeure, fmtJourLong, fmtJour, fmtJourCourt, fmtUtc, offsetMin, ymdIn } from '../data.js';
 import { prochains, enCours } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
@@ -87,7 +87,8 @@ function dayCard(v, ph) {
     h('div', { class: 'card-label' }, `Jour ${ph.jour} sur ${v.days.length}`),
     h('div', { class: 'card-title', style: { fontSize: '34px' } }, ville ? ville.nom : 'En route'),
     ville?.nomZh ? h('div', { class: 'card-sub zh' }, ville.nomZh) : null,
-    m ? h('div', { class: 'meteo-chip' }, `${m.normale ? '≈' : wmo(m.code).e} ${Math.round(m.tmax)}° · min ${Math.round(m.tmin)}°${m.pluie != null ? ` · 💧 ${m.pluie} %` : ''}${m.normale ? ' (moyenne de saison)' : ''}`) : null);
+    m ? h('div', { class: 'meteo-chip' }, `${m.normale ? '≈' : wmo(m.code).e} ${Math.round(m.tmax)}° · min ${Math.round(m.tmin)}°${m.pluie != null ? ` · 💧 ${m.pluie} %` : ''}${m.normale ? ' (moyenne de saison)' : ''}`) : null,
+    v.notesJours[ph.date] ? h('div', { class: 'card-sub', style: { marginTop: '10px' } }, '📝 ' + v.notesJours[ph.date]) : null);
 }
 
 /** Avant le départ : météo prévue (ou moyenne de saison) à l'arrivée. */
@@ -126,7 +127,7 @@ function nextCard(v, app, now) {
     parts.push(
       h('div', { class: 'card-label' }, `À suivre · ${quand}`),
       h('div', { class: 'card-title' }, nom),
-      h('div', { class: 'card-sub' }, [next.heure, next.ref.nomZh].filter(Boolean).join(' · ')),
+      h('div', { class: 'card-sub' }, [next.heure, next.ref.nomZh].filter(Boolean).join(' · '), ' ', tagStatut(next.ref)),
       leave ? h('div', { class: 'leave' + (leave <= now ? ' urgent' : '') },
         leave <= now ? 'Il est temps de partir' : `Partir vers ${fmtHeure(leave, TZ_CN)}`,
         next.trajet ? h('span', { class: 'muted' }, ' · ' + trajetTxt(next.trajet)) : next.kind === 'vol' ? h('span', { class: 'muted' }, ` · ${next.ref.de.fuseau !== next.ref.vers.fuseau ? '3' : '2'} h avant le vol`) : null) : null,
@@ -139,7 +140,7 @@ function nextCard(v, app, now) {
 
 function volsCards(v, date) {
   return v.volsForDate(date).map((f) => h('div', { class: 'card press', onclick: () => openFiche(S.app, f.id) },
-    h('div', { class: 'card-label' }, icon('plane'), `Vol ${f.numero}`),
+    h('div', { class: 'card-label' }, icon('plane'), f.statut === 'a-reserver' ? 'Vol intérieur' : `Vol ${f.numero}`, tagStatut(f)),
     h('div', { class: 'card-title' }, `${f.de.iata} → ${f.vers.iata}`),
     h('div', { class: 'card-sub' },
       `Départ ${fmtHeure(f.dep, f.de.fuseau)}${f.de.terminal ? ' · terminal ' + f.de.terminal : ''} — arrivée ${fmtHeure(f.arr, f.vers.fuseau)} (heures locales)`)));

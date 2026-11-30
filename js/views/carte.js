@@ -6,10 +6,9 @@ import { openFiche, CITY_COLORS } from '../fiche.js';
 import { mapStyle } from '../map-style.js';
 import * as hl from '../horsligne.js';
 
-const COUL_IDEE = '#FF6B6B';
-const COUL_HOTEL = '#F4F7FB';
+// Couleurs des catégories, des idées et des hôtels : définies dans data/voyage.json.
 const COUL_FAIT = '#5B6676';
-const DAY_COLORS = ['#3DF5FF', '#FF5AD9', '#FFD84D', '#4DFFA1', '#B18CFF', '#FF9F43'];
+const COUL_ROUTE = '#BFD9FF'; // trajets : neutre, pour ne pas se confondre avec une catégorie
 
 let S = null;
 
@@ -57,7 +56,8 @@ async function loadMap() {
     fadeDuration: 150,
   });
   S.map = map;
-  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '© OpenStreetMap · Protomaps' }), 'bottom-left');
+  S.app.map = map; // pratique pour déboguer
+  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '© OpenStreetMap · Protomaps' }), 'top-right');
   map.on('load', () => {
     addAppLayers();
     refresh();
@@ -94,14 +94,15 @@ function addAppLayers() {
     layout: { 'text-field': ['get', 'iata'], 'text-font': FONT, 'text-size': 11, 'text-offset': [0, -1.1], 'text-letter-spacing': 0.15 },
     paint: { 'text-color': '#3DF5FF', 'text-halo-color': '#02050c', 'text-halo-width': 1.5 } });
 
+  // Halo lumineux (glow) puis point : catégorie = remplissage ; idée = blanc lumineux cerclé de la couleur de sa catégorie
   m.addLayer({ id: 'lieux-glow', type: 'circle', source: 'lieux', filter: ['!', ['get', 'fait']],
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 8, 15, 16], 'circle-color': ['get', 'couleur'], 'circle-blur': 1, 'circle-opacity': 0.55 } });
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 10, 15, 20], 'circle-color': ['get', 'glow'], 'circle-blur': 1, 'circle-opacity': 0.6 } });
   m.addLayer({ id: 'lieux', type: 'circle', source: 'lieux',
     paint: {
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, ['case', ['get', 'hotel'], 5, 4], 15, ['case', ['get', 'hotel'], 9, 7]],
-      'circle-color': ['case', ['get', 'creux'], '#02050c', ['get', 'fait'], COUL_FAIT, ['get', 'couleur']],
-      'circle-stroke-color': ['case', ['get', 'fait'], '#8b95a5', ['get', 'creux'], ['get', 'couleur'], ['get', 'hotel'], '#3DF5FF', '#02050c'],
-      'circle-stroke-width': ['case', ['get', 'creux'], 2.5, ['get', 'hotel'], 3, 1.5],
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, ['case', ['get', 'hotel'], 5, 4.5], 15, ['case', ['get', 'hotel'], 9, 8]],
+      'circle-color': ['case', ['get', 'fait'], COUL_FAIT, ['get', 'fill']],
+      'circle-stroke-color': ['case', ['get', 'fait'], '#8b95a5', ['get', 'stroke']],
+      'circle-stroke-width': ['case', ['get', 'creux'], 3, ['get', 'hotel'], 3, 1.5],
       'circle-opacity': ['case', ['get', 'fait'], 0.7, 1],
     } });
   m.addLayer({ id: 'lieux-label', type: 'symbol', source: 'lieux', minzoom: 12,
@@ -152,16 +153,21 @@ function refresh() {
   const m = S.map, { app } = S, v = app.voyage;
   if (!m?.getSource('lieux')) return;
   const lieux = lieuxVisibles();
-  m.getSource('lieux').setData(FC(lieux.map(({ a, idee, fait, hotel }) => F({ type: 'Point', coordinates: pt(a) }, {
-    id: a.id, nom: a.nom, hotel: !!hotel, creux: !!idee, fait: !!fait,
-    couleur: hotel ? COUL_HOTEL : idee ? COUL_IDEE : v.cat(a.categorie).couleur,
-  }))));
+  m.getSource('lieux').setData(FC(lieux.map(({ a, idee, fait, hotel }) => {
+    const c = hotel ? v.couleurHotels : v.cat(a.categorie).couleur;
+    return F({ type: 'Point', coordinates: pt(a) }, {
+      id: a.id, nom: a.nom, hotel: !!hotel, creux: !!idee, fait: !!fait,
+      fill: idee ? v.couleurIdees : c,
+      stroke: idee ? c : hotel ? '#3DF5FF' : '#02050c',
+      glow: idee ? v.couleurIdees : c,
+    });
+  })));
 
   // Trajets de chaque journée, dans l'ordre des étapes, avec le temps estimé
   const routes = [], labels = [];
   v.days.forEach((d, i) => {
     if (S.jour && S.jour !== d) return;
-    const couleur = DAY_COLORS[i % DAY_COLORS.length];
+    const couleur = COUL_ROUTE;
     const actif = !!S.jour;
     let prev = null;
     const hotelVeille = v.hotelForNight(v.days[i - 1] || '');
@@ -188,6 +194,7 @@ function refresh() {
 
   S.dayBtn.textContent = S.jour ? `📅 J${v.dayNumber(S.jour)} · ${fmtJour(S.jour)}` : '📅 Tous les jours';
   renderResults(lieux);
+  drawLegend();
 }
 
 /** Arc de grand cercle entre deux points [lng, lat]. */
@@ -251,16 +258,8 @@ function overlay() {
   S.results = h('div', { class: 'map-results' });
 
   S.dayBtn = h('button', { class: 'chip-btn press', onclick: choisirJour }, '📅 Tous les jours');
-  const toggle = (label, get, set, color) => {
-    const b = h('button', { class: 'chip-btn press' + (get() ? ' on' : ''), style: { '--c': color } }, label);
-    b.addEventListener('click', () => { set(!get()); b.classList.toggle('on', get()); refresh(); });
-    return b;
-  };
-  const chips = h('div', { class: 'chip-row' },
-    S.dayBtn,
-    toggle('🛏️ Hôtels', () => S.hotels, (x) => { S.hotels = x; }, COUL_HOTEL),
-    toggle('💡 Idées', () => S.idees, (x) => { S.idees = x; }, COUL_IDEE),
-    v.categories.map((c) => toggle(`${c.emoji} ${c.nom}`, () => S.cats.has(c.id), (x) => { x ? S.cats.add(c.id) : S.cats.delete(c.id); }, c.couleur)));
+  const chips = h('div', { class: 'chip-row' }, S.dayBtn);
+  S.legend = h('div', { class: 'legend' });
 
   const top = h('div', { class: 'map-top' },
     h('div', { class: 'map-search' },
@@ -270,11 +269,43 @@ function overlay() {
         h('span', { html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>' }))),
     chips, S.results);
 
-  const villes = h('div', { class: 'map-cities' }, [...v.villes.values()].map((c) => h('button', { class: 'glass-pill press', onclick: () => allerVille(c) }, c.nom)));
+  const villes = h('div', { class: 'map-bottom-left' }, S.legend,
+    h('div', { class: 'map-cities' }, [...v.villes.values()].map((c) => h('button', { class: 'glass-pill press', onclick: () => allerVille(c) }, c.nom))));
+  drawLegend();
   const side = h('div', { class: 'map-side' },
     h('button', { class: 'glass-round press', 'aria-label': 'Ma position', onclick: localiser, html: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.4.1 1.6l6.6 1.5 1.5 6.6c.2.8 1.3.9 1.6.1L20.5 3.5z"/></svg>' }),
     h('button', { class: 'glass-round press', 'aria-label': 'Vue d’ensemble', onclick: () => { S.map?.easeTo({ bearing: 0, pitch: 0 }); vueEnsemble(); }, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></svg>' }));
   return h('div', { class: 'map-ui' }, top, side, villes);
+}
+
+/** Légende repliable = filtre : toucher une couleur affiche ou masque ses points. */
+function drawLegend() {
+  if (!S.legend) return;
+  const v = S.app.voyage;
+  const n = new Map();
+  for (const a of [...v.activites, ...v.idees]) {
+    if (a.lat == null) continue;
+    const idee = a._type === 'idee' && !v.planOf(a, S.app.etat).date;
+    const k = idee ? 'idees' : a.categorie;
+    n.set(k, (n.get(k) || 0) + 1);
+  }
+  n.set('hotels', v.hotels.length);
+  const rows = [
+    ...v.categories.map((c) => ({ k: c.id, nom: `${c.emoji} ${c.nom}`, fill: c.couleur, on: S.cats.has(c.id), set: (x) => (x ? S.cats.add(c.id) : S.cats.delete(c.id)) })),
+    { k: 'idees', nom: '💡 Idées en vrac', fill: v.couleurIdees, ring: '#8b95a5', on: S.idees, set: (x) => { S.idees = x; } },
+    { k: 'hotels', nom: '🛏️ Hôtels', fill: v.couleurHotels, ring: '#3DF5FF', on: S.hotels, set: (x) => { S.hotels = x; } },
+  ];
+  const dot = (r) => h('span', { class: 'lg-dot', style: { '--c': r.fill, '--r': r.ring || r.fill } });
+  const head = h('button', { class: 'legend-head press', onclick: () => { S.legendOpen = !S.legendOpen; drawLegend(); } },
+    h('span', { class: 'lg-dots' }, rows.slice(0, v.categories.length).map(dot)),
+    h('span', null, 'Légende'),
+    h('span', { class: 'lg-chev' + (S.legendOpen ? ' open' : '') }, '▾'));
+  const off = rows.filter((r) => !r.on).length;
+  S.legend.classList.toggle('open', !!S.legendOpen);
+  S.legend.replaceChildren(head, S.legendOpen ? h('div', { class: 'legend-list' },
+    rows.map((r) => h('button', { class: 'legend-row press' + (r.on ? '' : ' off'), onclick: () => { r.set(!r.on); refresh(); } },
+      dot(r), h('span', { class: 'grow' }, r.nom), h('span', { class: 'lg-n' }, n.get(r.k) || 0))),
+    off ? h('button', { class: 'legend-row press lg-all', onclick: () => { for (const r of rows) r.set(true); refresh(); } }, 'Tout afficher') : null) : '');
 }
 
 function vueEnsemble() {
@@ -360,7 +391,7 @@ export async function ouvrirHorsLigne(app) {
     content: h('div', { class: 'stack' },
       h('div', { class: 'card' },
         h('div', { class: 'card-label' }, 'Fonds de carte'),
-        h('div', null, 'Chongqing et Shanghai en détail (jusqu’au niveau des rues), la Chine de l’Est et le monde à petite échelle.'),
+        h('div', null, 'Chongqing, Shanghai et Chengdu (pandas) en détail, jusqu’au niveau des rues ; la Chine de l’Est et le monde à petite échelle.'),
         h('div', { style: { marginTop: '14px' } }, bar), h('div', { class: 'small', style: { marginTop: '8px' } }, status)),
       btn,
       h('div', { class: 'muted small', style: { padding: '0 4px' } }, 'À faire en Wi-Fi avant le départ. L’app elle-même fonctionne déjà hors ligne après la première ouverture. Données © OpenStreetMap, tuiles Protomaps.')),

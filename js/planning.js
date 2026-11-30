@@ -4,7 +4,7 @@ import { estimate } from './trajet.js';
 import { addDays, zoned, ymdIn, fmtHeure } from './data.js';
 
 const pt = (o) => (o && typeof o.lat === 'number' && typeof o.lng === 'number') ? { lat: o.lat, lng: o.lng } : null;
-const ORDER = { checkout: 0, vol: 1, checkin: 2, activite: 3 };
+const ORDER = { checkout: 0, vol: 1, checkin: 2, rappel: 3, activite: 4 };
 const MIN = 60000;
 
 /** Marge avant un vol : 3 h à l'international, 2 h en vol intérieur (+ trajet jusqu'à l'aéroport). */
@@ -47,6 +47,11 @@ export function programme(v, etat, date) {
     });
   }
 
+  for (const r of v.rappels) {
+    if (r.date !== date) continue;
+    items.push({ kind: 'rappel', id: r.id, ref: r, heure: r.heure, at: zoned(date, r.heure, v.tzOf(r)), in: null, out: null });
+  }
+
   const timed = items.filter((i) => i.at).sort((a, b) => a.at - b.at || ORDER[a.kind] - ORDER[b.kind]);
   const untimed = items.filter((i) => !i.at);
 
@@ -59,10 +64,15 @@ export function programme(v, etat, date) {
   return { timed, untimed };
 }
 
-/** Heure conseillée pour partir vers une étape. */
-export function leaveAt(it) {
+/** Heure conseillée pour partir vers une étape. Un rappel lié à un vol (champ « lie ») fixe l'heure de départ. */
+export function leaveAt(it, v) {
   if (it.kind === 'activite') return new Date(it.at - ((it.trajet?.min ?? 0) + 5) * MIN);
-  if (it.kind === 'vol' && it.depHere) return new Date(it.at - (margeVol(it.ref) + (it.trajet?.min ?? 45)) * MIN);
+  if (it.kind === 'rappel') return it.at;
+  if (it.kind === 'vol' && it.depHere) {
+    const r = v?.rappels.find((x) => x.lie === it.ref.id);
+    if (r) return zoned(r.date, r.heure, v.tzOf(r));
+    return new Date(it.at - (margeVol(it.ref) + (it.trajet?.min ?? 45)) * MIN);
+  }
   return null;
 }
 
@@ -77,9 +87,10 @@ export function prochains(v, etat, now) {
     for (const it of programme(v, etat, d).timed) {
       if (it.kind === 'checkin' || it.kind === 'checkout') continue;
       if (it.kind === 'vol' && !it.depHere) continue;
+      if (it.kind === 'rappel' && it.ref.lie) continue; // déjà porté par le vol lié
       if (it.at <= now) continue;
       if (etat.get(it.ref.id)?.fait) continue;
-      out.push({ ...it, date: d, leaveAt: leaveAt(it) });
+      out.push({ ...it, date: d, leaveAt: leaveAt(it, v) });
     }
   }
   return out;
