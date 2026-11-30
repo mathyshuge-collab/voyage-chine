@@ -69,7 +69,7 @@ function etapesCard(v) {
     h('div', { class: 'emoji' }, '📍'),
     h('div', { class: 'grow' },
       h('div', { class: 'title' }, e.ville.nom, ' ', h('span', { class: 'zh muted' }, e.ville.nomZh || '')),
-      h('div', { class: 'sub' }, `${fmtJourCourt(e.du)} → ${fmtJourCourt(e.au)} · ${e.nuits} nuit${e.nuits > 1 ? 's' : ''}`))));
+      h('div', { class: 'sub' }, `${fmtJourCourt(e.du)} → ${fmtJourCourt(e.au)} · ${e.nuits} nuit${e.nuits > 1 ? 's' : ''}${e.hotels.length ? '' : ' · hôtel à ajouter'}`))));
   return h('div', { class: 'card' }, h('div', { class: 'card-label' }, 'Itinéraire'), h('div', { class: 'list' }, rows));
 }
 
@@ -93,7 +93,7 @@ function dayCard(v, ph) {
 
 /** Avant le départ : météo prévue (ou moyenne de saison) à l'arrivée. */
 function meteoAvant(v, app) {
-  const villes = [...v.villes.values()];
+  const villes = v.villesEtapes().slice(0, 2);
   const d = v.vols[0] ? v.vols[0].arrivee.slice(0, 10) : v.info.debut;
   return h('div', { class: 'card' },
     h('div', { class: 'card-label' }, `Météo à l’arrivée · ${fmtJourCourt(d)}`),

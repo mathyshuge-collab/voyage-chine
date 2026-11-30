@@ -152,8 +152,16 @@ export class Voyage {
   ideesLibres(etat) { return this.idees.filter((a) => !this.planOf(a, etat).date); }
   startOf(item) { return item.date && item.heure ? zoned(item.date, item.heure, this.tzOf(item)) : null; }
 
-  /** Étapes du voyage (ville par ville) déduites des hôtels. */
+  /** Villes où l'on dort (dans l'ordre, sans doublon) : pas les excursions d'un jour. */
+  villesEtapes() {
+    const seen = new Map();
+    for (const e of this.etapes()) if (!seen.has(e.ville.id)) seen.set(e.ville.id, e.ville);
+    return seen.size ? [...seen.values()] : [...this.villes.values()];
+  }
+
+  /** Étapes du voyage (ville par ville) déduites des hôtels, ou à défaut des vols. */
   etapes() {
+    if (!this.hotels.length) return this.etapesParVols();
     const out = [];
     for (const x of this.hotels) {
       const last = out.at(-1);
@@ -161,5 +169,22 @@ export class Voyage {
       out.push({ ville: this.villes.get(x.ville) || { id: x.ville, nom: x.ville }, du: x.arrivee, au: x.depart, hotels: [x] });
     }
     return out.map((e) => ({ ...e, nuits: diffDays(e.du, e.au) }));
+  }
+
+  /** Sans hôtel : une étape par arrivée dans une ville du voyage, jusqu'au vol suivant. */
+  etapesParVols() {
+    const parNom = new Map([...this.villes.values()].map((c) => [c.nom, c]));
+    const out = [];
+    this.vols.forEach((f, i) => {
+      const ville = parNom.get(f.vers.ville);
+      if (!ville) return;
+      const suivant = this.vols[i + 1];
+      const du = ymdIn(f.arr, f.vers.fuseau);
+      let au = suivant ? ymdIn(suivant.dep, suivant.de.fuseau) : this.info.fin;
+      // vol de nuit (avant 6 h) : la dernière nuit est celle de la veille
+      if (suivant && +suivant.depart.slice(11, 13) < 6) au = addDays(au, -1);
+      if (au > du) out.push({ ville, du, au, nuits: diffDays(du, au), hotels: [] });
+    });
+    return out;
   }
 }

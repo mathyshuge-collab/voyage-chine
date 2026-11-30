@@ -57,7 +57,7 @@ async function meteoCard(app) {
   const m = await getMeteo(villes).catch(() => null);
   const d = dateRef(app);
   const ville = d && v.villeForDate(d);
-  const montre = ville ? [ville] : villes;
+  const montre = ville ? [ville] : v.villesEtapes().slice(0, 2);
   const jour = d || v.vols[0]?.arrivee.slice(0, 10) || v.info.debut;
   return h('button', { class: 'card press meteo-card', onclick: () => meteoSheet(app, m) },
     h('div', { class: 'card-label' }, d ? 'Météo du jour' : `Météo · ${fmtJourCourt(jour)}`),
