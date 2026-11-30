@@ -1,7 +1,7 @@
 // Service worker : fait fonctionner l'app hors ligne.
 // ⚠️ Changer VERSION à chaque modification du CODE (html, css, js, icônes).
 //    Inutile pour data/voyage.json : il est toujours pris sur le réseau en priorité.
-const VERSION = 'v12';
+const VERSION = 'v13';
 const SHELL_CACHE = 'shell-' + VERSION;
 const DATA_CACHE = 'data';
 const TILES_CACHE = 'tiles'; // fonds de carte et ressources lourdes : conservé d'une version à l'autre
@@ -48,7 +48,6 @@ const SHELL = [
   'vendor/fonts/Noto Sans Medium/0-255.pbf',
   'vendor/fonts/Noto Sans Medium/256-511.pbf',
   'vendor/fonts/Noto Sans Medium/8192-8447.pbf',
-  'tiles/index.json',
 ];
 
 self.addEventListener('install', (e) => {
@@ -57,7 +56,7 @@ self.addEventListener('install', (e) => {
     // cache: 'reload' évite de reprendre une vieille copie du cache HTTP de GitHub Pages
     await c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
     const d = await caches.open(DATA_CACHE);
-    for (const f of ['data/voyage.json', 'data/plats.json']) {
+    for (const f of ['data/voyage.json', 'data/plats.json', 'tiles/index.json']) {
       try { const r = await fetch(f, { cache: 'no-store' }); if (r.ok) await d.put(f, r); } catch {}
     }
     await self.skipWaiting();
@@ -67,6 +66,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k.startsWith('shell-') && k !== SHELL_CACHE) await caches.delete(k);
+    // ancienne copie de la liste des cartes (sinon les nouvelles zones, comme Chengdu, ne se téléchargent pas)
+    await (await caches.open(TILES_CACHE)).delete(new Request('tiles/index.json'));
     await self.clients.claim();
   })());
 });
@@ -80,7 +81,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return; // météo, taux de change… gérés par l'app
 
   // Données du voyage : réseau d'abord (pour voir mes mises à jour), sinon dernière copie.
-  const dataFile = ['/data/voyage.json', '/data/plats.json'].find((f) => url.pathname.endsWith(f));
+  const dataFile = ['/data/voyage.json', '/data/plats.json', '/tiles/index.json'].find((f) => url.pathname.endsWith(f));
   if (dataFile) {
     const key = dataFile.slice(1);
     e.respondWith((async () => {

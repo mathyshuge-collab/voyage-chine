@@ -4,11 +4,11 @@ export const CACHE = 'tiles';
 
 let indexP = null;
 export function tileIndex() {
-  return (indexP ||= fetch('tiles/index.json').then((r) => r.json()).catch((e) => { indexP = null; throw e; }));
+  return (indexP ||= fetch('tiles/index.json', { cache: 'no-store' }).then((r) => r.json()).catch((e) => { indexP = null; throw e; }));
 }
 
 /** Liste de toutes les adresses à mettre en cache. Les autres onglets peuvent en ajouter. */
-const extras = new Set(['tiles/index.json']);
+const extras = new Set();
 export function ajouterHorsLigne(urls) { for (const u of urls) extras.add(u); }
 
 async function toutesLesUrls() {
