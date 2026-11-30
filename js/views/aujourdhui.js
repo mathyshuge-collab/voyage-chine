@@ -3,7 +3,7 @@ import { h, shell, icon, sheet, toggleRow, setSons, checkButton, taxi, tagStatut
 import { TZ_CN, TZ_CH, fmtHeure, fmtJourLong, fmtJour, fmtJourCourt, fmtUtc, offsetMin, ymdIn } from '../data.js';
 import { prochains, enCours } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
-import { openFiche, amapUrl } from '../fiche.js';
+import { openFiche, boutonPied } from '../fiche.js';
 import { meteoJour, wmo } from '../meteo.js';
 
 let S = null;
@@ -139,7 +139,7 @@ function nextCard(v, app, now) {
         next.trajet ? h('span', { class: 'muted' }, ' · ' + trajetTxt(next.trajet)) : next.kind === 'vol' ? h('span', { class: 'muted' }, ` · ${next.ref.de.fuseau !== next.ref.vers.fuseau ? '3' : '2'} h avant le vol`) : null) : null,
       h('div', { class: 'mini-actions' },
         next.ref.adresseZh ? h('button', { class: 'btn secondary press', onclick: (e) => { e.stopPropagation(); taxi(next.ref); } }, '🀄 Taxi') : null,
-        place.lat != null ? h('a', { class: 'btn secondary press', href: amapUrl(place), target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() }, '🧭 Amap') : null));
+        next.kind === 'activite' ? boutonPied(place, { compact: true }) : null));
   }
   return h('div', { class: 'card next press', onclick: () => next && openFiche(app, next.ref.id) }, parts);
 }
@@ -162,7 +162,7 @@ function hotelCard(v, date) {
     h('div', { class: 'card-sub zh' }, hot.adresseZh),
     h('div', { class: 'mini-actions' },
       h('button', { class: 'btn press', onclick: (e) => { e.stopPropagation(); taxi(hot); } }, '🀄 Mode taxi'),
-      h('a', { class: 'btn secondary press', href: amapUrl(hot), target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() }, '🧭 Amap')));
+      boutonPied(hot, { compact: true })));
 }
 
 function programmeCard(v, date, app) {

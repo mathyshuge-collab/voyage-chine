@@ -3,7 +3,7 @@ import { h, shell, icon, segmented, checkButton, tagStatut, play } from '../ui.j
 import { fmtJourComplet, fmtJourCourt, fmtDuree, fmtHeure, TZ_CN } from '../data.js';
 import { programme } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
-import { openFiche, CITY_COLORS } from '../fiche.js';
+import { openFiche, CITY_COLORS, amapUrl } from '../fiche.js';
 import { meteoJour, meteoTxt } from '../meteo.js';
 
 let S = null;
@@ -70,7 +70,13 @@ function renderDay() {
 function tlItem(it) {
   const { app } = S, v = app.voyage;
   const out = [];
-  if (it.trajet) out.push(h('div', { class: 'tl-trajet' }, trajetTxt(it.trajet)));
+  if (it.trajet) {
+    // toucher le trajet ouvre l'itinéraire dans Amap : à pied si c'est proche, sinon en métro/bus
+    const dest = it.kind === 'vol' ? { ...it.ref.de, nom: it.ref.de.aeroport } : it.ref;
+    const mode = it.trajet.mode === 'pied' ? 'walk' : 'bus';
+    out.push(h('a', { class: 'tl-trajet press', href: amapUrl(dest, mode), target: '_blank', rel: 'noopener' },
+      trajetTxt(it.trajet), h('span', { class: 'tl-go' }, mode === 'walk' ? 'Y aller à pied ›' : 'Itinéraire ›')));
+  }
   if (it.kind === 'activite') {
     const a = it.ref, cat = v.cat(a.categorie), fait = !!app.etat.get(a.id)?.fait;
     const idee = a._type === 'idee';

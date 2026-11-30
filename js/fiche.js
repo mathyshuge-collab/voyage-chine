@@ -4,9 +4,17 @@ import { fmtJourComplet, fmtJourCourt, fmtJour, fmtDuree, fmtHeure, diffDays, TZ
 
 // ---------- Liens vers les apps chinoises ----------
 /** Itinéraire dans Amap (高德地图). Les coordonnées du fichier sont en WGS-84 : on le précise à Amap. */
-export function amapUrl(p) {
+// mode : 'walk' (à pied), 'bus' (métro et bus) ou 'car'. Sans point de départ, Amap part de ta position actuelle.
+export function amapUrl(p, mode = 'walk') {
   const name = encodeURIComponent(p.nomZh || p.nom || '');
-  return `https://uri.amap.com/navigation?to=${p.lng},${p.lat},${name}&mode=car&policy=1&src=voyage-chine&coordinate=wgs84&callnative=1`;
+  return `https://uri.amap.com/navigation?to=${p.lng},${p.lat},${name}&mode=${mode}&policy=1&src=voyage-chine&coordinate=wgs84&callnative=1`;
+}
+
+/** Gros bouton « Y aller à pied » : ouvre Amap en mode piéton depuis ma position. */
+export function boutonPied(p, { compact = false } = {}) {
+  if (p?.lat == null) return null;
+  return h('a', { class: (compact ? 'btn secondary' : 'btn block btn-pied') + ' press', href: amapUrl(p, 'walk'), target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() },
+    compact ? '🚶 À pied' : [h('span', { class: 'pied-ic' }, '🚶'), h('span', null, 'Y aller à pied'), h('span', { class: 'pied-sub' }, 'Amap')]);
 }
 /** Didi n'accepte pas de destination par lien : on copie l'adresse chinoise puis on ouvre l'app. */
 export async function openDidi(p) {
@@ -18,11 +26,13 @@ export async function openDidi(p) {
 
 function actions(p) {
   const btn = (ic, label, props) => h(props.href ? 'a' : 'button', { class: 'action press', ...props }, h('span', { class: 'action-ic' }, ic), h('span', null, label));
-  return h('div', { class: 'actions' + (p.site ? ' four' : '') },
-    btn('🧭', 'Amap', { href: amapUrl(p), target: '_blank', rel: 'noopener' }),
-    btn('🚖', 'Didi', { onclick: () => openDidi(p) }),
-    btn('🀄', 'Taxi', { onclick: () => taxi(p) }),
-    p.site ? btn('🌐', siteLabel(p.site), { href: p.site, target: '_blank', rel: 'noopener' }) : null);
+  return h('div', { class: 'stack', style: { gap: '10px' } },
+    boutonPied(p),
+    h('div', { class: 'actions' + (p.site ? ' four' : '') },
+      btn('🚇', 'Métro', { href: amapUrl(p, 'bus'), target: '_blank', rel: 'noopener' }),
+      btn('🚖', 'Didi', { onclick: () => openDidi(p) }),
+      btn('🀄', 'Taxi', { onclick: () => taxi(p) }),
+      p.site ? btn('🌐', siteLabel(p.site), { href: p.site, target: '_blank', rel: 'noopener' }) : null));
 }
 
 /** Nom court du site d'information d'un lieu. */

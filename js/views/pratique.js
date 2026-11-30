@@ -140,7 +140,7 @@ function urgence(app) {
         h('div', { class: 'mini-actions' },
           h('a', { class: 'btn press', href: tel(c.tel) }, '📞 ' + c.tel),
           c.tel2 ? h('a', { class: 'btn secondary press', href: tel(c.tel2) }, c.tel2) : null,
-          c.lat != null ? h('a', { class: 'btn secondary press', href: amapUrl({ ...c, nomZh: c.adresseZh }), target: '_blank', rel: 'noopener' }, '🧭') : null),
+          c.lat != null ? h('a', { class: 'btn secondary press', href: amapUrl({ ...c, nomZh: c.adresseZh }, 'car'), target: '_blank', rel: 'noopener' }, '🧭') : null),
         c.email ? h('div', { class: 'small', style: { marginTop: '10px' } }, h('a', { href: 'mailto:' + c.email }, c.email)) : null)),
       h('div', { class: 'muted small' }, `Source : ${p.sourceConsulats || 'eda.admin.ch'}.`),
       h('div', { class: 'card' }, h('div', { class: 'card-label' }, '🔒 Assurance voyage · seulement sur ce téléphone'), ta)),

@@ -387,3 +387,13 @@ body.ready #splash { transform: scale(1.08); filter: blur(6px); transition: opac
 .play .etape { animation: hud-rise .5s var(--ease-out) both; }
 .play .etape:nth-child(2) { animation-delay: .15s; } .play .etape:nth-child(3) { animation-delay: .3s; } .play .etape:nth-child(4) { animation-delay: .45s; }
 #tabbar button { font-size: 10px; letter-spacing: 0; white-space: nowrap; }
+
+/* Navigation à pied (Amap) */
+.btn-pied { gap: 10px; min-height: 56px; font-size: 18px; text-decoration: none;
+  background: linear-gradient(135deg, #2BFF88, #3DF5FF); color: #01160c;
+  box-shadow: 0 8px 26px rgba(43, 255, 136, .3), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.btn-pied .pied-ic { font-size: 22px; }
+.btn-pied .pied-sub { font-size: 12px; font-weight: 600; opacity: .7; padding: 2px 8px; border-radius: 8px; background: rgba(1, 22, 12, .12); }
+.tl-trajet { display: flex; align-items: center; gap: 8px; text-decoration: none; width: fit-content; padding: 4px 10px; margin-top: 2px; margin-bottom: 2px; border-radius: 10px; }
+.tl-go { font-family: var(--font); font-size: 12px; font-weight: 700; color: var(--accent); }
+.tl-trajet:active { background: rgba(61, 245, 255, .1); }
