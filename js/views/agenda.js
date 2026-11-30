@@ -1,5 +1,5 @@
 // Onglet « Agenda » : frise jour par jour + idées en vrac.
-import { h, shell, icon, segmented, checkButton, tagStatut } from '../ui.js';
+import { h, shell, icon, segmented, checkButton, tagStatut, play } from '../ui.js';
 import { fmtJourComplet, fmtJourCourt, fmtDuree, fmtHeure, TZ_CN } from '../data.js';
 import { programme } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
@@ -20,7 +20,7 @@ export default {
     app.on('etat', render);
     app.on('meteo', render);
   },
-  onShow() { render(); },
+  onShow() { render(); play(S.body); },
 };
 
 const cityColor = (v, ville) => ville ? CITY_COLORS[[...v.villes.keys()].indexOf(ville.id) % CITY_COLORS.length] : 'var(--label-3)';
@@ -28,7 +28,7 @@ const cityColor = (v, ville) => ville ? CITY_COLORS[[...v.villes.keys()].indexOf
 function render() {
   const { app } = S, v = app.voyage;
   const nIdees = v.ideesLibres(app.etat).length;
-  const seg = segmented([['jours', 'Jours'], ['idees', `Idées en vrac${nIdees ? ' · ' + nIdees : ''}`]], S.mode, (m) => { S.mode = m; render(); });
+  const seg = segmented([['jours', 'Jours'], ['idees', `Idées en vrac${nIdees ? ' · ' + nIdees : ''}`]], S.mode, (m) => { S.mode = m; render(); play(S.content); });
   if (S.mode === 'jours') {
     renderStrip();
     renderDay();
@@ -45,7 +45,7 @@ function renderStrip() {
   S.strip.replaceChildren(...v.days.map((d) => h('button', {
     class: 'daychip press' + (d === S.date ? ' on' : '') + (ph.type === 'pendant' && ph.date === d ? ' today' : ''),
     style: { '--c': cityColor(v, v.villeForDate(d)) },
-    onclick: () => { S.date = d; render(); },
+    onclick: () => { S.date = d; render(); play(S.content); },
   }, h('span', { class: 'dc-j' }, `J${v.dayNumber(d)}`), h('span', { class: 'dc-n' }, d.slice(8).replace(/^0/, '')), h('span', { class: 'dc-m' }, fmtJourCourt(d).split(' ')[1] || ''))));
 }
 
@@ -145,5 +145,6 @@ function swipe(el) {
     void S.content.offsetWidth;
     S.content.classList.add(dx < 0 ? 'slide-l' : 'slide-r');
     render();
+    play(S.content);
   }, { passive: true });
 }

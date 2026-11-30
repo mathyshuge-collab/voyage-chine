@@ -101,7 +101,8 @@
       "lng": 106.5288,
       "prix": "",
       "horaires": "",
-      "notes": "Rue gourmande sous les néons, street food. Métro Guanyinqiao (观音桥), lignes 3 et 9."
+      "notes": "Rue gourmande sous les néons, street food. Métro Guanyinqiao (观音桥), lignes 3 et 9.",
+      "site": "https://www.bing.com/search?q=%E8%A7%82%E9%9F%B3%E6%A1%A5%E6%AD%A5%E8%A1%8C%E8%A1%97%EF%BC%88%E8%A7%82%E9%9F%B3%E6%A1%A5%E5%A5%BD%E5%90%83%E8%A1%97%EF%BC%89%20Rue%20pi%C3%A9tonne%20de%20Guanyinqiao%20Chongqing"
     },
     {
       "id": "act-wadingding",
@@ -118,7 +119,8 @@
       "lng": 106.5773,
       "prix": "≈ 40 ¥ la boisson",
       "horaires": "10:00–20:00",
-      "notes": "Boisson signature avec effet fumée (toutes les 20–30 min, fenêtre de gauche). Commande par QR code avec Alipay, menu en anglais. À côté du temple Luohan (罗汉寺). Métro Xiaoshizi (小什字) ou Jiefangbei (解放碑). Position approximative : vérifier sur Amap."
+      "notes": "Boisson signature avec effet fumée (toutes les 20–30 min, fenêtre de gauche). Commande par QR code avec Alipay, menu en anglais. À côté du temple Luohan (罗汉寺). Métro Xiaoshizi (小什字) ou Jiefangbei (解放碑). Position approximative : vérifier sur Amap.",
+      "site": "https://www.trvlogue.com/en/chongqing-luohan-temple-cafe"
     },
     {
       "id": "act-raffles",
@@ -135,7 +137,8 @@
       "lng": 106.5831,
       "prix": "Gratuit (The Crystal payant)",
       "horaires": "",
-      "notes": "Centre commercial à la pointe entre le Yangtsé et la Jialing (朝天门). Option : passerelle vitrée The Crystal (payante)."
+      "notes": "Centre commercial à la pointe entre le Yangtsé et la Jialing (朝天门). Option : passerelle vitrée The Crystal (payante).",
+      "site": "https://en.wikipedia.org/wiki/Raffles_City_Chongqing"
     },
     {
       "id": "act-deyi",
@@ -152,7 +155,8 @@
       "lng": 106.57,
       "prix": "",
       "horaires": "Soir et nuit",
-      "notes": "Bars et boîtes sous les néons, près de Jiefangbei. Métro Jiaochangkou (较场口). Position approximative."
+      "notes": "Bars et boîtes sous les néons, près de Jiefangbei. Métro Jiaochangkou (较场口). Position approximative.",
+      "site": "https://www.bing.com/search?q=%E5%BE%97%E6%84%8F%E4%B8%96%E7%95%8C%20Deyi%20World%20Chongqing"
     },
     {
       "id": "act-ronghui",
@@ -169,7 +173,8 @@
       "lng": 106.4355,
       "prix": "≈ 135–170 ¥ selon le jour",
       "horaires": "10:00–00:00, dernière entrée 22:00 (Ctrip)",
-      "notes": "55 bassins chauds, saunas, hammams, piscine, salles de repos, fruits et tisanes compris, massage de 20 min offert (d’après la vidéo), massages et ventouses en option. Prendre un maillot de bain. Douche obligatoire avant les bassins, photos interdites. Achats payés au bracelet en sortant. ⚠️ Ouvre à 10:00 selon Ctrip. À environ 2,5 km de la station Shapingba (沙坪坝, ligne 1) : plutôt en taxi. L’autre adresse (南岸区南滨路22号) n’a pas été retenue."
+      "notes": "55 bassins chauds, saunas, hammams, piscine, salles de repos, fruits et tisanes compris, massage de 20 min offert (d’après la vidéo), massages et ventouses en option. Prendre un maillot de bain. Douche obligatoire avant les bassins, photos interdites. Achats payés au bracelet en sortant. ⚠️ Ouvre à 10:00 selon Ctrip. À environ 2,5 km de la station Shapingba (沙坪坝, ligne 1) : plutôt en taxi. L’autre adresse (南岸区南滨路22号) n’a pas été retenue.",
+      "site": "https://www.bing.com/search?q=%E8%9E%8D%E6%B1%87%E6%B8%A9%E6%B3%89%E5%9F%8E%20Ronghui%20Hot%20Spring%20Chongqing"
     },
     {
       "id": "act-ciqikou",
@@ -186,7 +191,8 @@
       "lng": 106.4467,
       "prix": "Gratuit",
       "horaires": "",
-      "notes": "Métro Ciqikou (磁器口), ligne 1."
+      "notes": "Métro Ciqikou (磁器口), ligne 1.",
+      "site": "https://en.wikipedia.org/wiki/Ciqikou"
     },
     {
       "id": "act-chongqing-1949",
@@ -203,7 +209,8 @@
       "lng": 106.4432,
       "prix": "179–533 ¥ selon la place",
       "horaires": "Horaire à vérifier",
-      "notes": "Spectacle immersif sur l’histoire de Chongqing. Réserver sur Trip.com."
+      "notes": "Spectacle immersif sur l’histoire de Chongqing. Réserver sur Trip.com.",
+      "site": "https://www.bing.com/search?q=%E9%87%8D%E5%BA%861949%E5%A4%A7%E5%89%A7%E9%99%A2%20Spectacle%20%C2%AB%20Chongqing%201949%20%C2%BB%20Chongqing"
     },
     {
       "id": "act-chengdu",
@@ -220,7 +227,8 @@
       "lng": 104.1329,
       "prix": "",
       "horaires": "Arriver tôt le matin",
-      "notes": "Journée entière. TGV depuis Chongqing Ouest ou Nord vers Chengdu Est (成都东站), environ 1 h–1 h 30. Pandas tôt le matin."
+      "notes": "Journée entière. TGV depuis Chongqing Ouest ou Nord vers Chengdu Est (成都东站), environ 1 h–1 h 30. Pandas tôt le matin.",
+      "site": "https://en.wikipedia.org/wiki/Chengdu_Research_Base_of_Giant_Panda_Breeding"
     },
     {
       "id": "act-mixue",
@@ -237,7 +245,8 @@
       "lng": 106.5935,
       "prix": "",
       "horaires": "",
-      "notes": "Château géant du Bonhomme de neige : boissons et glaces en bas, objets en édition limitée en haut. ⚠️ Adresse exacte introuvable : chercher « 蜜雪冰城 全球旗舰店 » sur Amap. Point placé provisoirement près de Shangxinjie."
+      "notes": "Château géant du Bonhomme de neige : boissons et glaces en bas, objets en édition limitée en haut. ⚠️ Adresse exacte introuvable : chercher « 蜜雪冰城 全球旗舰店 » sur Amap. Point placé provisoirement près de Shangxinjie.",
+      "site": "https://www.36kr.com/p/3538342012852355"
     },
     {
       "id": "act-longmenhao",
@@ -254,7 +263,8 @@
       "lng": 106.5912,
       "prix": "Gratuit",
       "horaires": "",
-      "notes": "Métro Shangxinjie (上新街), ligne 6 et ligne circulaire."
+      "notes": "Métro Shangxinjie (上新街), ligne 6 et ligne circulaire.",
+      "site": "https://www.bing.com/search?q=%E9%BE%99%E9%97%A8%E6%B5%A9%E8%80%81%E8%A1%97%20Vieille%20rue%20de%20Longmenhao%20Chongqing"
     },
     {
       "id": "act-xiahaoli",
@@ -271,7 +281,8 @@
       "lng": 106.5916,
       "prix": "Gratuit",
       "horaires": "Lumières vers 18:00 en hiver",
-      "notes": "Arriver avant 18 h, quand les lumières s’allument. Cascade illuminée (entrée 4 la plus proche). Quartier en labyrinthe, à côté du pont Dongshuimen (东水门大桥). Métro Shangxinjie, sortie 1."
+      "notes": "Arriver avant 18 h, quand les lumières s’allument. Cascade illuminée (entrée 4 la plus proche). Quartier en labyrinthe, à côté du pont Dongshuimen (东水门大桥). Métro Shangxinjie, sortie 1.",
+      "site": "https://www.bing.com/search?q=%E4%B8%8B%E6%B5%A9%E9%87%8C%20Vieille%20rue%20de%20Xiahaoli%20Chongqing"
     },
     {
       "id": "act-lailai",
@@ -288,7 +299,8 @@
       "lng": 121.4772,
       "prix": "",
       "horaires": "",
-      "notes": "Bib Gourmand Michelin. Xiaolongbao au crabe (蟹粉小笼) et classiques au porc. Prévoir du liquide : « cash only » selon le Michelin. Le Michelin indique le n° 506. Métro People’s Square (人民广场)."
+      "notes": "Bib Gourmand Michelin. Xiaolongbao au crabe (蟹粉小笼) et classiques au porc. Prévoir du liquide : « cash only » selon le Michelin. Le Michelin indique le n° 506. Métro People’s Square (人民广场).",
+      "site": "https://www.bing.com/search?q=%E8%8E%B1%E8%8E%B1%E5%B0%8F%E7%AC%BC%20Lai%20Lai%20Xiao%20Long%20Shanghai"
     },
     {
       "id": "act-bouddha-jade",
@@ -305,7 +317,8 @@
       "lng": 121.4398,
       "prix": "≈ 20 + 10 ¥ (peut-être gratuit)",
       "horaires": "08:00–16:30",
-      "notes": "Métro Jiangning Road (江宁路), ligne 13. Le temple dépend aujourd’hui du district de Jing’an (静安区)."
+      "notes": "Métro Jiangning Road (江宁路), ligne 13. Le temple dépend aujourd’hui du district de Jing’an (静安区).",
+      "site": "https://fr.wikipedia.org/wiki/Temple_du_Bouddha_de_jade"
     },
     {
       "id": "act-weixiangzhai",
@@ -322,7 +335,8 @@
       "lng": 121.4654,
       "prix": "",
       "horaires": "Dès 06:15",
-      "notes": "Cité au guide Michelin 2026. Nouilles sauce sésame (麻酱面) avec porc épicé (辣肉), soupe claire au bœuf. Métro Huangpi Road South (黄陂南路)."
+      "notes": "Cité au guide Michelin 2026. Nouilles sauce sésame (麻酱面) avec porc épicé (辣肉), soupe claire au bœuf. Métro Huangpi Road South (黄陂南路).",
+      "site": "https://www.bing.com/search?q=%E5%91%B3%E9%A6%99%E6%96%8B%20Wei%20Xiang%20Zhai%20Shanghai"
     },
     {
       "id": "act-birdie-cup",
@@ -339,7 +353,8 @@
       "lng": 121.4547,
       "prix": "",
       "horaires": "",
-      "notes": "⚠️ Introuvable rue Wukang : la seule adresse trouvée (ArchDaily) place Birdie Cup à Fengshengli (丰盛里), West Nanjing Road. Point placé là ; vérifier sur Amap s’il existe une boutique rue Wukang."
+      "notes": "⚠️ Introuvable rue Wukang : la seule adresse trouvée (ArchDaily) place Birdie Cup à Fengshengli (丰盛里), West Nanjing Road. Point placé là ; vérifier sur Amap s’il existe une boutique rue Wukang.",
+      "site": "https://www.archdaily.com/973430"
     },
     {
       "id": "act-wukang-anfu",
@@ -356,7 +371,8 @@
       "lng": 121.4361,
       "prix": "Gratuit",
       "horaires": "",
-      "notes": "Passer devant le Wukang Mansion (武康大楼, 31.2063 / 121.4337). Métro Shanghai Library (上海图书馆) ou Changshu Road (常熟路)."
+      "notes": "Passer devant le Wukang Mansion (武康大楼, 31.2063 / 121.4337). Métro Shanghai Library (上海图书馆) ou Changshu Road (常熟路).",
+      "site": "https://en.wikipedia.org/wiki/Wukang_Mansion"
     },
     {
       "id": "act-deja-vu",
@@ -373,7 +389,8 @@
       "lng": 121.4405,
       "prix": "",
       "horaires": "",
-      "notes": "Dépôt-vente : sacs de marque, vêtements, livres. Position approximative sur la rue Anfu."
+      "notes": "Dépôt-vente : sacs de marque, vêtements, livres. Position approximative sur la rue Anfu.",
+      "site": "https://www.bing.com/search?q=Deja%20Vu%20%E4%B8%AD%E5%8F%A4%E5%BA%97%20Deja%20Vu%20Recycle%20Store%20Shanghai"
     },
     {
       "id": "act-cubic3",
@@ -390,7 +407,8 @@
       "lng": 121.453,
       "prix": "",
       "horaires": "",
-      "notes": "Nom chinois d’après la vidéo ; adresse à vérifier sur Amap. Position approximative sur la rue Yongkang."
+      "notes": "Nom chinois d’après la vidéo ; adresse à vérifier sur Amap. Position approximative sur la rue Yongkang.",
+      "site": "https://www.bing.com/search?q=%E4%B8%89%E7%AB%8B%E6%96%B9%20Cubic%203%20Shanghai"
     },
     {
       "id": "act-sichuan-citizen",
@@ -407,7 +425,8 @@
       "lng": 121.4346,
       "prix": "",
       "horaires": "11:00–15:00, 17:00–22:00",
-      "notes": "Cuisine du Sichuan, poulet kung pao, cocktail Basil Drops. Réserver. Ferguson Lane."
+      "notes": "Cuisine du Sichuan, poulet kung pao, cocktail Basil Drops. Réserver. Ferguson Lane.",
+      "site": "https://www.bing.com/search?q=%E9%BE%99%E9%97%A8%E9%98%B5%20Sichuan%20Citizen%20Shanghai"
     },
     {
       "id": "act-drinkuaidi",
@@ -424,7 +443,8 @@
       "lng": 121.4463,
       "prix": "Cocktails pas chers (≈ 39 ¥)",
       "horaires": "",
-      "notes": "Petit comptoir à cocktails. ⚠️ Adresse incertaine : SmartShanghai indique le 678 (près de Fumin Lu), la vidéo le 802. Point placé au 678."
+      "notes": "Petit comptoir à cocktails. ⚠️ Adresse incertaine : SmartShanghai indique le 678 (près de Fumin Lu), la vidéo le 802. Point placé au 678.",
+      "site": "https://www.smartshanghai.com/venue/13915/drinkuaidi"
     },
     {
       "id": "act-jardin-yu",
@@ -441,7 +461,8 @@
       "lng": 121.488,
       "prix": "≈ 40 ¥",
       "horaires": "Arriver à l’ouverture",
-      "notes": "Métro Yuyuan Garden (豫园), lignes 10 et 14."
+      "notes": "Métro Yuyuan Garden (豫园), lignes 10 et 14.",
+      "site": "https://fr.wikipedia.org/wiki/Jardin_Yuyuan"
     },
     {
       "id": "act-bazar-yu",
@@ -458,7 +479,8 @@
       "lng": 121.4868,
       "prix": "",
       "horaires": "",
-      "notes": "Street food, boutiques, déjeuner sur place, lanternes avant le Nouvel An chinois."
+      "notes": "Street food, boutiques, déjeuner sur place, lanternes avant le Nouvel An chinois.",
+      "site": "https://fr.wikipedia.org/wiki/Temple_du_dieu_de_la_ville"
     },
     {
       "id": "act-yuyuan-nuit",
@@ -475,7 +497,8 @@
       "lng": 121.4855,
       "prix": "Gratuit",
       "horaires": "",
-      "notes": "Bâtiments illuminés, reflets sur l’eau autour du pavillon Huxinting (湖心亭)."
+      "notes": "Bâtiments illuminés, reflets sur l’eau autour du pavillon Huxinting (湖心亭).",
+      "site": "https://fr.wikipedia.org/wiki/Jardin_Yuyuan"
     },
     {
       "id": "act-bund",
@@ -492,7 +515,8 @@
       "lng": 121.49,
       "prix": "Gratuit",
       "horaires": "Lumières jusqu’à 22:00 environ",
-      "notes": "Berges du Huangpu, vue sur Pudong illuminé. Métro East Nanjing Road (南京东路)."
+      "notes": "Berges du Huangpu, vue sur Pudong illuminé. Métro East Nanjing Road (南京东路).",
+      "site": "https://fr.wikipedia.org/wiki/Bund_(Shanghai)"
     },
     {
       "id": "act-nanjing-road",
@@ -509,7 +533,8 @@
       "lng": 121.4753,
       "prix": "",
       "horaires": "",
-      "notes": "À faire de nuit pour les néons."
+      "notes": "À faire de nuit pour les néons.",
+      "site": "https://fr.wikipedia.org/wiki/Rue_de_Nankin"
     },
     {
       "id": "act-ap-plaza",
@@ -526,7 +551,8 @@
       "lng": 121.5387,
       "prix": "Marchander",
       "horaires": "≈ 10:00–21:00",
-      "notes": "Souterrain de la station Science and Technology Museum (上海科技馆站). Marchander : proposer environ un quart du prix annoncé, viser 30–40 %. Vérifier la qualité avant de payer."
+      "notes": "Souterrain de la station Science and Technology Museum (上海科技馆站). Marchander : proposer environ un quart du prix annoncé, viser 30–40 %. Vérifier la qualité avant de payer.",
+      "site": "https://www.bing.com/search?q=%E4%BA%9A%E5%A4%AA%E6%96%B0%E9%98%B3%E6%9C%8D%E9%A5%B0%E7%A4%BC%E5%93%81%E5%B8%82%E5%9C%BA%20Fake%20market%20AP%20Plaza%20Shanghai"
     },
     {
       "id": "act-china-art-museum",
@@ -543,7 +569,8 @@
       "lng": 121.4899,
       "prix": "Expo permanente gratuite",
       "horaires": "10:00–18:00 (dernière entrée 17:00), fermé le lundi",
-      "notes": "Métro China Art Museum (中华艺术宫), ligne 8, sortie 3."
+      "notes": "Métro China Art Museum (中华艺术宫), ligne 8, sortie 3.",
+      "site": "https://en.wikipedia.org/wiki/China_Art_Museum"
     },
     {
       "id": "act-lujiazui",
@@ -560,7 +587,8 @@
       "lng": 121.5,
       "prix": "Gratuit",
       "horaires": "",
-      "notes": "Coucher de soleil puis tours illuminées, passerelle circulaire. Métro Lujiazui, ligne 2."
+      "notes": "Coucher de soleil puis tours illuminées, passerelle circulaire. Métro Lujiazui, ligne 2.",
+      "site": "https://fr.wikipedia.org/wiki/Lujiazui"
     },
     {
       "id": "act-long-bar",
@@ -577,7 +605,8 @@
       "lng": 121.4866,
       "prix": "Cocktails ≈ 100–150 ¥",
       "horaires": "",
-      "notes": "Juste un verre (pas notre hôtel). Bar historique de 1910, tenue correcte. Depuis Lujiazui : ferry ou ligne 2."
+      "notes": "Juste un verre (pas notre hôtel). Bar historique de 1910, tenue correcte. Depuis Lujiazui : ferry ou ligne 2.",
+      "site": "https://en.wikipedia.org/wiki/Shanghai_Club_Building"
     },
     {
       "id": "act-1000-trees",
@@ -594,7 +623,8 @@
       "lng": 121.4409,
       "prix": "Entrée gratuite",
       "horaires": "10:00–22:00",
-      "notes": "Dire « 天安千树 » au taxi. Ensuite : promenade le long de la rivière Suzhou et le M50 (莫干山路50号, galeries d’art), à 5 min. Métro Jiangning Road (江宁路), ligne 13."
+      "notes": "Dire « 天安千树 » au taxi. Ensuite : promenade le long de la rivière Suzhou et le M50 (莫干山路50号, galeries d’art), à 5 min. Métro Jiangning Road (江宁路), ligne 13.",
+      "site": "https://www.bing.com/search?q=%E5%A4%A9%E5%AE%89%E5%8D%83%E6%A0%91%201000%20Trees%20Shanghai"
     },
     {
       "id": "act-the-louis",
@@ -611,7 +641,8 @@
       "lng": 121.4585,
       "prix": "Expo gratuite ; restaurant : dépôt 300 ¥",
       "horaires": "10:00–22:00",
-      "notes": "Expo « Visionary Journeys » sur réservation WeChat (montrer la réservation dans l’app), boutique, café, restaurant sur réservation. Métro West Nanjing Road (南京西路)."
+      "notes": "Expo « Visionary Journeys » sur réservation WeChat (montrer la réservation dans l’app), boutique, café, restaurant sur réservation. Métro West Nanjing Road (南京西路).",
+      "site": "https://www.bing.com/search?q=%E8%B7%AF%E6%98%93%E5%8F%B7%20The%20Louis%2C%20bateau%20Louis%20Vuitton%20Shanghai"
     },
     {
       "id": "act-onitsuka-zhangyuan",
@@ -628,7 +659,8 @@
       "lng": 121.4612,
       "prix": "",
       "horaires": "",
-      "notes": "Boutique sur deux étages. Au 2e : Mexico 66 personnalisées avec broderie sur mesure. Premier Onitsuka Tiger Café de Chine continentale (ouvert en octobre 2024) et cabine photo. À quelques minutes à pied de The Louis. Métro West Nanjing Road (南京西路), lignes 2, 12 et 13. Position approximative dans Zhangyuan (张园, entrée 茂名北路)."
+      "notes": "Boutique sur deux étages. Au 2e : Mexico 66 personnalisées avec broderie sur mesure. Premier Onitsuka Tiger Café de Chine continentale (ouvert en octobre 2024) et cabine photo. À quelques minutes à pied de The Louis. Métro West Nanjing Road (南京西路), lignes 2, 12 et 13. Position approximative dans Zhangyuan (张园, entrée 茂名北路).",
+      "site": "https://jingdaily.com/intels/2024-10/23/onitsuka-tiger-debuts-1st-mainland-china-cafe-in-shanghai"
     },
     {
       "id": "act-disneyland",
@@ -645,7 +677,8 @@
       "lng": 121.6563,
       "prix": "≈ 475 ¥ un mardi de janvier (à vérifier)",
       "horaires": "Journée",
-      "notes": "Billet nominatif avec passeport (app officielle, Klook ou Trip.com). Attraction phare : TRON Lightcycle Power Run. Métro Disney Resort, ligne 11, environ 1 h depuis le centre."
+      "notes": "Billet nominatif avec passeport (app officielle, Klook ou Trip.com). Attraction phare : TRON Lightcycle Power Run. Métro Disney Resort, ligne 11, environ 1 h depuis le centre.",
+      "site": "https://www.shanghaidisneyresort.com/en/"
     }
   ],
 
@@ -660,7 +693,8 @@
       "adresseZh": "",
       "prix": "",
       "horaires": "",
-      "notes": "Nouilles aux pois jaunes et viande hachée. ⚠️ Adresse introuvable : chercher « 闹味MI » sur Amap ou Dianping. Astuce : demander « 微辣 » (peu épicé)."
+      "notes": "Nouilles aux pois jaunes et viande hachée. ⚠️ Adresse introuvable : chercher « 闹味MI » sur Amap ou Dianping. Astuce : demander « 微辣 » (peu épicé).",
+      "site": "https://www.bing.com/search?q=%E9%97%B9%E5%91%B3MI%20%E9%87%8D%E5%BA%86%E8%B1%8C%E6%9D%82%E9%9D%A2%20%E9%97%B9%E5%91%B3MI%2C%20nouilles%20%E8%B1%8C%E6%9D%82%E9%9D%A2%20Chongqing"
     },
     {
       "id": "idee-adidas",
@@ -674,7 +708,8 @@
       "lng": 121.44,
       "prix": "",
       "horaires": "",
-      "notes": "Premier flagship Originals au monde (ouvert en mai 2025), avec des articles qui y sortent en premier. Juste à côté de Deja Vu (安福路300号) : à combiner avec le 1er janvier. Autre option : adidas Brand Center NJE800, 南京东路800号 (le plus grand d’Asie-Pacifique, personnalisation de t-shirts)."
+      "notes": "Premier flagship Originals au monde (ouvert en mai 2025), avec des articles qui y sortent en premier. Juste à côté de Deja Vu (安福路300号) : à combiner avec le 1er janvier. Autre option : adidas Brand Center NJE800, 南京东路800号 (le plus grand d’Asie-Pacifique, personnalisation de t-shirts).",
+      "site": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250523/ac7698ba68a049d8b8e72a254615b684.html"
     },
     {
       "id": "idee-pan-fang-chun",
@@ -686,7 +721,8 @@
       "adresseZh": "",
       "prix": "≈ 12 ¥ les 10",
       "horaires": "",
-      "notes": "Chaîne de Hangzhou recommandée au guide Michelin : raviolis grillés croustillants au porc, aussi wontons, nouilles, tofu pudding (豆花), lait de soja. Idéal au petit-déj. Probablement cash only. ⚠️ Boutique de Shanghai introuvable : chercher « 方春煎饺 上海 » sur Amap ou Dianping."
+      "notes": "Chaîne de Hangzhou recommandée au guide Michelin : raviolis grillés croustillants au porc, aussi wontons, nouilles, tofu pudding (豆花), lait de soja. Idéal au petit-déj. Probablement cash only. ⚠️ Boutique de Shanghai introuvable : chercher « 方春煎饺 上海 » sur Amap ou Dianping.",
+      "site": "https://www.bing.com/search?q=%E6%96%B9%E6%98%A5%E7%85%8E%E9%A5%BA%20Pan%20Fang%20Chun%2C%20raviolis%20grill%C3%A9s%20Shanghai"
     }
   ],
 

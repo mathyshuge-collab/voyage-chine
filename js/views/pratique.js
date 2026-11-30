@@ -1,5 +1,5 @@
 // Onglet « Pratique » : une grille de grosses tuiles, chacune ouvre une feuille.
-import { h, shell, icon, sheet, taxi, toast, segmented, checkButton, toggleRow } from '../ui.js';
+import { h, shell, icon, sheet, taxi, toast, segmented, checkButton, toggleRow, play } from '../ui.js';
 import { TZ_CN, ymdIn, fmtJour, fmtJourCourt } from '../data.js';
 import { prochains } from '../planning.js';
 import { getMeteo, meteoJour, wmo } from '../meteo.js';
@@ -18,7 +18,7 @@ export default {
     render();
     app.on('meteo', render);
   },
-  onShow() { render(); },
+  onShow() { render().then(() => play(S.body)); },
 };
 
 const P = () => S.app.voyage.raw.pratique || {};

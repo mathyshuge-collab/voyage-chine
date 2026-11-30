@@ -17,7 +17,8 @@ Pour voir les ids existants et la fin d'une section, utilise `grep -n '"id"' dat
 2. **Trouver les infos du lieu** (recherche web si besoin) :
    - le nom en caractères chinois et l'adresse en chinois, au format `城市+区+路+号`, par exemple `重庆市渝中区民族路177号` ;
    - les coordonnées **WGS-84** (celles d'OpenStreetMap ou de Wikipédia) avec 4 décimales. **Pas** celles d'Amap/Gaode, qui sont en GCJ-02 et décalées de quelques centaines de mètres. Une source Amap ou Baidu donne des coordonnées décalées, cherche plutôt sur OSM ou Wikipédia ;
-   - les horaires et le prix si on les trouve. Sinon, laisse `""`.
+   - les horaires et le prix si on les trouve. Sinon, laisse `""` ;
+   - `site` : une page qui explique le lieu. Prends Wikipédia (en français si elle existe), un site officiel ou un article fiable. Sinon, mets une recherche Bing `https://www.bing.com/search?q=<nomZh nom ville>`, qui fonctionne aussi en Chine.
 3. **Choisir la catégorie** parmi les `id` de `categories` : `restos`, `cafes` (cafés et desserts), `sorties` (bars), `shopping`, `visite` (visites et culture), `spectacles` (spectacles et parcs d'attractions), `excursions` (hors de la ville). La couleur néon de chaque catégorie n'est définie qu'à cet endroit. Elle sert à la carte, à la légende, aux filtres et à l'agenda. Pour ajouter une catégorie, ajoute une ligne avec `id`, `nom`, `emoji` et `couleur` (`#RRGGBB` vif, lisible sur fond sombre). La couleur des idées et des hôtels se règle dans `affichage`.
    **Statut** : un élément daté dont l'horaire n'est pas définitif porte `"provisoire": true`, et l'app affiche alors « à confirmer ». Quand l'utilisateur donne une date ou une heure définitive, **retire `provisoire`** de cet élément. Pour un vol pas encore acheté, mets `"statut": "a-reserver"`, et l'app affiche « à réserver ». Retire-le quand le vol est réservé.
 4. **Choisir un `id` stable** : en minuscules, avec des tirets, préfixé par `vol-`, `hot-`, `act-` ou `idee-`, par exemple `act-temple-jade`.
@@ -79,7 +80,7 @@ L'utilisateur les saisit dans l'app, et ils restent sur l'iPhone (IndexedDB). Si
 
 ## Architecture (seulement si on modifie le code)
 
-- `index.html`, `css/app.css`, `js/app.js` (démarrage, onglets), `js/data.js` (modèle et fuseaux horaires), `js/store.js` (IndexedDB), `js/ui.js` (feuilles, icônes, sons), `js/views/*.js` (un fichier par onglet).
+- `index.html`, `css/app.css` (base) + `css/hud.css` (thème futuriste, titre néon « Voyage des croquettes »), `js/app.js` (démarrage, onglets), `js/data.js` (modèle et fuseaux horaires), `js/store.js` (IndexedDB), `js/ui.js` (feuilles, icônes, sons), `js/views/*.js` (un fichier par onglet).
 - `sw.js` : hors ligne. **Incrémente `VERSION` et mets à jour la liste `SHELL` à chaque changement de code.**
 - Aucune ressource externe (CDN, Google Fonts…) : tout est dans le dépôt, à cause des blocages en Chine. Police système `-apple-system`.
 - Données du téléphone : magasin `etat`, qui associe un id à `{ fait, plan:{date,heure} }`, plus `depenses`, `journal`, `documents`, `prive`, `cache`, `reglages`.

@@ -39,11 +39,11 @@ export function icon(name, cls = '') {
 }
 
 /** Cadre standard d'un onglet : grand titre iOS + barre compacte au défilement. */
-export function shell(root, { title, action = null }) {
-  const bar = h('div', { class: 'topbar' }, h('div', { class: 'topbar-title' }, title), action ? h('div', { class: 'topbar-action' }, action) : null);
+export function shell(root, { title, action = null, titleClass = '' }) {
+  const bar = h('div', { class: 'topbar' }, h('div', { class: 'topbar-title' + (titleClass ? ' rose' : '') }, title), action ? h('div', { class: 'topbar-action' }, action) : null);
   const sub = h('div', { class: 'eyebrow' });
   const body = h('div', { class: 'stack' });
-  const scroll = h('div', { class: 'scroll' }, sub, h('h1', { class: 'large-title' }, title), body);
+  const scroll = h('div', { class: 'scroll' }, sub, h('h1', { class: 'large-title ' + titleClass }, title), body);
   root.append(bar, scroll);
   scroll.addEventListener('scroll', () => bar.classList.toggle('scrolled', scroll.scrollTop > 38), { passive: true });
   return { bar, scroll, body, sub };
@@ -61,7 +61,10 @@ export function sheet({ title = '', content, onClose } = {}) {
   document.body.append(backdrop, el);
   openSheets++;
   document.body.classList.add('sheet-open');
-  requestAnimationFrame(() => requestAnimationFrame(() => { backdrop.classList.add('open'); el.classList.add('open'); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    backdrop.classList.add('open'); el.classList.add('open');
+    if (!calme()) { el.classList.add('intro'); setTimeout(() => el.classList.remove('intro'), 1000); }
+  }));
 
   let closed = false;
   function close() {
@@ -113,6 +116,48 @@ export function toggleRow(label, checked, onChange, sub = '') {
     h('span', { class: 'switch' }, input, h('span')));
 }
 
+// ---------- Animations ----------
+const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Rejoue l'entrée en cascade des enfants d'un conteneur (cartes qui montent une à une). */
+export function play(el) {
+  if (!el || calme()) return;
+  el.classList.remove('play');
+  void el.offsetWidth; // relance l'animation
+  el.classList.add('play');
+  clearTimeout(el._playT);
+  el._playT = setTimeout(() => el.classList.remove('play'), 1400);
+  countUp(el);
+}
+
+/** Fait défiler les nombres [data-count] de 0 à leur valeur. */
+export function countUp(root) {
+  for (const el of root.querySelectorAll('[data-count]')) {
+    const to = +el.dataset.count;
+    if (!Number.isFinite(to) || calme()) { el.textContent = el.dataset.count; continue; }
+    const t0 = performance.now(), dur = 900;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+}
+
+/** Écrit un texte lettre par lettre. */
+export function typeText(el, txt, speed = 26) {
+  if (calme()) { el.textContent = txt; return; }
+  el.textContent = '';
+  [...txt].forEach((c, i) => setTimeout(() => { el.textContent += c; }, i * speed));
+}
+
+/** Heure « 05:49 » avec deux-points qui clignotent. */
+export function heureVive(txt) {
+  const [a, b] = txt.split(':');
+  return [a, h('span', { class: 'colon' }, ':'), b];
+}
+
 /** Petite étiquette discrète : « à confirmer » (horaire provisoire) ou « à réserver ». */
 export function tagStatut(item) {
   if (!item) return null;
@@ -145,7 +190,12 @@ export function segmented(options, value, onChange) {
 export function checkButton(done, onToggle) {
   return h('button', {
     class: 'check press' + (done ? ' on' : ''), 'aria-label': done ? 'Marquer comme à faire' : 'Marquer comme fait',
-    onclick: (e) => { e.stopPropagation(); onToggle(!done); },
+    onclick: (e) => {
+      e.stopPropagation();
+      const b = e.currentTarget;
+      if (!done) { b.classList.add('on', 'burst'); setTimeout(() => onToggle(true), 280); } // petite explosion avant de valider
+      else onToggle(false);
+    },
   }, h('span', { class: 'check-ic', html: '<svg viewBox="0 0 24 24" fill="none"><path d="m6 12.5 4 4 8-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' }));
 }
 

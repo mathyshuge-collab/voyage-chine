@@ -18,10 +18,29 @@ export async function openDidi(p) {
 
 function actions(p) {
   const btn = (ic, label, props) => h(props.href ? 'a' : 'button', { class: 'action press', ...props }, h('span', { class: 'action-ic' }, ic), h('span', null, label));
-  return h('div', { class: 'actions' },
+  return h('div', { class: 'actions' + (p.site ? ' four' : '') },
     btn('🧭', 'Amap', { href: amapUrl(p), target: '_blank', rel: 'noopener' }),
     btn('🚖', 'Didi', { onclick: () => openDidi(p) }),
-    btn('🀄', 'Taxi', { onclick: () => taxi(p) }));
+    btn('🀄', 'Taxi', { onclick: () => taxi(p) }),
+    p.site ? btn('🌐', siteLabel(p.site), { href: p.site, target: '_blank', rel: 'noopener' }) : null);
+}
+
+/** Nom court du site d'information d'un lieu. */
+export function siteLabel(url) {
+  if (/wikipedia\.org/.test(url)) return 'Wikipédia';
+  if (/bing\.com\/search/.test(url)) return 'Infos web';
+  return 'Site web';
+}
+
+/** Gros lien « En savoir plus » dans la fiche. */
+function lienSite(p) {
+  if (!p.site) return null;
+  let host = '';
+  try { host = new URL(p.site).hostname.replace(/^www\./, ''); } catch { /* lien invalide */ }
+  return h('a', { class: 'site-link press', href: p.site, target: '_blank', rel: 'noopener' },
+    h('span', { class: 'site-ic' }, '🌐'),
+    h('span', { class: 'grow' }, h('span', { class: 'site-t' }, 'En savoir plus'), h('span', { class: 'site-h' }, /bing\.com/.test(host) ? 'Recherche web (fonctionne en Chine)' : host)),
+    icon('chevron', 'chev'));
 }
 
 function adresse(p) {
@@ -73,6 +92,7 @@ function ficheLieu(app, a) {
         a.nomZh ? h('div', { class: 'fiche-zh zh selectable' }, a.nomZh) : null),
       plan.date ? checkButton(fait, async (on) => { await app.patchEtat(a.id, { fait: on, faitLe: on ? new Date().toISOString() : null }); s.close(); }) : null),
     a.lat != null ? actions(a) : null,
+    a.lat == null ? lienSite(a) : null,
     adresse(a),
     infos([
       ['Quand', plan.date ? h('span', null, `${fmtJourComplet(plan.date)}${plan.heure ? ' à ' + plan.heure : ''}`, a.provisoire ? h('span', { class: 'small muted' }, ' (à confirmer)') : null) : 'Pas encore placée'],
@@ -82,6 +102,7 @@ function ficheLieu(app, a) {
       ['Ville', v.villes.get(a.ville)?.nom],
     ]),
     a.notes ? h('div', { class: 'card notes selectable' }, a.notes) : null,
+    lienSite(a),
     h('button', { class: 'btn secondary block press', onclick: () => choisirJour(app, a, () => s.close()) },
       estIdee ? '📅 Placer dans un jour' : '📅 Changer de jour ou d’heure'));
   s = sheet({ title: '', content });
@@ -107,6 +128,7 @@ function ficheHotel(app, x) {
         ['Téléphone', x.tel ? h('a', { href: 'tel:' + x.tel.replace(/\s/g, '') }, x.tel) : ''],
       ]),
       x.notes ? h('div', { class: 'card notes selectable' }, x.notes) : null,
+      lienSite(x),
       prive(app, x.id, 'Code de réservation, n° de chambre…')),
   });
 }

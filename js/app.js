@@ -1,7 +1,7 @@
 // Démarrage de l'app : données, stockage local, onglets, écran de démarrage.
 import { loadVoyage, TZ_CN } from './data.js';
 import { store } from './store.js';
-import { $, setSons, chime, toast } from './ui.js';
+import { $, h, setSons, chime, toast, play, typeText } from './ui.js';
 import { initAlertes } from './alertes.js';
 import { getMeteo } from './meteo.js';
 import aujourdhui from './views/aujourdhui.js';
@@ -61,11 +61,13 @@ function show(tab) {
   if (!mounted.has(tab)) { VIEWS[tab].mount(el, app); mounted.add(tab); }
   if (app.current === tab) { el.querySelector('.scroll')?.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   for (const v of document.querySelectorAll('.view')) v.classList.toggle('active', v === el);
-  for (const b of document.querySelectorAll('#tabbar button')) {
+  const boutons = [...document.querySelectorAll('#tabbar button')];
+  boutons.forEach((b, i) => {
     const on = b.dataset.tab === tab;
     b.classList.toggle('active', on);
     b.setAttribute('aria-selected', on);
-  }
+    if (on) $('.tab-ind')?.style.setProperty('transform', `translateX(${i * 100}%)`); // pastille lumineuse qui glisse
+  });
   if (app.current) VIEWS[app.current].onHide?.();
   app.current = tab;
   VIEWS[tab].onShow?.();
@@ -85,8 +87,7 @@ function registerSW() {
 async function splashMessage() {
   const v = app.voyage, now = app.now(), ph = v.phase(now);
   if (ph.type === 'avant') {
-    const et = v.etapes();
-    const villes = (et.length ? et.map((e) => e.ville.nom) : [...v.villes.values()].map((c) => c.nom)).join(' · ');
+    const villes = v.villesEtapes().map((c) => c.nom).join(' · ');
     return ph.jours <= 1 ? `Départ demain · ${villes}` : `J-${ph.jours} · ${villes}`;
   }
   if (ph.type === 'apres') return 'Voyage terminé · Souvenirs';
@@ -104,7 +105,10 @@ async function boot() {
   const q = new URLSearchParams(location.search);
   if (q.get('now')) { app._now = new Date(q.get('now')); app._t0 = performance.now(); }
   registerSW();
-  const minSplash = new Promise((r) => setTimeout(r, 1300));
+  const minSplash = new Promise((r) => setTimeout(r, 2600)); // le temps que le titre néon s'allume
+  $('#tabbar').prepend(h('span', { class: 'tab-ind', 'aria-hidden': 'true' }));
+  // Le fond animé s'arrête quand l'app n'est pas à l'écran (batterie)
+  document.addEventListener('visibilitychange', () => document.body.classList.toggle('en-pause', document.hidden));
 
   try {
     const [voyage] = await Promise.all([loadVoyage(), store.open()]);
@@ -117,7 +121,7 @@ async function boot() {
     return;
   }
   setSons(!!app.reglages.sons);
-  $('#splash-msg').textContent = await splashMessage();
+  typeText($('#splash-msg'), await splashMessage());
 
   for (const b of document.querySelectorAll('#tabbar button')) b.addEventListener('click', () => show(b.dataset.tab));
   show('aujourdhui');
@@ -126,6 +130,7 @@ async function boot() {
 
   await minSplash;
   document.body.classList.add('ready');
+  play($('.view.active .stack'));
   setTimeout(() => $('#splash')?.remove(), 700);
   store.persist();
 

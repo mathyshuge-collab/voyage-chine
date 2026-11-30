@@ -1,5 +1,5 @@
 // Onglet « Aujourd'hui » : ce qui compte maintenant, en un coup d'œil.
-import { h, shell, icon, sheet, toggleRow, setSons, checkButton, taxi, tagStatut } from '../ui.js';
+import { h, shell, icon, sheet, toggleRow, setSons, checkButton, taxi, tagStatut, play, heureVive } from '../ui.js';
 import { TZ_CN, TZ_CH, fmtHeure, fmtJourLong, fmtJour, fmtJourCourt, fmtUtc, offsetMin, ymdIn } from '../data.js';
 import { prochains, enCours } from '../planning.js';
 import { trajetTxt } from '../trajet.js';
@@ -11,19 +11,19 @@ let S = null;
 export default {
   mount(root, app) {
     const gear = h('button', { class: 'icon-btn press', 'aria-label': 'Réglages', onclick: () => reglages(app) }, icon('gear'));
-    S = { app, root, ...shell(root, { title: "Aujourd'hui", action: gear }) };
+    S = { app, root, ...shell(root, { title: 'Voyage des croquettes', action: gear, titleClass: 'titre-croquettes' }) };
     render();
     setInterval(() => { if (!document.hidden && root.classList.contains('active')) render(); }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
     app.on('etat', render);
     app.on('meteo', render);
   },
-  onShow() { render(); },
+  onShow() { render(); play(S.body); },
 };
 
 function render() {
   const { app } = S, v = app.voyage, now = app.now(), ph = v.phase(now);
-  S.sub.textContent = fmtJourLong(now, ph.type === 'pendant' ? TZ_CN : TZ_CH);
+  S.sub.textContent = `Aujourd’hui · ${fmtJourLong(now, ph.type === 'pendant' ? TZ_CN : TZ_CH)}`;
   const cards = [];
   if (ph.type === 'avant') cards.push(countdownCard(v, now));
   if (ph.type === 'pendant') cards.push(dayCard(v, ph), nextCard(v, app, now), ...volsCards(v, ph.date), programmeCard(v, ph.date, app), hotelCard(v, ph.date));
@@ -37,10 +37,14 @@ function countdownCard(v, now) {
   const f = v.vols[0];
   const ms = Math.max(0, v.start - now);
   const j = Math.floor(ms / 864e5), hh = Math.floor((ms % 864e5) / 36e5), mm = Math.floor((ms % 36e5) / 6e4);
-  const num = (n, u) => h('span', null, h('span', { class: 'n' }, n), h('span', { class: 'u' }, u));
+  // un chiffre qui change « tombe » à sa place
+  const prev = S.cd || {};
+  S.cd = { j, hh, mm };
+  const num = (n, u, k) => h('span', null, h('span', { class: 'n' + (prev[k] != null && prev[k] !== n ? ' flip' : '') }, String(n).padStart(k === 'j' ? 1 : 2, '0')), h('span', { class: 'u' }, u));
   return h('div', { class: 'card hero press', onclick: () => f && openFiche(S.app, f.id) },
+    h('div', { class: 'sheen' }),
     h('div', { class: 'card-label' }, 'Départ dans'),
-    h('div', { class: 'countdown' }, num(j, 'j'), num(hh, 'h'), num(mm, 'min')),
+    h('div', { class: 'countdown' }, num(j, 'j', 'j'), num(hh, 'h', 'hh'), num(mm, 'min', 'mm')),
     f ? h('div', { class: 'card-sub' },
       `${f.numero} · ${f.de.ville} → ${f.vers.ville}`, h('br'),
       `${fmtJour(f.depart.slice(0, 10))} à ${f.depart.slice(11)}, heure de ${f.de.ville}`) : null);
@@ -50,7 +54,7 @@ function clocksCard(now) {
   const diff = (offsetMin(now, TZ_CN) - offsetMin(now, TZ_CH)) / 60;
   const clock = (nom, tz) => h('div', { class: 'clock' },
     h('div', { class: 'card-label' }, nom),
-    h('div', { class: 't' }, fmtHeure(now, tz)),
+    h('div', { class: 't' }, heureVive(fmtHeure(now, tz))),
     h('div', { class: 'card-sub small' }, `${fmtJourCourt(ymdIn(now, tz))} · ${fmtUtc(tz, now)}`));
   return h('div', { class: 'card' },
     h('div', { class: 'grid-2' }, clock('Chine', TZ_CN), clock('Genève', TZ_CH)),
@@ -65,16 +69,18 @@ function etapesCard(v) {
         h('div', { class: 'emoji' }, '📍'),
         h('div', { class: 'grow' }, h('div', { class: 'title' }, c.nom, ' ', h('span', { class: 'zh muted' }, c.nomZh || '')), h('div', { class: 'sub' }, 'Dates et hôtel à planifier'))))));
   }
-  const rows = et.map((e) => h('div', { class: 'row' },
-    h('div', { class: 'emoji' }, '📍'),
+  // Itinéraire en « route » : étapes numérotées reliées par un trait lumineux
+  const rows = et.map((e, i) => h('div', { class: 'etape' },
+    h('div', { class: 'etape-n' }, i + 1),
     h('div', { class: 'grow' },
       h('div', { class: 'title' }, e.ville.nom, ' ', h('span', { class: 'zh muted' }, e.ville.nomZh || '')),
-      h('div', { class: 'sub' }, `${fmtJourCourt(e.du)} → ${fmtJourCourt(e.au)} · ${e.nuits} nuit${e.nuits > 1 ? 's' : ''}${e.hotels.length ? '' : ' · hôtel à ajouter'}`))));
-  return h('div', { class: 'card' }, h('div', { class: 'card-label' }, 'Itinéraire'), h('div', { class: 'list' }, rows));
+      h('div', { class: 'sub' }, `${fmtJourCourt(e.du)} → ${fmtJourCourt(e.au)}`),
+      h('div', { class: 'sub small' }, `${e.nuits} nuit${e.nuits > 1 ? 's' : ''}${e.hotels.length ? ' · ' + e.hotels.map((x) => x.nom).join(', ') : ' · hôtel à ajouter'}`))));
+  return h('div', { class: 'card' }, h('div', { class: 'card-label' }, 'Itinéraire'), h('div', { class: 'etapes' }, rows));
 }
 
 function statsCard(v, app) {
-  const stat = (n, l) => h('div', { class: 'stat' }, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l));
+  const stat = (n, l) => h('div', { class: 'stat' }, h('div', { class: 'n', 'data-count': n }, n), h('div', { class: 'l' }, l));
   return h('div', { class: 'card' }, h('div', { class: 'grid-4' },
     stat(v.days.length, 'jours'), stat(v.vols.length, 'vols'),
     stat(v.activites.length, 'activités'), stat(v.ideesLibres(app.etat).length, 'idées')));
@@ -83,7 +89,7 @@ function statsCard(v, app) {
 function dayCard(v, ph) {
   const ville = v.villeForDate(ph.date);
   const m = ville && meteoJour(S.app.meteo, ville.id, ph.date);
-  return h('div', { class: 'card hero' },
+  return h('div', { class: 'card hero' }, h('div', { class: 'sheen' }),
     h('div', { class: 'card-label' }, `Jour ${ph.jour} sur ${v.days.length}`),
     h('div', { class: 'card-title', style: { fontSize: '34px' } }, ville ? ville.nom : 'En route'),
     ville?.nomZh ? h('div', { class: 'card-sub zh' }, ville.nomZh) : null,
@@ -174,7 +180,7 @@ function programmeCard(v, date, app) {
 }
 
 function finCard() {
-  return h('div', { class: 'card hero' },
+  return h('div', { class: 'card hero' }, h('div', { class: 'sheen' }),
     h('div', { class: 'card-label' }, 'Voyage terminé'),
     h('div', { class: 'card-title' }, 'Bon retour !'),
     h('div', { class: 'card-sub' }, 'Le récapitulatif du voyage se trouve dans Souvenirs.'));

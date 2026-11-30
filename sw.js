@@ -1,7 +1,7 @@
 // Service worker : fait fonctionner l'app hors ligne.
 // ⚠️ Changer VERSION à chaque modification du CODE (html, css, js, icônes).
 //    Inutile pour data/voyage.json : il est toujours pris sur le réseau en priorité.
-const VERSION = 'v9';
+const VERSION = 'v10';
 const SHELL_CACHE = 'shell-' + VERSION;
 const DATA_CACHE = 'data';
 const TILES_CACHE = 'tiles'; // fonds de carte et ressources lourdes : conservé d'une version à l'autre
@@ -11,6 +11,7 @@ const SHELL = [
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
+  'css/hud.css',
   'js/app.js',
   'js/data.js',
   'js/store.js',

@@ -1,5 +1,5 @@
 // Onglet « Souvenirs » : journal (une photo et quelques lignes par jour) + récap façon « Wrapped ».
-import { h, shell, icon, sheet, toast, segmented } from '../ui.js';
+import { h, shell, icon, sheet, toast, segmented, play } from '../ui.js';
 import { fmtJour, fmtJourComplet, fmtJourCourt, fmtDuree, ymdIn, TZ_CN } from '../data.js';
 import { programme } from '../planning.js';
 import { distanceKm } from '../trajet.js';
@@ -15,7 +15,7 @@ export default {
     S.sub.textContent = `${fmtJourCourt(v.info.debut)} → ${fmtJourCourt(v.info.fin)}`;
     render();
   },
-  onShow() { render(); },
+  onShow() { render().then(() => play(S.body)); },
 };
 
 async function render() {
